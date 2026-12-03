@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peru Reisgids (27 dec – 23 jan)</title>
+  <style>
+    :root {
+      --bg: #131312;
+      --fg: #f4f3ef;
+      --card: #1c1c1a;
+      --sec: #252522;
+      --muted-fg: #a3a199;
+      --border: #31312c;
+      --radius: 12px;
+      --primary: #2f9e79;
+      --primary-fg: #ffffff;
+      --c-gray: #7f7e78;
+      --c-green: #2f9e79;
+      --c-trek: #d96348;
+      --c-purple: #8b6bc6;
+      --c-amber: #d49428;
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f4ef;
+      --fg: #1b1b18;
+      --card: #ffffff;
+      --sec: #f0ede6;
+      --muted-fg: #5e5d56;
+      --border: #dedad0;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top navigation bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 16px;
+      text-decoration: none;
+      color: var(--fg);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted-fg);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav a, .nav button {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .nav a.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .nav a:hover:not(.active), .nav button:hover {
+      border-color: var(--primary);
+    }
+
+    /* Main container */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 18px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    /* KPI strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: var(--muted-fg);
+      margin-bottom: 3px;
+    }
+
+    .kpi-val {
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--muted-fg);
+      margin-top: 2px;
+    }
+
+    /* Timeline + altitude */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .section-hint {
+      font-size: 12.5px;
+      color: var(--muted-fg);
+    }
+
+    .chart-wrap {
+      width: 100%;
+      height: 185px;
+      margin-bottom: 10px;
+    }
+
+    .chart-wrap svg {
+      width: 100%;
+      height: 185px;
+      display: block;
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .tl-btn {
+      font-family: inherit;
+      text-align: left;
+      padding: 10px 11px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--sec);
+      color: var(--fg);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: border-color 0.15s, transform 0.12s;
+    }
+
+    .tl-btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .tl-btn.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 30%, transparent);
+    }
+
+    .tl-btn[data-phase="trek"].active {
+      border-color: var(--c-trek);
+      box-shadow: 0 0 0 2px rgba(217, 99, 72, 0.35);
+    }
+
+    .tl-btn[data-phase="open"].active {
+      border-color: var(--c-purple);
+      box-shadow: 0 0 0 2px rgba(139, 107, 198, 0.35);
+    }
+
+    .tl-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .tl-date {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tl-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .tl-place {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    .tl-alt {
+      font-size: 11px;
+      color: var(--muted-fg);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--muted-fg);
+    }
+
+    .leg {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Place detail */
+    .place-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .place-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .place-title {
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .place-tagline {
+      font-size: 13.5px;
+      color: var(--muted-fg);
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: var(--sec);
+      border: 1px solid var(--border);
+    }
+
+    .pill-phase {
+      color: #fff;
+      border: none;
+    }
+
+    .subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 14px 0;
+    }
+
+    .subtab {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--sec);
+      color: var(--fg);
+      cursor: pointer;
+    }
+
+    .subtab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .item-card {
+      background: var(--sec);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .item-name {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .item-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted-fg);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .item-desc {
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--muted-fg);
+    }
+
+    .item-tip {
+      font-size: 12px;
+      line-height: 1.4;
+      padding-top: 7px;
+      margin-top: 2px;
+      border-top: 1px dashed var(--border);
+      color: var(--fg);
+    }
+
+    .callout {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: var(--sec);
+      border-left: 3px solid var(--c-amber);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .day-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 6px;
+    }
+
+    .day-row {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--sec);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .day-date {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--primary);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted-fg);
+      margin-top: 8px;
+    }
+
+    @media (max-width: 720px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .timeline-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <span>🇵🇪 Peru Reisgids</span>
+        <span class="brand-sub">27 dec 2026 – 23 jan 2027</span>
+      </a>
+      <nav class="nav">
+        <a href="./" class="active">✨ Reisgids &amp; Tijdlijn</a>
+        <a href="./kaart/">🗺️ Interactieve Kaart</a>
+        <button id="themeBtn" type="button" title="Wissel licht/donker thema">☀️ Licht</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Reisperiode (KLM direct)</div>
+        <div class="kpi-val">27 dec – 23 jan</div>
+        <div class="kpi-sub">27 nachten • AMS ↔ LIM</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Oud &amp; Nieuw</div>
+        <div class="kpi-val">Arequipa (2.300 m)</div>
+        <div class="kpi-sub">Wennen + feest op 31 dec</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Salkantay-trek</div>
+        <div class="kpi-val">6–9 jan (4 dagen)</div>
+        <div class="kpi-sub">Pas 4.630 m → Machu Picchu</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Deel 2 (op gevoel)</div>
+        <div class="kpi-val">10–23 jan (13 dgn)</div>
+        <div class="kpi-sub">Kust, Amazone of Bolivia</div>
+      </div>
+    </div>
+
+    <section class="box">
+      <div class="section-head">
+        <span class="section-title">Tijdlijn &amp; hoogteprofiel — eerste 2 weken (27 dec – 10 jan)</span>
+        <span class="section-hint">Klik op een plek om hotels, restaurants &amp; tips te zien</span>
+      </div>
+
+      <div class="chart-wrap">
+        <svg id="altSvg" viewBox="0 0 700 185" preserveAspectRatio="none" role="img" aria-label="Hoogteprofiel van 27 dec t/m 10 jan"></svg>
+      </div>
+
+      <div class="timeline-row" id="timelineRow"></div>
+
+      <div class="legend-bar">
+        <span class="leg"><span class="tl-dot" style="background: var(--c-gray)"></span> Aankomst</span>
+        <span class="leg"><span class="tl-dot" style="background: var(--c-green)"></span> Acclimatiseren</span>
+        <span class="leg"><span class="tl-dot" style="background: var(--c-trek)"></span> Salkantay-trek</span>
+        <span class="leg"><span class="tl-dot" style="background: var(--c-purple)"></span> Deel 2 (kies op gevoel)</span>
+        <span class="leg" style="margin-left:auto;">⚠️ Gestippelde piek = korte pas-passage (4.910 m, niet slapen)</span>
+      </div>
+    </section>
+
+    <section class="box" id="placeDetail"></section>
+
+    <div class="footer">
+      Publieke reisgids zonder persoonlijke boekingsgegevens • <a href="./kaart/" style="color: var(--primary);">Open interactieve Leaflet-kaart →</a>
+    </div>
+  </main>
+
+  <script>
+    const PHASE_COLOR = {
+      aankomst: "#7f7e78",
+      acclimatiseren: "#2f9e79",
+      trek: "#d96348",
+      open: "#8b6bc6"
+    };
+
+    const PLACES = [
+      {
+        id: "lima",
+        shortDate: "27–28 dec",
+        fullDate: "zo 27 dec – ma 28 dec (evt. ochtend 29 dec)",
+        name: "Lima",
+        altitude: "0 m",
+        phase: "aankomst",
+        phaseLabel: "Aankomst & opstart",
+        tagline: "Relaxt landen, top eten in Miraflores/Barranco & Diamox scoren voor de bergen",
+        altitudeTip: "<strong>Hoogte & medisch:</strong> Haal op <strong>ma 28 dec</strong> bij <strong>Inkafarma</strong> of <strong>Mifarma</strong> generieke <code>Acetazolamida 250 mg</code> (check de werkzame stof op het doosje — geen Sorojchi Pills). Vlieg daarna ma 28 avond of di 29 ochtend in 1u35 naar Arequipa.",
+        days: [
+          { d: "zo 27 dec", t: "Landing KL0743 om 18:10 → transfer naar Miraflores/Barranco → avond chillen & makkelijk diner (bijv. Tanta of Osaka)." },
+          { d: "ma 28 dec", t: "Dagje stad: wandelen langs de kliffen (Malecón), Barranco, ceviche-lunch bij La Mar (rond 12:00!) + Acetazolamida halen. Avondvlucht AQP óf nog 1 relaxte avond + vlucht di 29 ochtend." }
+        ],
+        activities: [
+          { name: "Malecón de Miraflores & Parque del Amor", tag: "Wandelen", desc: "Luchtige klifwandeling boven de Stille Oceaan met paragliders en zonsondergang. Heerlijk om de vlucht uit de benen te lopen.", tip: "Perfect begin van ma 28 dec met een koffie to-go." },
+          { name: "Barranco & Puente de los Suspiros", tag: "Wijk", desc: "Bohemien kustwijk met kleurrijke herenhuizen, muurschilderingen, kleine galeries en fijne koffiebarretjes.", tip: "Goed te combineren met lunch of diner bij Isolina." },
+          { name: "Historisch Centrum (Plaza Mayor)", tag: "Cultuur", desc: "Koloniale balkons, kathedraal en het klooster van San Francisco met de catacomben.", tip: "Alleen doen als je 29 dec ochtend vliegt; anders lekker aan de kust (Miraflores/Barranco) blijven." },
+          { name: "Apotheek-stop: Acetazolamida 250 mg", tag: "Praktisch", desc: "Vraag bij Inkafarma of Mifarma naar 'Acetazolamida 250 mg (genérico), por favor' (~10 soles).", tip: "Mocht één filiaal om een recept vragen, loop 2 straten verder naar de volgende." }
+        ],
+        restaurants: [
+          { name: "La Mar (Miraflores)", tag: "Ma lunch • Topkeuze", desc: "Legendarische open-air cevichería van Gastón Acurio. Supervers, levendig en een must in Lima.", tip: "Alleen lunch (12:00–17:00), geen reservering → ga rond 12:00!" },
+          { name: "Isolina Taberna Peruana (Barranco)", tag: "Ma lunch & diner", desc: "Authentieke taberna criolla in een sfeervol herenhuis. Enorme porties om samen te delen (lomo saltado, seco, causa).", tip: "Een van de weinige toppers die óók op maandagavond open is." },
+          { name: "Tanta (Miraflores / Larcomar)", tag: "Zo avond • Chill", desc: "Relaxt, betaalbaar en altijd goed voor de eerste avond na de landing (open tot 22:00–23:00).", tip: "Fijn zonder reserveringsstress op zo 27 dec." },
+          { name: "Osaka (San Isidro) / Rafael (Miraflores)", tag: "Uitpakken", desc: "Osaka = top Nikkei (ook zo avond open!). Rafael = stijlvol vis/Peruaans-Mediterraans (ma avond open, zo dicht).", tip: "Mérito & Siete zijn op maandag dicht — bewaar die voor 21–23 jan!" }
+        ],
+        hotels: [
+          { name: "Casa Republica Barranco", tag: "Barranco • Boutique", desc: "Prachtig gerestaureerd 20e-eeuws herenhuis met knusse binnentuin, op loopafstand van de leukste barretjes en Isolina.", tip: "Ideaal als je een creatieve, sfeervolle wijk zoekt." },
+          { name: "Hotel Souma (Miraflores)", tag: "Miraflores • Modern", desc: "Strak, modern boutiquehotel vlak bij de Malecón-kliffen met stille kamers (fijn na een lange vlucht).", tip: "Top locatie om lopend naar La Mar en Punto Azul te gaan." },
+          { name: "Villa Barranco", tag: "Barranco • Intiem", desc: "Kleinschalige 1920s villa met heerlijk dakterras en heel persoonlijke sfeer.", tip: "Iets duurder segment, maar super om de reis relaxed te starten." }
+        ]
+      },
+      {
+        id: "arequipa",
+        shortDate: "29 dec–1 jan",
+        fullDate: "ma 28 avond / di 29 ochtend – vr 1 jan (3–4 nachten)",
+        name: "Arequipa",
+        altitude: "2.300 m",
+        phase: "acclimatiseren",
+        phaseLabel: "Acclimatiseren + Oud & Nieuw",
+        tagline: "De Witte Stad aan de voet van vulkaan El Misti — rustig wennen én Oud & Nieuw vieren!",
+        altitudeTip: "<strong>Acclimatisatie-aanpak (2.300 m):</strong> Perfect eerste plateau! Drink 3L water/dag, doe de eerste dag rustig aan. Groot voordeel: op 2.300 m kun je met <strong>Oud & Nieuw (31 dec)</strong> ontspannen feesten zonder hoogteziekte, en op 1 jan uitslapen vóór de sprong naar Colca.",
+        days: [
+          { d: "di 29 dec", t: "Aankomst Arequipa (of al wakker na avondvlucht 28e). Rustig wennen: Plaza de Armas, San Lázaro, vroege lunch." },
+          { d: "wo 30 dec", t: "Monasterio de Santa Catalina, Museo Santuarios Andinos (ijsmummie Juanita) + uitgebreide lunch in een picantería." },
+          { d: "do 31 dec", t: "Mirador de Yanahuara (+ queso helado) of halve dag Ruta del Sillar → 's avonds Oud & Nieuw-diner + vuurwerk bij Plaza de Armas!" },
+          { d: "vr 1 jan", t: "Rustig uitslapen, koffie & brunchen, eventueel starten met halve tablet Acetazolamida als jullie die preventief voor Colca willen." }
+        ],
+        activities: [
+          { name: "Monasterio de Santa Catalina", tag: "Must-see", desc: "Een complete ommuurde kloosterstad midden in het centrum vol knalblauwe en terracotta steegjes. Neem er rustig 2–3 uur voor.", tip: "Ga laat in de middag voor prachtig licht en minder drukte." },
+          { name: "Mirador de Yanahuara & San Lázaro", tag: "Uitzicht & sfeer", desc: "Witte vulkaansteen-bogen met vrij uitzicht op vulkaan El Misti (5.822 m) + dwalen door de oudste witte steegjes van San Lázaro.", tip: "Haal op het pleintje bij Yanahuara een bekertje verse queso helado!" },
+          { name: "Museo Santuarios Andinos (Juanita)", tag: "Cultuur", desc: "Het indrukwekkende verhaal van de Inca-ijsmummie Juanita, gevonden op 6.300 m hoogte op vulkaan Ampato.", tip: "Rondleiding duurt ~1 uur — ideaal als rustige acclimatisatie-activiteit." },
+          { name: "Ruta del Sillar / Chilina-vallei", tag: "Halve dag", desc: "Indrukwekkende witte vulkaansteen-groeves (Añashuayco) net buiten de stad, of licht wandelen langs de groene terrassen van Carmen Alto.", tip: "Amper extra hoogte — top als je op 30 of 31 dec iets actiefs wilt." }
+        ],
+        restaurants: [
+          { name: "La Nueva Palomino", tag: "Lunch • Picantería", desc: "Dé beroemde traditionele picantería in Yanahuara. Probeer rocoto relleno, pastel de papa en chupe de camarones.", tip: "Picanterías zijn vooral voor een lange, gezellige lunch." },
+          { name: "Zig Zag", tag: "Oud & Nieuw diner!", desc: "Sfeervol restaurant in een historisch pand met een trap ontworpen door Eiffel; bekend om vlees/alpaca op hete lavasteen.", tip: "Reserveer tijdig voor do 31 dec!" },
+          { name: "Chicha by Gastón Acurio", tag: "Topkeuze diner", desc: "Verfijnde Arequipa-keuken met lokale ingrediënten op een steenworp van Santa Catalina.", tip: "Heel goed alternatief voor 30 of 31 december." },
+          { name: "Mercado San Camilo & Queso Helado", tag: "Lokaal & tussendoor", desc: "Overdekte markt vol exotisch fruit, verse sapjes (lucuma, chirimoya) en lokaal leven.", tip: "Goede plek om gedroogd fruit/noten te halen voor Colca." }
+        ],
+        hotels: [
+          { name: "Katari Hotel at Plaza de Armas", tag: "NYE-topper • Rooftop", desc: "Direct aan het centrale plein met een fenomenaal dakterras met front-row uitzicht op de kathedraal, El Misti én het nieuwjaarsvuurwerk.", tip: "Snel checken i.v.m. 31 dec!" },
+          { name: "Palla Boutique Hotel", tag: "Centraal • Sillar", desc: "Stijlvol boutiquehotel in wit vulkaansteen met rustige binnentuin, op paar minuten lopen van het plein.", tip: "Heel goede prijs-kwaliteit en super rustig slapen." },
+          { name: "La Hostería Boutique Hotel", tag: "Sfeervol • Rustig", desc: "Knus, warm ingericht hotel met stenen bogen, groene tuin en topservice in een rustig straatje.", tip: "Fijn als je op 1 jan rustig wilt uitslapen." }
+        ]
+      },
+      {
+        id: "colca",
+        shortDate: "2–3 jan",
+        fullDate: "za 2 jan – zo 3 jan (1–2 nachten)",
+        name: "Colca Canyon",
+        altitude: "3.450 m",
+        phase: "acclimatiseren",
+        phaseLabel: "Hoogte-tussenstap",
+        tagline: "Condors, diepe canyon, warmwaterbronnen & perfecte generale repetitie voor Cusco",
+        altitudeTip: "<strong>Hoogte-tip:</strong> Onderweg rijd je kort over de <strong>Patapampa-pas (~4.910 m)</strong> — stap even rustig uit voor het vulkaanuitzicht maar doe geen sprintjes! Slaap in <strong>Yanque (~3.420 m)</strong> i.p.v. Chivay (3.635 m): ruim 200 m lager én veel mooier.",
+        days: [
+          { d: "za 2 jan", t: "Ochtend vertrek vanuit Arequipa → fotostop Salinas/vicuña's & Patapampa-pas (4.910 m) → aankomst Yanque (3.420 m) → relaxen in de warmwaterbronnen." },
+          { d: "zo 3 jan", t: "Vroeg naar Cruz del Cóndor (grootste kans op zwevende condors!) + lichte wandeling langs de rand van de kloof → middag doorreizen richting Arequipa/Cusco." }
+        ],
+        activities: [
+          { name: "Mirador Cruz del Cóndor", tag: "Highlight", desc: "Uitzichtpunt boven een van de diepste kloven ter wereld waar 's ochtends vroeg enorme Andescondors op de thermiek voorbijzweven.", tip: "Tussen 07:30 en 09:30 is de meeste kans op condors." },
+          { name: "Warmwaterbronnen (Chacapi / Colca Lodge)", tag: "Ontspannen", desc: "Natuurlijke hete bronnen langs de Colca-rivier met uitzicht op de bergwanden — heerlijk na de rit over de koude pas.", tip: "Neem zwemkleding en slippers mee in je dagtas!" },
+          { name: "Lichte wandeling Yanque → Uyo Uyo", tag: "Acclimatiseren", desc: "Mooie, niet te zware wandeling door terrassen naar pre-Inca ruïnes aan de overkant van de vallei.", tip: "Test rustig hoe je benen en ademhaling voelen op ~3.450 m." },
+          { name: "Patapampa-pas (Mirador de los Andes)", tag: "4.910 m stop", desc: "Korte pas-passage onderweg met panorama op 8 vulkanen (o.a. Sabancaya die vaak rookt!).", tip: "Warm jasje bij de hand houden — het kan hier vriezen." }
+        ],
+        restaurants: [
+          { name: "Restaurant bij Colca Lodge / Killawasi (Yanque)", tag: "Beste keus", desc: "In de Colca-vallei eet je 's avonds het lekkerst en warmst bij je eigen lodge (verse forel uit de rivier, quinoasoep, alpaca).", tip: "In Yanque zelf zijn weinig losse restaurants; lodge-diner is echt het fijnst." },
+          { name: "Traditionele lunchstop onderweg (Chivay)", tag: "Lunch", desc: "Lokale buffetten of kleine eettentjes met alpaca, forel en maïssoep.", tip: "Eet op dag 1 op 3.450 m niet te zwaar (helpt tegen hoogteziekte)." }
+        ],
+        hotels: [
+          { name: "Colca Lodge Spa & Hot Springs (Yanque)", tag: "Topkeuze • Bronnen", desc: "Prachtige eco-lodge direct aan de rivier met eigen privé-warmwaterbronnen in de rotsen. Echt een cadeautje midden in de natuur.", tip: "Ideaal voor 1 onvergetelijke nacht na Oud & Nieuw!" },
+          { name: "Killawasi Lodge (Yanque)", tag: "Boutique • Kleinschalig", desc: "Warm, door een familie gerunde eco-lodge met stenen huisjes, mooie tuin en uitzicht over de vallei.", tip: "Super persoonlijke service en scherpere prijs dan Colca Lodge." }
+        ]
+      },
+      {
+        id: "cusco",
+        shortDate: "4–5 jan",
+        fullDate: "ma 4 jan – di 5 jan (2 nachten vóór trek)",
+        name: "Cusco",
+        altitude: "3.400 m",
+        phase: "acclimatiseren",
+        phaseLabel: "Klaarstomen & briefing",
+        tagline: "Inca-hoofdstad, steegjes van San Blas, laatste acclimatisatie & Salkantay-briefing",
+        altitudeTip: "<strong>Laatste check voor Salkantay:</strong> Na Arequipa + Colca voelt Cusco (3.400 m) veel makkelijker! Loop op <strong>di 5 jan</strong> rustig omhoog naar <strong>Sacsayhuamán (~3.700 m)</strong> ('climb high, sleep low'). Zorg dat je eind middag bij de verplichte trek-briefing bent en laat je grote tassen bij het hotel.",
+        days: [
+          { d: "ma 4 jan", t: "Aankomst in Cusco (via ochtendvlucht AQP → CUZ of bus) → inchecken in San Blas → rustig dwalen langs Inca-muren & Plaza de Armas." },
+          { d: "di 5 jan", t: "Ochtend: korte acclimatisatiewandeling naar Sacsayhuamán (3.700 m) + Mercado San Pedro. Middag/avond: Salkantay-briefing, evt. wandelstokken huren, trek-duffel pakken!" }
+        ],
+        activities: [
+          { name: "Sacsayhuamán (acclimatisatiewandeling)", tag: "3.700 m • Slim", desc: "Gigantische Inca-muren direct boven Cusco. Rustig omhoog lopen is de perfecte laatste test voor je longen.", tip: "Loop op di 5 jan rustig op eigen tempo naar boven en pak evt. een taxi terug." },
+          { name: "Wijk San Blas & 12-hoekige steen", tag: "Sfeervol", desc: "Steile keienstraatjes vol ateliers, boetiekjes, koffiebarretjes en de beroemde Inca-steen op Calle Hatun Rumiyoc.", tip: "Heerlijke uitvalsbasis om te slapen — net boven de drukste toeristenstraten." },
+          { name: "Mercado Central de San Pedro", tag: "Lokaal", desc: "Kleurrijke markt voor verse fruitsapjes, snacks voor op de trek (noten, gedroogd fruit, cocabladeren) en warme alpacatruien.", tip: "Scoor hier je laatste trek-snacks op 5 jan." },
+          { name: "Salkantay-briefing & gear-check", tag: "Verplicht 5 jan", desc: "Meestal tussen 17:00 en 19:00 bij de aanbieder: je krijgt je duffelbag, paspoortcheck en laatste weerupdate voor de pas.", tip: "Vraag ook na of je wandelstokken/poncho kunt huren." }
+        ],
+        restaurants: [
+          { name: "Cicciolina", tag: "Topkeuze diner", desc: "Fantastische tapasbar & restaurant in een koloniaal pand bovenin; geweldige sfeer, wijn en verfijnde Peruaanse gerechten.", tip: "Super voor ma 4 jan of om op 9/10 jan de voltooide trek te vieren!" },
+          { name: "Morena Peruvian Kitchen", tag: "Modern Peruaans", desc: "Levendig en stijlvol vlak bij Plaza de Armas — geweldige lomo saltado, ceviche en cocktails.", tip: "Handig om even vooraf te reserveren." },
+          { name: "Jack's Café (San Blas)", tag: "Stevig ontbijt", desc: "Iconische ontbijt- en lunchplek met enorme porties pannenkoeken, eieren en koffie.", tip: "Perfect op di 5 jan of de ochtend ná de Salkantay-trek!" },
+          { name: "Green Point (San Blas)", tag: "Licht & gezond", desc: "Bekend veganistisch restaurant in een groene binnentuin — licht eten helpt op 3.400 m hoogte!", tip: "Fijn op de avond vóór vertrek van de trek." }
+        ],
+        hotels: [
+          { name: "Antigua Casona San Blas", tag: "Topkeuze • Zuurstof", desc: "Schitterend koloniaal herenhuis met open haard/vuurkorf op de binnenplaats én zuurstofverrijkte kamers tegen hoogteziekte!", tip: "Kies hetzelfde hotel voor 4–6 jan én 9–10 jan → grote bagage blijft er gratis staan." },
+          { name: "Casa San Blas Boutique Hotel", tag: "Warm & knus", desc: "Geliefd 3-sterren boutiquehotel met Andes-textiel, fijne douche en een warme kruik in je bed 's avonds.", tip: "Hele goede prijs-kwaliteit midden in San Blas." },
+          { name: "Illa Hotel", tag: "Originele Incamuren", desc: "Familiehotel in een rustig straatje in San Blas met echte Inca-muren, kunst en binnentuin.", tip: "Kleinschalig en super veilig voor bagage-opslag tijdens de trek." }
+        ]
+      },
+      {
+        id: "salkantay",
+        shortDate: "6–9 jan",
+        fullDate: "wo 6 jan – za 9 jan (4 dagen / 3 nachten)",
+        name: "Salkantay-trek → Machu Picchu",
+        altitude: "4.630 m pas → 2.050 m",
+        phase: "trek",
+        phaseLabel: "Hoogtepunt: 4-daagse trek",
+        tagline: "Van gletsjermeer & 4.630 m bergpas dwars door het nevelwoud naar Machu Picchu!",
+        altitudeTip: "<strong>Januari-check (regenseizoen):</strong> Tegen 6 jan zijn jullie al 9–10 dagen op hoogte! Op <strong>do 7 jan (Salkantay-pas, 4.630 m)</strong> kan het koud/nat/mistig zijn — neem goede regenjas, regenbroek, drybags, handschoenen, waterdichte wandelschoenen én <strong>origineel paspoort</strong> mee (verplicht voor Machu Picchu!).",
+        days: [
+          { d: "wo 6 jan", t: "Dag 1: Vroeg weg uit Cusco → Mollepata → Soraypampa (~3.900 m) + wandeling naar het turquoise Laguna Humantay (4.200 m). Slapen in sky domes / camp." },
+          { d: "do 7 jan", t: "Dag 2 (koninginnenrit!): Omhoog naar de Salkantay-pas (4.630 m!) langs gletsjer Nevado Salkantay → lange afdaling naar het groenere Chaullay (~2.900 m)." },
+          { d: "vr 8 jan", t: "Dag 3: Door het nevelwoud (koffieplantages, watervallen, orchideeën) richting Lucmabamba / Hidroeléctrica → lopen langs het spoor naar Aguas Calientes (2.050 m)." },
+          { d: "za 9 jan", t: "Dag 4: Vroeg omhoog naar Machu Picchu (2.430 m)! Rondleiding + genieten → middag/avond trein naar Ollantaytambo + transfer terug naar Cusco." }
+        ],
+        activities: [
+          { name: "Laguna Humantay (4.200 m)", tag: "Dag 1", desc: "Steile maar korte klim vanuit Soraypampa naar een felblauw gletsjermeer onder besneeuwde toppen.", tip: "Rustig tempo lopen — morgen wacht de pas!" },
+          { name: "Salkantay-pas (4.630 m)", tag: "Dag 2 • Piek", desc: "Het hoogste punt van de hele reis, recht onder de 6.271 m hoge berg Salkantay. Daarna duik je in één dag van sneeuwgrens naar subtropisch dal.", tip: "Wandelstokken zijn goud waard voor je knieën tijdens de lange afdaling!" },
+          { name: "Nevelwoud & koffieproeverij", tag: "Dag 3", desc: "Spectaculaire klimaatovergang: van ruige Andes naar warm nevelwoud vol fruitbomen, vlinders en lokale koffieboeren.", tip: "Vanaf hier muggenspray (DEET) paraat hebben!" },
+          { name: "Machu Picchu (za 9 jan)", tag: "Dag 4 • Finale", desc: "De iconische Inca-citadel! Check bij het boeken direct welk circuit (bij voorkeur Circuit 2 voor het klassieke uitzicht) inbegrepen is.", tip: "Zorg dat je Machu Picchu-ticket op za 9 jan zo snel mogelijk vastligt!" }
+        ],
+        restaurants: [
+          { name: "Trek-maaltijden (dag 1–3)", tag: "Inbegrepen", desc: "Goede aanbieders nemen een eigen kok mee — je krijgt verrassend uitgebreide verse soepen, rijst/quinoa, pannenkoeken en warme thee in de tent.", tip: "Geef vooraf dieetwensen door bij je boeking." },
+          { name: "Indio Feliz (Aguas Calientes)", tag: "Avond 8 jan", desc: "Beroemde, gezellige Frans-Peruaanse bistro in Aguas Calientes — fijne oppepper vóór de vroege Machu Picchu-ochtend.", tip: "Als diner op dag 3 niet inbegrepen is (of als upgrade)." },
+          { name: "Tree House Restaurant (Aguas Calientes)", tag: "Sfeervol", desc: "Knus restaurantje met verse forel, pizza uit de oven en goede pisco sours.", tip: "Vroeg eten want za 9 jan gaat de wekker rond 04:30–05:00!" }
+        ],
+        hotels: [
+          { name: "Salkantay Trekking / Alpaca Expeditions", tag: "Top aanbieders", desc: "Bekende, betrouwbare operators met eigen glazen sky domes in Soraypampa, goede koks, klein groepsformaat en prima organisatie in het regenseizoen.", tip: "Check of Machu Picchu Circuit 2 + terugtrein op 9 jan direct beschikbaar zijn." },
+          { name: "KB Adventures / Machu Picchu Reservations", tag: "Scherpe prijs", desc: "Populaire mid-range alternatieven met veel vertrekdata (ook op wo 6 jan).", tip: "Check reviews over regenseizoen-materiaal en wat precies is inbegrepen." },
+          { name: "Hotel in Aguas Calientes (nacht 8–9 jan)", tag: "Meestal inbegrepen", desc: "Op nacht 3 slaap je heerlijk weer in een echt bed met warme douche in Aguas Calientes (bijv. Tierra Viva of Susanna Inn).", tip: "Vraag bij je trek-aanbieder welk hotel ze boeken." }
+        ]
+      },
+      {
+        id: "deel2",
+        shortDate: "10–23 jan",
+        fullDate: "zo 10 jan – za 23 jan (13 dagen — kies op gevoel!)",
+        name: "Deel 2 — Kies in Cusco hoe jullie je voelen",
+        altitude: "0 – 3.812 m",
+        phase: "open",
+        phaseLabel: "13 vrije dagen",
+        tagline: "Vier kant-en-klare scenario's om op 10 januari in Cusco uit te kiezen",
+        altitudeTip: "<strong>Enige regel vooraf:</strong> Geef bij de <strong>GGD in Rotterdam</strong> aan dat Amazone of Bolivia opties zijn (i.v.m. Gele Koorts-check). En zorg dat jullie uiterlijk <strong>vr 22 jan</strong> terug in Lima zijn voor de avondvlucht op <strong>za 23 jan</strong>!",
+        days: [
+          { d: "zo 10 jan", t: "Bijkomen in Cusco (3.400 m): uitslapen, massage, lekker eten (Cicciolina!) en kiezen tussen Optie A, B, C of D." },
+          { d: "11–21 jan", t: "11 volle dagen voor jullie gekozen vervolg (Heilige Vallei + Kust, Amazone, of Bolivia/Uyuni!)." },
+          { d: "22–23 jan", t: "Afsluiter in Lima (eten bij Mérito of Siete!) → za 23 jan avond terugvlucht → zo 24 jan thuis." }
+        ],
+        activities: [
+          { name: "Optie A — Chill, Heilige Vallei & Warme Kust", tag: "Rustig • Zon", desc: "3 dagen ontspannen in de Heilige Vallei (2.800 m: Pisac, Maras, Moray) → vlucht Lima + 4 dagen Paracas & Huacachina (zomerweer: 25–30 °C, zee, duinen, pisco) → 2–3 dagen culinair Lima.", tip: "Beste keus als jullie na de trek zin hebben in warmte, zon & benen omhoog!" },
+          { name: "Optie B — Amazone (Puerto Maldonado / Tambopata)", tag: "Natuur • 1u vlucht", desc: "Directe vlucht vanuit Cusco (~1 uur) naar een junglelodge aan de Tambopata-rivier (3–4 nachten: ara's, reuzenotters, kaaimannen, nachtwandeling) → vlucht naar Lima + paar dagen kust.", tip: "Super makkelijk aan te plakken; check Gele Koorts bij GGD Rotterdam!" },
+          { name: "Optie C — Bolivia: La Paz & Salar de Uyuni", tag: "Episch • Spiegel!", desc: "Cusco → Titicacameer/Copacabana → La Paz (kabelbanen) → vlucht naar Uyuni voor de zoutvlakte in hét beroemde januari-spiegeleffect! Terugvlucht La Paz → Lima uiterlijk 21–22 jan.", tip: "NL-paspoort is visumvrij! Wel het actiefst — neem sandalen & bufferdagen." },
+          { name: "Optie D — Peru Compleet (Vallei + Titicaca + Kust)", tag: "Gevarieerd", desc: "3 dagen Heilige Vallei + 2–3 dagen Puno/Titicacameer (3.812 m — nu top geacclimatiseerd!) + afsluiten aan de warme kust (Paracas/Lima).", tip: "Alles binnen Peru zonder grensovergang, toch enorme afwisseling." }
+        ],
+        restaurants: [
+          { name: "Mérito (Barranco, Lima)", tag: "Di–za • Bewaren!", desc: "Een van de populairste restaurants van Zuid-Amerika (Latijns-Amerikaanse fusion). Op 28 dec dicht (maandag), dus perfect voor 21–22 jan!", tip: "Reserveer zodra je weet op welke dag je terug bent in Lima." },
+          { name: "Siete (Barranco, Lima)", tag: "Di–za • Trendy", desc: "Intieme, moderne bistro in Barranco — geweldige afsluiter van de reis.", tip: "Zondagavond & maandag dicht, dus ideaal op het einde van de trip." },
+          { name: "El Huacatay (Urubamba) / Chuncho (Ollantaytambo)", tag: "Heilige Vallei", desc: "Super fijne, sfeervolle restaurants in de Heilige Vallei met lokale ingrediënten als jullie Optie A/D kiezen.", tip: "Combineer met een relaxte middag bij Maras/Moray." },
+          { name: "El Piloto / kusttentjes (Paracas)", tag: "Warme kust", desc: "Verse gegrilde vis en ceviche met je voeten bijna in het zand.", tip: "Heerlijk contrast na 2 weken Andes!" }
+        ],
+        hotels: [
+          { name: "Sol y Luna / Las Qolqas (Heilige Vallei)", tag: "Vallei • Relax", desc: "Groene tuinen, spa en rust op 2.800 m — geweldige plekken om de spierpijn van de Salkantay-trek eruit te zwemmen.", tip: "Las Qolqas EcoResort in Ollantaytambo is een hele leuke glamping-optie!" },
+          { name: "Refugio Amazonas / Posada Amazonas (Tambopata)", tag: "Amazone • Lodge", desc: "Hoog gewaardeerde eco-lodges met uitzichttoren boven het bladerdak, gidsen en all-inclusive maaltijden.", tip: "Boek 3 nachten voor de kleilik met ara's." },
+          { name: "Hotel Paracas / Aranwa Paracas", tag: "Kust • Zon", desc: "Direct aan zee met zwembad (of boetiekopties in Paracas zelf) om bij te komen in de januarizon.", tip: "Zomerhoogseizoen aan de kust — paar dagen vooraf boeken is slim." },
+          { name: "Hotel Mitru Sur / Atix Hotel (La Paz)", tag: "Bolivia-optie", desc: "Fijne, moderne designhotels in de veilige, gezellige wijk Calacoto/Zona Sur in La Paz.", tip: "Zona Sur ligt bovendien ~400 m lager dan het centrum van La Paz." }
+        ]
+      }
+    ];
+
+    let activePlaceId = "arequipa";
+    let activeSubTab = "activities";
+
+    function renderAltitudeChart() {
+      const svg = document.getElementById("altSvg");
+      const pts = [
+        { id: "lima", x: 58, alt: 0, label: "0 m" },
+        { id: "arequipa", x: 175, alt: 2300, label: "2.300 m" },
+        { id: "colca", x: 248, alt: 4910, label: "4.910 m pas*", pass: true },
+        { id: "colca", x: 292, alt: 3450, label: "3.450 m", labelDx: 16 },
+        { id: "cusco", x: 408, alt: 3400, label: "3.400 m" },
+        { id: "salkantay", x: 505, alt: 4630, label: "4.630 m pas" },
+        { id: "salkantay", x: 558, alt: 2050, label: "2.050 m" },
+        { id: "deel2", x: 642, alt: 3400, label: "3.400 m" }
+      ];
+
+      const yMin = 158, yMax = 28, maxAlt = 5100;
+      const yOf = (a) => Math.round(yMin - (a / maxAlt) * (yMin - yMax));
+
+      let html = "";
+      [2000, 3500, 4630].forEach((ga) => {
+        const y = yOf(ga);
+        html += `<line x1="12" y1="${y}" x2="688" y2="${y}" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3 4" />`;
+        html += `<text x="12" y="${y - 3}" fill="currentColor" fill-opacity="0.38" font-size="9.5" font-family="ui-monospace, monospace">${ga}m</text>`;
+      });
+
+      const sleepPts = pts.filter((p) => !p.pass);
+      html += `<line x1="${sleepPts[0].x}" y1="${yOf(sleepPts[0].alt)}" x2="${sleepPts[1].x}" y2="${yOf(sleepPts[1].alt)}" stroke="#3b82f6" stroke-width="2.2" stroke-dasharray="5 5" opacity="0.85" />`;
+
+      const aq = pts[1], pa = pts[2], co = pts[3];
+      html += `<polyline points="${aq.x},${yOf(aq.alt)} ${pa.x},${yOf(pa.alt)} ${co.x},${yOf(co.alt)}" fill="none" stroke="#d49428" stroke-width="1.8" stroke-dasharray="4 4" opacity="0.75" />`;
+
+      const mountainPts = sleepPts.slice(1);
+      const polyStr = mountainPts.map((p) => `${p.x},${yOf(p.alt)}`).join(" ");
+      const areaStr = `${mountainPts[0].x},${yMin} ${polyStr} ${mountainPts[mountainPts.length - 1].x},${yMin}`;
+      html += `<polygon points="${areaStr}" fill="#2f9e79" fill-opacity="0.09" />`;
+      html += `<polyline points="${polyStr}" fill="none" stroke="#d49428" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />`;
+
+      const cu = sleepPts[3], sp = sleepPts[4], ac = sleepPts[5];
+      html += `<polyline points="${cu.x},${yOf(cu.alt)} ${sp.x},${yOf(sp.alt)} ${ac.x},${yOf(ac.alt)}" fill="none" stroke="#d96348" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" />`;
+
+      pts.forEach((p) => {
+        const y = yOf(p.alt);
+        const isSel = p.id === activePlaceId;
+        const fill = p.pass ? "#d49428" : (p.id === "salkantay" ? "#d96348" : (p.id === "deel2" ? "#8b6bc6" : (p.id === "lima" ? "#7f7e78" : "#2f9e79")));
+        const r = p.pass ? 4 : (isSel ? 6.5 : 5);
+        const labelY = p.alt === 2050 ? y + 16 : y - 10;
+        const labelX = p.x + (p.labelDx || 0);
+        html += `<g style="cursor:pointer;" onclick="selectPlace('${p.id}')">`;
+        if (isSel && !p.pass) {
+          html += `<circle cx="${p.x}" cy="${y}" r="11" fill="${fill}" fill-opacity="0.22" />`;
+        }
+        html += `<circle cx="${p.x}" cy="${y}" r="${r}" fill="${fill}" stroke="#ffffff" stroke-width="${p.pass ? 1.2 : 2}" />`;
+        html += `<text x="${labelX}" y="${labelY}" text-anchor="middle" fill="currentColor" fill-opacity="${isSel ? 1 : 0.72}" font-size="${isSel ? 11 : 10}" font-weight="${isSel ? 700 : 500}" font-family="ui-monospace, monospace">${p.label}</text>`;
+        html += `</g>`;
+      });
+
+      svg.innerHTML = html;
+    }
+
+    function renderTimeline() {
+      const row = document.getElementById("timelineRow");
+      row.innerHTML = PLACES.map((p) => {
+        const isAct = p.id === activePlaceId;
+        const col = PHASE_COLOR[p.phase];
+        return `
+          <button class="tl-btn ${isAct ? "active" : ""}" data-phase="${p.phase}" onclick="selectPlace('${p.id}')">
+            <div class="tl-top">
+              <span class="tl-date">${p.shortDate}</span>
+              <span class="tl-dot" style="background:${col}"></span>
+            </div>
+            <div class="tl-place">${p.id === "salkantay" ? "Salkantay" : (p.id === "deel2" ? "Deel 2" : p.name)}</div>
+            <div class="tl-alt">${p.id === "salkantay" ? "4.630 m pas" : p.altitude}</div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderDetail() {
+      const p = PLACES.find((x) => x.id === activePlaceId) || PLACES[0];
+      const col = PHASE_COLOR[p.phase];
+
+      const tabs = [
+        { id: "activities", label: p.id === "deel2" ? "🧭 4 Vervolg-opties" : "🎯 Doen & zien", count: p.activities.length },
+        { id: "restaurants", label: "🍽️ Restaurants", count: p.restaurants.length },
+        { id: "hotels", label: p.id === "salkantay" ? "⛺ Aanbieders & slapen" : "🏨 Hotels", count: p.hotels.length },
+        { id: "days", label: "📅 Dag-voor-dag", count: p.days.length }
+      ];
+
+      let bodyHtml = "";
+      if (activeSubTab === "days") {
+        bodyHtml = `<div class="day-strip">` + p.days.map((d) => `
+          <div class="day-row">
+            <span class="day-date">${d.d}</span>
+            <span>${d.t}</span>
+          </div>
+        `).join("") + `</div>`;
+      } else {
+        const items = p[activeSubTab] || [];
+        bodyHtml = `<div class="cards-grid">` + items.map((it) => `
+          <div class="item-card">
+            <div class="item-top">
+              <span class="item-name">${it.name}</span>
+              <span class="item-tag">${it.tag}</span>
+            </div>
+            <div class="item-desc">${it.desc}</div>
+            ${it.tip ? `<div class="item-tip">💡 ${it.tip}</div>` : ""}
+          </div>
+        `).join("") + `</div>`;
+      }
+
+      document.getElementById("placeDetail").innerHTML = `
+        <div class="place-header">
+          <div class="place-title-group">
+            <div class="place-title">${p.name}</div>
+            <div class="place-tagline">${p.tagline}</div>
+          </div>
+          <div class="badges">
+            <span class="pill">${p.fullDate}</span>
+            <span class="pill">⛰️ ${p.altitude}</span>
+            <span class="pill pill-phase" style="background:${col}">${p.phaseLabel}</span>
+          </div>
+        </div>
+
+        <div class="subtabs">
+          ${tabs.map((t) => `
+            <button class="subtab ${activeSubTab === t.id ? "active" : ""}" onclick="selectSubTab('${t.id}')">
+              ${t.label} (${t.count})
+            </button>
+          `).join("")}
+        </div>
+
+        ${bodyHtml}
+
+        <div class="callout">${p.altitudeTip}</div>
+      `;
+    }
+
+    window.selectPlace = function (id) {
+      activePlaceId = id;
+      renderAltitudeChart();
+      renderTimeline();
+      renderDetail();
+    };
+
+    window.selectSubTab = function (tab) {
+      activeSubTab = tab;
+      renderDetail();
+    };
+
+    // Light / Dark theme toggle
+    const themeBtn = document.getElementById("themeBtn");
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      themeBtn.textContent = t === "light" ? "🌙 Donker" : "☀️ Licht";
+      try { localStorage.setItem("peru-site-theme", t); } catch (_) {}
+    }
+    const savedTheme = (() => { try { return localStorage.getItem("peru-site-theme"); } catch (_) { return null; } })();
+    applyTheme(savedTheme || "dark");
+    themeBtn.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      applyTheme(cur === "light" ? "dark" : "light");
+    });
+
+    renderAltitudeChart();
+    renderTimeline();
+    renderDetail();
+  </script>
+</body>
+</html>

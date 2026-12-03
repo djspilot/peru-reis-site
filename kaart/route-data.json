@@ -1,0 +1,214 @@
+{
+  "trip": {
+    "title": "Reis naar Peru (27 dec 2026 – 23 jan 2027)",
+    "startDate": "2026-12-27",
+    "endDate": "2027-01-23"
+  },
+  "stops": [
+    {
+      "id": "lima-aankomst",
+      "name": "Lima",
+      "subtitle": "Aankomst & dagje stad",
+      "dateStart": "2026-12-27",
+      "dateEnd": "2026-12-28",
+      "dateLabel": "27–28 dec",
+      "altitude": 0,
+      "phase": "aankomst",
+      "transportFromPrev": "start",
+      "lat": -12.1211,
+      "lng": -77.0297,
+      "notes": "zo 27 dec aankomst ~18:10, avond chillen. ma 28 dec: stad in (Miraflores/Barranco) + Acetazolamida 250 mg (Diamox) halen bij Inkafarma/Mifarma. Vliegen naar Arequipa op ma 28 dec avond of di 29 dec ochtend."
+    },
+    {
+      "id": "arequipa",
+      "name": "Arequipa",
+      "subtitle": "Wennen + Oud & Nieuw!",
+      "dateStart": "2026-12-29",
+      "dateEnd": "2027-01-01",
+      "dateLabel": "29 dec – 1 jan",
+      "altitude": 2300,
+      "phase": "acclimatiseren",
+      "transportFromPrev": "vlucht",
+      "lat": -16.3989,
+      "lng": -71.5350,
+      "notes": "Vlucht LIM → AQP (28 dec avond of 29 dec ochtend). Rustig wennen op 2.300 m: Santa Catalina, Yanahuara, picanterías, Ruta del Sillar, Museo Santuarios Andinos. do 31 dec: Oud & Nieuw vieren! vr 1 jan: bijkomen."
+    },
+    {
+      "id": "patapampa",
+      "name": "Patapampa-pas",
+      "subtitle": "Passage onderweg",
+      "dateStart": "2027-01-02",
+      "dateEnd": "2027-01-02",
+      "dateLabel": "2 jan (pas)",
+      "altitude": 4910,
+      "phase": "acclimatiseren",
+      "transportFromPrev": "overland",
+      "isWaypoint": true,
+      "lat": -15.7244,
+      "lng": -71.5944,
+      "notes": "Hoogste punt onderweg van Arequipa naar Colca (~4.910 m). Alleen korte stop/passage in bus of auto — we slapen hier niet."
+    },
+    {
+      "id": "colca",
+      "name": "Colca Canyon",
+      "subtitle": "Acclimatisatie-tussenstap",
+      "dateStart": "2027-01-02",
+      "dateEnd": "2027-01-03",
+      "dateLabel": "2–3 jan",
+      "altitude": 3450,
+      "phase": "acclimatiseren",
+      "transportFromPrev": "overland",
+      "lat": -15.6500,
+      "lng": -71.6531,
+      "notes": "Tip: slapen in Yanque (~3.420 m) of Coporaque (iets lager dan Chivay) + warmwaterbronnen. Ochtend 3 jan: Cruz del Cóndor & wandeling langs de kloof, daarna door richting Cusco (via AQP + vlucht of bus)."
+    },
+    {
+      "id": "cusco-prep",
+      "name": "Cusco (voorbereiding)",
+      "subtitle": "Klaarstomen + briefing",
+      "dateStart": "2027-01-04",
+      "dateEnd": "2027-01-05",
+      "dateLabel": "4–5 jan",
+      "altitude": 3400,
+      "phase": "reserve",
+      "transportFromPrev": "vlucht",
+      "lat": -13.5167,
+      "lng": -71.9788,
+      "notes": "Laatste acclimatisatie op 3.400 m (tip: rustige wandeling naar Sacsayhuamán ~3.700 m op 5 jan). di 5 jan avond: verplichte Salkantay-briefing, grote tassen achterlaten in hotel."
+    },
+    {
+      "id": "salkantay-d1",
+      "name": "Soraypampa & Humantay",
+      "subtitle": "Salkantay-trek dag 1",
+      "dateStart": "2027-01-06",
+      "dateEnd": "2027-01-06",
+      "dateLabel": "6 jan",
+      "altitude": 3900,
+      "phase": "trek",
+      "transportFromPrev": "trek",
+      "lat": -13.3917,
+      "lng": -72.5733,
+      "notes": "Start 4-daagse Salkantay-trek op wo 6 jan vanuit Cusco via Mollepata naar Soraypampa (~3.900 m) + wandeling naar Laguna Humantay (4.200 m)."
+    },
+    {
+      "id": "salkantay-pas",
+      "name": "Salkantay-pas",
+      "subtitle": "Salkantay-trek dag 2 (pas)",
+      "dateStart": "2027-01-07",
+      "dateEnd": "2027-01-07",
+      "dateLabel": "7 jan",
+      "altitude": 4630,
+      "phase": "trek",
+      "transportFromPrev": "trek",
+      "lat": -13.3372,
+      "lng": -72.5806,
+      "notes": "Hoogtepunt van de trek: over de Salkantay-pas (4.630 m) en lange afdaling naar Chaullay / Collpapampa (~2.900 m)."
+    },
+    {
+      "id": "aguas-calientes",
+      "name": "Aguas Calientes",
+      "subtitle": "Salkantay-trek dag 3",
+      "dateStart": "2027-01-08",
+      "dateEnd": "2027-01-08",
+      "dateLabel": "8 jan",
+      "altitude": 2050,
+      "phase": "trek",
+      "transportFromPrev": "trek",
+      "lat": -13.1547,
+      "lng": -72.5254,
+      "notes": "Verder omlaag door het nevelwoud via Lucmabamba / Hidroeléctrica naar Aguas Calientes (2.050 m)."
+    },
+    {
+      "id": "machu-picchu",
+      "name": "Machu Picchu",
+      "subtitle": "Salkantay-trek dag 4",
+      "dateStart": "2027-01-09",
+      "dateEnd": "2027-01-09",
+      "dateLabel": "9 jan",
+      "altitude": 2430,
+      "phase": "trek",
+      "transportFromPrev": "trek",
+      "lat": -13.1631,
+      "lng": -72.5450,
+      "notes": "za 9 jan: ochtendbezoek aan Machu Picchu! Daarna trein vanuit Aguas Calientes naar Ollantaytambo en transfer terug naar Cusco."
+    },
+    {
+      "id": "cusco-beslissen",
+      "name": "Cusco (bijkomen)",
+      "subtitle": "Uitrusten & vervolg",
+      "dateStart": "2027-01-10",
+      "dateEnd": "2027-01-10",
+      "dateLabel": "10 jan",
+      "altitude": 3400,
+      "phase": "beslissen",
+      "transportFromPrev": "overland",
+      "lat": -13.5240,
+      "lng": -71.9710,
+      "notes": "Terug in Cusco na de trek. Hierna nog 13 dagen (10–23 jan) vrij in te vullen vóór de terugvlucht!"
+    },
+    {
+      "id": "lima-terug",
+      "name": "Lima Airport (terug)",
+      "subtitle": "Avondvlucht terug",
+      "dateStart": "2027-01-23",
+      "dateEnd": "2027-01-23",
+      "dateLabel": "23 jan",
+      "altitude": 0,
+      "phase": "aankomst",
+      "transportFromPrev": "vlucht",
+      "lat": -12.0219,
+      "lng": -77.1143,
+      "notes": "Terugvlucht za 23 jan avond vanuit Lima (aankomst thuis zo 24 jan). Advies: op 22 jan of vroeg op 23 jan al in Lima zijn."
+    }
+  ],
+  "ideas": [
+    {
+      "id": "idea-heilige-vallei",
+      "name": "Heilige Vallei (na de trek)",
+      "altitude": 2800,
+      "lat": -13.3043,
+      "lng": -72.1157,
+      "notes": "Idee voor 10–23 jan: 2–3 relaxte dagen op 2.800 m (Pisac, Moray, Maras, Ollantaytambo) om bij te komen na de Salkantay-trek."
+    },
+    {
+      "id": "idea-amazone",
+      "name": "Puerto Maldonado (Amazone)",
+      "altitude": 183,
+      "lat": -12.5933,
+      "lng": -69.1891,
+      "notes": "Idee voor 10–23 jan: ~1 uur vliegen vanuit Cusco, 3–4 dagen Tambopata regenwoudlodge."
+    },
+    {
+      "id": "idea-titicaca",
+      "name": "Puno & Titicacameer",
+      "altitude": 3812,
+      "lat": -15.8402,
+      "lng": -70.0219,
+      "notes": "Idee voor 10–23 jan: na de Salkantay-trek zijn we al top geacclimatiseerd voor 3.812 m."
+    },
+    {
+      "id": "idea-paracas",
+      "name": "Paracas & Huacachina",
+      "altitude": 50,
+      "lat": -13.8350,
+      "lng": -76.2508,
+      "notes": "Idee voor 10–23 jan: zon, zee & zandduinen aan de kust (lekker warm in januari!) op weg terug naar Lima."
+    },
+    {
+      "id": "idea-lapaz",
+      "name": "La Paz (Bolivia)",
+      "altitude": 3640,
+      "lat": -16.4897,
+      "lng": -68.1193,
+      "notes": "Idee voor 10–23 jan (Bolivia-optie): kabelbanen, Valle de la Luna, vlucht naar Uyuni én terugvlucht naar Lima."
+    },
+    {
+      "id": "idea-uyuni",
+      "name": "Salar de Uyuni (Bolivia)",
+      "altitude": 3656,
+      "lat": -20.1338,
+      "lng": -67.4891,
+      "notes": "Idee voor 10–23 jan (Bolivia-optie): januari = hét beroemde spiegeleffect-seizoen op de zoutvlakte! Visumvrij met NL-paspoort."
+    }
+  ]
+}

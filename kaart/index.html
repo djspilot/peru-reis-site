@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peru Interactieve Kaart (27 dec – 23 jan)</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <style>
+    :root {
+      --bg: #131312;
+      --fg: #f4f3ef;
+      --card: #1c1c1a;
+      --sec: #252522;
+      --muted-fg: #a3a199;
+      --border: #31312c;
+      --radius: 12px;
+      --primary: #2f9e79;
+      --primary-fg: #ffffff;
+      --phase-aankomst: #7c7b75;
+      --phase-acclimatiseren: #2f9e79;
+      --phase-reserve: #6b7280;
+      --phase-trek: #d96348;
+      --phase-beslissen: #8b6bc6;
+      --phase-idea: #d99b26;
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f4ef;
+      --fg: #1b1b18;
+      --card: #ffffff;
+      --sec: #f0ede6;
+      --muted-fg: #5e5d56;
+      --border: #dedad0;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 16px;
+      text-decoration: none;
+      color: var(--fg);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted-fg);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav a, .nav button {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .nav a.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .nav a:hover:not(.active), .nav button:hover {
+      border-color: var(--primary);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 18px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .scrubber-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .scrubber-date {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .date-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .active-where { font-size: 14.5px; font-weight: 700; }
+    .active-meta { font-size: 12.5px; color: var(--muted-fg); }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--sec);
+      color: var(--fg);
+      cursor: pointer;
+    }
+
+    button:hover { opacity: 0.9; border-color: var(--primary); }
+    button.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    button.btn-accent { background: var(--phase-trek); border-color: var(--phase-trek); color: #fff; }
+    button.btn-ghost { background: transparent; }
+
+    .slider-wrap { display: flex; align-items: center; gap: 10px; }
+    .slider-wrap input[type="range"] { flex: 1; accent-color: var(--primary); cursor: pointer; }
+    .slider-bound { font-size: 11.5px; color: var(--muted-fg); font-family: ui-monospace, monospace; white-space: nowrap; }
+
+    .active-notes {
+      margin-top: 8px;
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--muted-fg);
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .map-shell {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    #map { width: 100%; height: 470px; z-index: 1; }
+
+    .map-pick-banner {
+      display: none;
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 900;
+      background: #d96348;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+    .map-pick-banner.visible { display: block; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted-fg);
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--card);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .dot-swatch { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .line-swatch { width: 18px; height: 0; border-top: 2.5px solid; display: inline-block; }
+
+    .stop-marker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: #fff;
+      font-weight: 700;
+      font-size: 11px;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+      transition: transform 0.15s;
+    }
+    .stop-marker.is-active {
+      transform: scale(1.28);
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.45), 0 3px 10px rgba(0, 0, 0, 0.55);
+    }
+    .stop-marker.is-idea { border-style: dashed; font-size: 12px; }
+
+    .stops-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .stops-title { font-size: 14.5px; font-weight: 700; }
+
+    .stops-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+    }
+
+    .stop-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 11px;
+      background: var(--sec);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .stop-card:hover, .stop-card.active { border-color: var(--primary); }
+    .stop-card.active { box-shadow: inset 0 0 0 1px var(--primary); }
+    .stop-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .stop-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; font-family: ui-monospace, monospace; }
+    .stop-num { width: 18px; height: 18px; border-radius: 50%; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; flex-shrink: 0; }
+    .stop-alt { font-size: 11px; font-family: ui-monospace, monospace; color: var(--muted-fg); }
+    .stop-name { font-size: 13.5px; font-weight: 700; }
+    .stop-sub { font-size: 12px; color: var(--muted-fg); }
+    .stop-actions { display: flex; gap: 4px; margin-top: 4px; }
+    .stop-actions button { font-size: 11px; padding: 2px 7px; }
+
+    .editor { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .editor.open { display: block; }
+    .editor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .field { display: flex; flex-direction: column; gap: 3px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 11px; color: var(--muted-fg); font-weight: 500; }
+    .field input, .field select, .field textarea {
+      font-family: inherit;
+      font-size: 12.5px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+    }
+    .field textarea { min-height: 54px; resize: vertical; }
+    .editor-footer { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+    .toast { font-size: 12px; color: var(--primary); font-weight: 600; }
+
+    .popup-title { font-weight: 700; font-size: 14px; margin-bottom: 2px; color: #1a1a18; }
+    .popup-meta { font-size: 12px; color: #555; margin-bottom: 6px; }
+    .popup-notes { font-size: 12px; color: #333; line-height: 1.4; }
+
+    @media (max-width: 600px) {
+      #map { height: 370px; }
+      .stops-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../">
+        <span>🇵🇪 Peru Reisgids</span>
+        <span class="brand-sub">27 dec 2026 – 23 jan 2027</span>
+      </a>
+      <nav class="nav">
+        <a href="../">✨ Reisgids &amp; Tijdlijn</a>
+        <a href="./" class="active">🗺️ Interactieve Kaart</a>
+        <button id="themeBtn" type="button" title="Wissel licht/donker thema">☀️ Licht</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <div class="scrubber-header">
+        <div class="scrubber-date">
+          <span class="date-pill" id="activeDatePill">27–28 dec</span>
+          <span class="active-where" id="activeWhere">Lima — Aankomst &amp; dagje stad</span>
+          <span class="active-meta" id="activeMeta">0 m • aankomst</span>
+        </div>
+        <div class="controls-row">
+          <button id="btnFitAll" class="active" type="button">Hele route</button>
+          <button id="btnZoomSalkantay" class="btn-accent" type="button">Salkantay-trek</button>
+          <button id="btnToggleIdeas" class="active" type="button">Ideeën 10–23 jan</button>
+        </div>
+      </div>
+
+      <div class="slider-wrap">
+        <span class="slider-bound">27 dec</span>
+        <input type="range" id="daySlider" min="0" max="27" value="0" step="1" aria-label="Kies datum in de reis" />
+        <span class="slider-bound">23 jan</span>
+      </div>
+
+      <div class="active-notes" id="activeNotes"></div>
+    </section>
+
+    <section class="map-shell">
+      <div class="map-pick-banner" id="pickBanner">Klik op de kaart om een nieuwe locatie te kiezen…</div>
+      <div id="map"></div>
+      <div class="legend">
+        <span class="legend-item"><span class="dot-swatch" style="background: var(--phase-aankomst)"></span> Aankomst / terug</span>
+        <span class="legend-item"><span class="dot-swatch" style="background: var(--phase-acclimatiseren)"></span> Acclimatiseren</span>
+        <span class="legend-item"><span class="dot-swatch" style="background: var(--phase-reserve)"></span> Voorbereiding</span>
+        <span class="legend-item"><span class="dot-swatch" style="background: var(--phase-trek)"></span> Salkantay-trek</span>
+        <span class="legend-item"><span class="dot-swatch" style="background: var(--phase-beslissen)"></span> Bijkomen / vervolg</span>
+        <span class="legend-item"><span class="line-swatch" style="border-color: #3b82f6; border-top-style: dashed;"></span> Vlucht</span>
+        <span class="legend-item"><span class="line-swatch" style="border-color: #2f9e79;"></span> Overland</span>
+        <span class="legend-item"><span class="line-swatch" style="border-color: #d96348;"></span> Trek</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="stops-header">
+        <span class="stops-title">Punten &amp; data (klik om te focussen of aan te passen)</span>
+        <div class="controls-row">
+          <span class="toast" id="headerToast"></span>
+          <button id="btnAddStop" type="button">+ Punt toevoegen</button>
+          <button id="btnCopyJson" type="button">Kopieer JSON</button>
+          <button id="btnReset" class="btn-ghost" type="button">Reset</button>
+        </div>
+      </div>
+
+      <div class="stops-list" id="stopsList"></div>
+
+      <div class="editor" id="editor">
+        <div class="editor-grid">
+          <div class="field"><label for="edName">Plek</label><input id="edName" type="text" /></div>
+          <div class="field"><label for="edSubtitle">Korte omschrijving</label><input id="edSubtitle" type="text" /></div>
+          <div class="field"><label for="edDateStart">Vanaf</label><input id="edDateStart" type="date" /></div>
+          <div class="field"><label for="edDateEnd">T/m</label><input id="edDateEnd" type="date" /></div>
+          <div class="field"><label for="edAltitude">Hoogte (m)</label><input id="edAltitude" type="number" step="10" /></div>
+          <div class="field">
+            <label for="edPhase">Fase</label>
+            <select id="edPhase">
+              <option value="aankomst">Aankomst / terug</option>
+              <option value="acclimatiseren">Acclimatiseren</option>
+              <option value="reserve">Voorbereiding</option>
+              <option value="trek">Salkantay-trek</option>
+              <option value="beslissen">Bijkomen / vervolg</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="edTransport">Vervoer vanaf vorige</label>
+            <select id="edTransport">
+              <option value="start">Start</option>
+              <option value="vlucht">Vlucht</option>
+              <option value="overland">Overland / bus / auto</option>
+              <option value="trek">Trek (lopen)</option>
+            </select>
+          </div>
+          <div class="field"><label for="edLat">Latitude</label><input id="edLat" type="number" step="0.0001" /></div>
+          <div class="field"><label for="edLng">Longitude</label><input id="edLng" type="number" step="0.0001" /></div>
+          <div class="field full"><label for="edNotes">Notities</label><textarea id="edNotes"></textarea></div>
+        </div>
+        <div class="editor-footer">
+          <div class="controls-row">
+            <button id="btnPickOnMap" type="button">📍 Kies op kaart</button>
+            <button id="btnSaveEdit" type="button" class="active">Opslaan</button>
+            <button id="btnCancelEdit" type="button" class="btn-ghost">Annuleren</button>
+            <button id="btnDeleteStop" type="button" class="btn-ghost" style="color: #ef4444;">Verwijderen</button>
+          </div>
+          <span class="toast" id="toast"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    const FALLBACK_DATA = {
+      trip: { startDate: "2026-12-27", endDate: "2027-01-23" },
+      stops: [
+        { id: "lima-aankomst", name: "Lima", subtitle: "Aankomst & dagje stad", dateStart: "2026-12-27", dateEnd: "2026-12-28", altitude: 0, phase: "aankomst", transportFromPrev: "start", lat: -12.1211, lng: -77.0297, notes: "zo 27 dec aankomst ~18:10, avond chillen. ma 28 dec: stad in (Miraflores/Barranco) + Acetazolamida 250 mg halen." },
+        { id: "arequipa", name: "Arequipa", subtitle: "Wennen + Oud & Nieuw!", dateStart: "2026-12-29", dateEnd: "2027-01-01", altitude: 2300, phase: "acclimatiseren", transportFromPrev: "vlucht", lat: -16.3989, lng: -71.5350, notes: "Vlucht LIM → AQP (28 dec avond of 29 dec ochtend). Rustig wennen op 2.300 m & Oud & Nieuw vieren!" },
+        { id: "patapampa", name: "Patapampa-pas", subtitle: "Passage onderweg", dateStart: "2027-01-02", dateEnd: "2027-01-02", altitude: 4910, phase: "acclimatiseren", transportFromPrev: "overland", isWaypoint: true, lat: -15.7244, lng: -71.5944, notes: "Korte pas-passage (~4.910 m) onderweg naar Colca — we slapen hier niet." },
+        { id: "colca", name: "Colca Canyon", subtitle: "Acclimatisatie-tussenstap", dateStart: "2027-01-02", dateEnd: "2027-01-03", altitude: 3450, phase: "acclimatiseren", transportFromPrev: "overland", lat: -15.6500, lng: -71.6531, notes: "Slapen in Yanque (~3.420 m) + warmwaterbronnen & Cruz del Cóndor." },
+        { id: "cusco-prep", name: "Cusco (voorbereiding)", subtitle: "Klaarstomen + briefing", dateStart: "2027-01-04", dateEnd: "2027-01-05", altitude: 3400, phase: "reserve", transportFromPrev: "vlucht", lat: -13.5167, lng: -71.9788, notes: "Laatste acclimatisatie (Sacsayhuamán ~3.700 m) + verplichte Salkantay-briefing op di 5 jan." },
+        { id: "salkantay-d1", name: "Soraypampa & Humantay", subtitle: "Salkantay-trek dag 1", dateStart: "2027-01-06", dateEnd: "2027-01-06", altitude: 3900, phase: "trek", transportFromPrev: "trek", lat: -13.3917, lng: -72.5733, notes: "Start 4-daagse Salkantay-trek vanuit Cusco → Soraypampa + Laguna Humantay (4.200 m)." },
+        { id: "salkantay-pas", name: "Salkantay-pas", subtitle: "Salkantay-trek dag 2 (pas)", dateStart: "2027-01-07", dateEnd: "2027-01-07", altitude: 4630, phase: "trek", transportFromPrev: "trek", lat: -13.3372, lng: -72.5806, notes: "Over de Salkantay-pas (4.630 m) en afdaling naar Chaullay (~2.900 m)." },
+        { id: "aguas-calientes", name: "Aguas Calientes", subtitle: "Salkantay-trek dag 3", dateStart: "2027-01-08", dateEnd: "2027-01-08", altitude: 2050, phase: "trek", transportFromPrev: "trek", lat: -13.1547, lng: -72.5254, notes: "Door het nevelwoud via Lucmabamba / Hidroeléctrica naar Aguas Calientes (2.050 m)." },
+        { id: "machu-picchu", name: "Machu Picchu", subtitle: "Salkantay-trek dag 4", dateStart: "2027-01-09", dateEnd: "2027-01-09", altitude: 2430, phase: "trek", transportFromPrev: "trek", lat: -13.1631, lng: -72.5450, notes: "za 9 jan: Machu Picchu! Daarna trein naar Ollantaytambo & terug naar Cusco." },
+        { id: "cusco-beslissen", name: "Cusco (bijkomen)", subtitle: "Uitrusten & vervolg", dateStart: "2027-01-10", dateEnd: "2027-01-10", altitude: 3400, phase: "beslissen", transportFromPrev: "overland", lat: -13.5240, lng: -71.9710, notes: "Terug in Cusco na de trek. 13 dagen (10–23 jan) vrij in te vullen!" },
+        { id: "lima-terug", name: "Lima Airport (terug)", subtitle: "Avondvlucht terug", dateStart: "2027-01-23", dateEnd: "2027-01-23", altitude: 0, phase: "aankomst", transportFromPrev: "vlucht", lat: -12.0219, lng: -77.1143, notes: "Terugvlucht za 23 jan avond vanuit Lima (aankomst thuis zo 24 jan)." }
+      ],
+      ideas: [
+        { id: "idea-heilige-vallei", name: "Heilige Vallei (na de trek)", altitude: 2800, lat: -13.3043, lng: -72.1157, notes: "Idee 10–23 jan: 2–3 relaxte dagen op 2.800 m." },
+        { id: "idea-amazone", name: "Puerto Maldonado (Amazone)", altitude: 183, lat: -12.5933, lng: -69.1891, notes: "Idee 10–23 jan: ~1u vliegen vanuit Cusco, 3–4d junglelodge." },
+        { id: "idea-titicaca", name: "Puno & Titicacameer", altitude: 3812, lat: -15.8402, lng: -70.0219, notes: "Idee 10–23 jan: Uros & Taquile (3.812 m)." },
+        { id: "idea-paracas", name: "Paracas & Huacachina", altitude: 50, lat: -13.8350, lng: -76.2508, notes: "Idee 10–23 jan: warm zomerweer, kust & zandduinen!" },
+        { id: "idea-lapaz", name: "La Paz (Bolivia)", altitude: 3640, lat: -16.4897, lng: -68.1193, notes: "Idee 10–23 jan: kabelbanen, Valle de la Luna & vlucht Uyuni/Lima." },
+        { id: "idea-uyuni", name: "Salar de Uyuni (Bolivia)", altitude: 3656, lat: -20.1338, lng: -67.4891, notes: "Idee 10–23 jan: hét beroemde januari-spiegeleffect!" }
+      ]
+    };
+
+    const PHASE_COLORS = {
+      aankomst: "#7c7b75",
+      acclimatiseren: "#2f9e79",
+      reserve: "#6b7280",
+      trek: "#d96348",
+      beslissen: "#8b6bc6",
+      idea: "#d99b26"
+    };
+
+    const STORAGE_KEY = "peru-reis-site-route-v1";
+    let baseData = JSON.parse(JSON.stringify(FALLBACK_DATA));
+    let state = JSON.parse(JSON.stringify(FALLBACK_DATA));
+    let activeStopId = null;
+    let editingStopId = null;
+    let pickingMapCoords = false;
+    let showIdeas = true;
+
+    const NL_DAYS = ["zo", "ma", "di", "wo", "do", "vr", "za"];
+    const NL_MONTHS = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
+
+    function parseIso(iso) {
+      const [y, m, d] = iso.split("-").map(Number);
+      return new Date(Date.UTC(y, m - 1, d));
+    }
+    function addDays(iso, offset) {
+      const dt = parseIso(iso);
+      dt.setUTCDate(dt.getUTCDate() + offset);
+      return dt.toISOString().slice(0, 10);
+    }
+    function formatShortDate(iso, withDay = true) {
+      if (!iso) return "";
+      const dt = parseIso(iso);
+      return withDay ? `${NL_DAYS[dt.getUTCDay()]} ${dt.getUTCDate()} ${NL_MONTHS[dt.getUTCMonth()]}` : `${dt.getUTCDate()} ${NL_MONTHS[dt.getUTCMonth()]}`;
+    }
+    function formatRange(start, end) {
+      if (!start) return "";
+      if (!end || start === end) return formatShortDate(start, false);
+      const s = parseIso(start), e = parseIso(end);
+      if (s.getUTCMonth() === e.getUTCMonth()) return `${s.getUTCDate()}–${e.getUTCDate()} ${NL_MONTHS[s.getUTCMonth()]}`;
+      return `${s.getUTCDate()} ${NL_MONTHS[s.getUTCMonth()]} – ${e.getUTCDate()} ${NL_MONTHS[e.getUTCMonth()]}`;
+    }
+
+    const map = L.map("map", { zoomControl: true }).setView([-14.2, -73.8], 6);
+    const osmStandard = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap contributors", maxZoom: 19 });
+    const esriTopo = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", { attribution: "Tiles &copy; Esri — World Topo Map", maxZoom: 18 });
+    const esriSat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { attribution: "Tiles &copy; Esri — World Imagery", maxZoom: 18 });
+    osmStandard.addTo(map);
+    L.control.layers({ "OpenStreetMap": osmStandard, "Terrein / Bergen (Topo)": esriTopo, "Satelliet": esriSat }, null, { position: "topright" }).addTo(map);
+
+    const routeLayer = L.layerGroup().addTo(map);
+    const markerLayer = L.layerGroup().addTo(map);
+    const ideaLayer = L.layerGroup().addTo(map);
+    const markerMap = new Map();
+
+    function makeStopIcon(num, color, isActive, isWaypoint) {
+      const size = isWaypoint ? 22 : 28;
+      return L.divIcon({
+        className: "",
+        iconSize: [size, size],
+        iconAnchor: [size / 2, size / 2],
+        html: `<div class="stop-marker ${isActive ? "is-active" : ""}" style="width:${size}px;height:${size}px;background:${color};">${num}</div>`
+      });
+    }
+
+    function makeIdeaIcon() {
+      return L.divIcon({
+        className: "",
+        iconSize: [24, 24],
+        iconAnchor: [12, 12],
+        html: `<div class="stop-marker is-idea" style="width:24px;height:24px;background:${PHASE_COLORS.idea};">?</div>`
+      });
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    }
+
+    function showToast(msg, inHeader = false) {
+      const el = document.getElementById(inHeader ? "headerToast" : "toast");
+      el.textContent = msg;
+      if (msg) setTimeout(() => { if (el.textContent === msg) el.textContent = ""; }, 3000);
+    }
+
+    function renderMap(shouldFit = false) {
+      routeLayer.clearLayers();
+      markerLayer.clearLayers();
+      ideaLayer.clearLayers();
+      markerMap.clear();
+
+      const stops = state.stops;
+      for (let i = 1; i < stops.length; i++) {
+        const prev = stops[i - 1], curr = stops[i];
+        const mode = curr.transportFromPrev || "overland";
+        let style = { color: "#2f9e79", weight: 3, opacity: 0.85 };
+        if (mode === "vlucht") style = { color: "#3b82f6", weight: 2.5, opacity: 0.75, dashArray: "7 7" };
+        else if (mode === "trek") style = { color: "#d96348", weight: 4, opacity: 0.95 };
+        L.polyline([[prev.lat, prev.lng], [curr.lat, curr.lng]], style).addTo(routeLayer);
+      }
+
+      stops.forEach((stop, idx) => {
+        const color = PHASE_COLORS[stop.phase] || PHASE_COLORS.aankomst;
+        const labelNum = stop.isWaypoint ? "•" : String(idx + 1);
+        const isActive = stop.id === activeStopId;
+        const marker = L.marker([stop.lat, stop.lng], {
+          icon: makeStopIcon(labelNum, color, isActive, stop.isWaypoint),
+          zIndexOffset: isActive ? 500 : (stop.phase === "trek" ? 200 : 100)
+        });
+        marker.bindPopup(`<div class="popup-title">${stop.name}</div><div class="popup-meta"><strong>${formatRange(stop.dateStart, stop.dateEnd)}</strong> • ${stop.altitude} m • ${stop.subtitle || stop.phase}</div><div class="popup-notes">${stop.notes || ""}</div>`);
+        marker.on("click", () => selectStop(stop.id, false));
+        marker.addTo(markerLayer);
+        markerMap.set(stop.id, marker);
+      });
+
+      if (showIdeas && Array.isArray(state.ideas)) {
+        state.ideas.forEach((idea) => {
+          const m = L.marker([idea.lat, idea.lng], { icon: makeIdeaIcon(), zIndexOffset: 50 });
+          m.bindPopup(`<div class="popup-title">💡 ${idea.name}</div><div class="popup-meta">Optie voor 10–23 jan • ${idea.altitude} m</div><div class="popup-notes">${idea.notes}</div>`);
+          m.addTo(ideaLayer);
+        });
+      }
+
+      if (shouldFit && stops.length > 0) {
+        map.fitBounds(L.latLngBounds(stops.map((s) => [s.lat, s.lng])), { padding: [36, 36] });
+      }
+    }
+
+    function renderStopsList() {
+      const list = document.getElementById("stopsList");
+      list.innerHTML = "";
+      state.stops.forEach((stop, idx) => {
+        const color = PHASE_COLORS[stop.phase] || PHASE_COLORS.aankomst;
+        const card = document.createElement("div");
+        card.className = "stop-card" + (stop.id === activeStopId ? " active" : "");
+        card.innerHTML = `
+          <div class="stop-card-top">
+            <span class="stop-badge"><span class="stop-num" style="background:${color};">${stop.isWaypoint ? "•" : idx + 1}</span>${formatRange(stop.dateStart, stop.dateEnd)}</span>
+            <span class="stop-alt">${stop.altitude} m</span>
+          </div>
+          <div class="stop-name">${stop.name}</div>
+          <div class="stop-sub">${stop.subtitle || ""}</div>
+          <div class="stop-actions">
+            <button type="button" data-edit="${stop.id}">Bewerken</button>
+            <button type="button" data-zoom="${stop.id}">Zoom</button>
+          </div>
+        `;
+        card.addEventListener("click", (e) => { if (!e.target.closest("button")) selectStop(stop.id, true); });
+        card.querySelector("[data-edit]").addEventListener("click", () => openEditor(stop.id));
+        card.querySelector("[data-zoom]").addEventListener("click", () => selectStop(stop.id, true, 12));
+        list.appendChild(card);
+      });
+    }
+
+    function updateHeaderForDate(isoDate) {
+      document.getElementById("activeDatePill").textContent = formatShortDate(isoDate, true);
+      const matches = state.stops.filter((s) => isoDate >= s.dateStart && isoDate <= s.dateEnd);
+      const main = matches.find((s) => !s.isWaypoint) || matches[0];
+      if (main) {
+        activeStopId = main.id;
+        document.getElementById("activeWhere").textContent = `${main.name}${main.subtitle ? " — " + main.subtitle : ""}`;
+        document.getElementById("activeMeta").textContent = `${main.altitude} m • ${main.phase}`;
+        document.getElementById("activeNotes").textContent = main.notes || "";
+      } else {
+        activeStopId = null;
+        document.getElementById("activeWhere").textContent = "Deel 2 — nog vrij in te vullen!";
+        document.getElementById("activeMeta").textContent = "13 dagen tussen Cusco (10 jan) en terugvlucht Lima (23 jan)";
+        document.getElementById("activeNotes").textContent = "Klik op de gele ?-pins op de kaart (Heilige Vallei, Amazone, Titicacameer, Paracas, La Paz, Uyuni) of '+ Punt toevoegen'.";
+      }
+      renderMap(false);
+      renderStopsList();
+      if (main && markerMap.has(main.id)) {
+        map.panTo([main.lat, main.lng], { animate: true });
+        markerMap.get(main.id).openPopup();
+      }
+    }
+
+    function selectStop(stopId, shouldPan = true, zoomLevel = null) {
+      const stop = state.stops.find((s) => s.id === stopId);
+      if (!stop) return;
+      activeStopId = stop.id;
+      const diff = Math.round((parseIso(stop.dateStart) - parseIso(state.trip.startDate)) / 86400000);
+      const slider = document.getElementById("daySlider");
+      if (diff >= 0 && diff <= Number(slider.max)) slider.value = String(diff);
+      document.getElementById("activeDatePill").textContent = formatRange(stop.dateStart, stop.dateEnd);
+      document.getElementById("activeWhere").textContent = `${stop.name}${stop.subtitle ? " — " + stop.subtitle : ""}`;
+      document.getElementById("activeMeta").textContent = `${stop.altitude} m • ${stop.phase}`;
+      document.getElementById("activeNotes").textContent = stop.notes || "";
+      renderMap(false);
+      renderStopsList();
+      if (shouldPan) {
+        if (zoomLevel) map.setView([stop.lat, stop.lng], zoomLevel, { animate: true });
+        else map.panTo([stop.lat, stop.lng], { animate: true });
+      }
+      const m = markerMap.get(stop.id);
+      if (m) m.openPopup();
+    }
+
+    function openEditor(stopId) {
+      const isNew = !stopId;
+      editingStopId = stopId || "__new__";
+      const stop = stopId ? state.stops.find((s) => s.id === stopId) : { name: "", subtitle: "", dateStart: "2027-01-13", dateEnd: "2027-01-16", altitude: 100, phase: "beslissen", transportFromPrev: "overland", lat: -13.8350, lng: -76.2508, notes: "" };
+      document.getElementById("edName").value = stop.name || "";
+      document.getElementById("edSubtitle").value = stop.subtitle || "";
+      document.getElementById("edDateStart").value = stop.dateStart || "";
+      document.getElementById("edDateEnd").value = stop.dateEnd || "";
+      document.getElementById("edAltitude").value = stop.altitude ?? 0;
+      document.getElementById("edPhase").value = stop.phase || "beslissen";
+      document.getElementById("edTransport").value = stop.transportFromPrev || "overland";
+      document.getElementById("edLat").value = stop.lat;
+      document.getElementById("edLng").value = stop.lng;
+      document.getElementById("edNotes").value = stop.notes || "";
+      document.getElementById("btnDeleteStop").style.display = isNew ? "none" : "inline-block";
+      document.getElementById("editor").classList.add("open");
+    }
+
+    function closeEditor() {
+      editingStopId = null;
+      setPickingMode(false);
+      document.getElementById("editor").classList.remove("open");
+    }
+
+    function setPickingMode(enabled) {
+      pickingMapCoords = enabled;
+      document.getElementById("pickBanner").classList.toggle("visible", enabled);
+      document.getElementById("map").style.cursor = enabled ? "crosshair" : "";
+    }
+
+    map.on("click", (e) => {
+      if (!pickingMapCoords) return;
+      document.getElementById("edLat").value = e.latlng.lat.toFixed(4);
+      document.getElementById("edLng").value = e.latlng.lng.toFixed(4);
+      setPickingMode(false);
+      showToast("Locatie overgenomen van kaart!");
+    });
+
+    document.getElementById("daySlider").addEventListener("input", (e) => updateHeaderForDate(addDays(state.trip.startDate, Number(e.target.value))));
+    document.getElementById("btnFitAll").addEventListener("click", () => { document.getElementById("btnFitAll").classList.add("active"); renderMap(true); });
+    document.getElementById("btnZoomSalkantay").addEventListener("click", () => {
+      document.getElementById("btnFitAll").classList.remove("active");
+      const trekStops = state.stops.filter((s) => s.phase === "trek" || s.id === "cusco-prep");
+      if (trekStops.length > 0) map.fitBounds(L.latLngBounds(trekStops.map((s) => [s.lat, s.lng])), { padding: [38, 38] });
+    });
+    document.getElementById("btnToggleIdeas").addEventListener("click", (e) => { showIdeas = !showIdeas; e.target.classList.toggle("active", showIdeas); renderMap(false); });
+    document.getElementById("btnAddStop").addEventListener("click", () => openEditor(null));
+    document.getElementById("btnPickOnMap").addEventListener("click", () => setPickingMode(!pickingMapCoords));
+    document.getElementById("btnCancelEdit").addEventListener("click", closeEditor);
+    document.getElementById("btnSaveEdit").addEventListener("click", () => {
+      const updated = {
+        id: editingStopId === "__new__" ? "stop-" + Date.now() : editingStopId,
+        name: document.getElementById("edName").value.trim() || "Nieuwe plek",
+        subtitle: document.getElementById("edSubtitle").value.trim(),
+        dateStart: document.getElementById("edDateStart").value || "2027-01-15",
+        dateEnd: document.getElementById("edDateEnd").value || document.getElementById("edDateStart").value || "2027-01-15",
+        altitude: Number(document.getElementById("edAltitude").value) || 0,
+        phase: document.getElementById("edPhase").value,
+        transportFromPrev: document.getElementById("edTransport").value,
+        lat: Number(document.getElementById("edLat").value) || -13.5167,
+        lng: Number(document.getElementById("edLng").value) || -71.9788,
+        notes: document.getElementById("edNotes").value.trim()
+      };
+      if (editingStopId === "__new__") state.stops.push(updated);
+      else {
+        const idx = state.stops.findIndex((s) => s.id === editingStopId);
+        if (idx >= 0) { updated.isWaypoint = state.stops[idx].isWaypoint; state.stops[idx] = updated; }
+      }
+      state.stops.sort((a, b) => a.dateStart.localeCompare(b.dateStart));
+      saveState();
+      closeEditor();
+      selectStop(updated.id, true);
+      showToast("Opgeslagen!", true);
+    });
+    document.getElementById("btnDeleteStop").addEventListener("click", () => {
+      if (!editingStopId || editingStopId === "__new__") return;
+      state.stops = state.stops.filter((s) => s.id !== editingStopId);
+      saveState();
+      closeEditor();
+      renderMap(true);
+      renderStopsList();
+    });
+    document.getElementById("btnCopyJson").addEventListener("click", async () => {
+      const txt = JSON.stringify(state, null, 2);
+      try { await navigator.clipboard.writeText(txt); showToast("JSON gekopieerd!", true); }
+      catch (_) { window.prompt("Kopieer deze JSON:", txt); }
+    });
+    document.getElementById("btnReset").addEventListener("click", () => {
+      state = JSON.parse(JSON.stringify(baseData));
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      closeEditor();
+      selectStop(state.stops[0].id, false);
+      renderMap(true);
+      showToast("Route hersteld.", true);
+    });
+
+    // Shared light/dark theme toggle
+    const themeBtn = document.getElementById("themeBtn");
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      themeBtn.textContent = t === "light" ? "🌙 Donker" : "☀️ Licht";
+      try { localStorage.setItem("peru-site-theme", t); } catch (_) {}
+    }
+    const savedTheme = (() => { try { return localStorage.getItem("peru-site-theme"); } catch (_) { return null; } })();
+    applyTheme(savedTheme || "dark");
+    themeBtn.addEventListener("click", () => applyTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light"));
+
+    async function init() {
+      try {
+        const res = await fetch("./route-data.json");
+        if (res.ok) {
+          const remote = await res.json();
+          if (Array.isArray(remote.stops) && remote.stops.length > 0) baseData = remote;
+        }
+      } catch (_) {}
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed.stops) && parsed.stops.length > 0) state = parsed;
+          else state = JSON.parse(JSON.stringify(baseData));
+        } else {
+          state = JSON.parse(JSON.stringify(baseData));
+        }
+      } catch (_) {
+        state = JSON.parse(JSON.stringify(baseData));
+      }
+
+      activeStopId = state.stops[0]?.id || null;
+      renderMap(true);
+      renderStopsList();
+      if (state.stops[0]) {
+        const s = state.stops[0];
+        document.getElementById("activeDatePill").textContent = formatRange(s.dateStart, s.dateEnd);
+        document.getElementById("activeWhere").textContent = `${s.name} — ${s.subtitle}`;
+        document.getElementById("activeMeta").textContent = `${s.altitude} m • ${s.phase}`;
+        document.getElementById("activeNotes").textContent = s.notes;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
