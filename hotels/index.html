@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arequipa Hotels (Oud &amp; Nieuw) — Peru Reisgids</title>
+  <style>
+    :root {
+      --bg: #131312;
+      --fg: #f4f3ef;
+      --card: #1c1c1a;
+      --sec: #252522;
+      --muted-fg: #a3a199;
+      --border: #31312c;
+      --radius: 12px;
+      --primary: #2f9e79;
+      --primary-fg: #ffffff;
+      --c-amber: #d49428;
+      --c-trek: #d96348;
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f4ef;
+      --fg: #1b1b18;
+      --card: #ffffff;
+      --sec: #f0ede6;
+      --muted-fg: #5e5d56;
+      --border: #dedad0;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 16px;
+      text-decoration: none;
+      color: var(--fg);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted-fg);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav a, .nav button {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .nav a.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .nav a:hover:not(.active), .nav button:hover {
+      border-color: var(--primary);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 18px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .hero-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 0 6px;
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: var(--muted-fg);
+      margin: 0 0 14px;
+      line-height: 1.5;
+    }
+
+    .date-toggle-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .toggle-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .toggle-btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--sec);
+      color: var(--fg);
+      cursor: pointer;
+    }
+
+    .toggle-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .search-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ext-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--sec);
+      color: var(--fg);
+      text-decoration: none;
+    }
+
+    .ext-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .ext-btn:hover { opacity: 0.9; border-color: var(--primary); }
+
+    .hotel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .hotel-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .hotel-card.featured {
+      border-color: color-mix(in srgb, var(--primary) 65%, var(--border));
+    }
+
+    .hotel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hotel-name {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .hotel-loc {
+      font-size: 12px;
+      color: var(--muted-fg);
+      margin-top: 2px;
+    }
+
+    .price-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--sec);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--sec);
+      color: var(--muted-fg);
+      border: 1px solid var(--border);
+    }
+
+    .tag.accent {
+      background: color-mix(in srgb, var(--primary) 18%, transparent);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 40%, transparent);
+    }
+
+    .hotel-desc {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted-fg);
+    }
+
+    .hotel-why {
+      font-size: 12.5px;
+      line-height: 1.45;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--sec);
+    }
+
+    .hotel-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .callout {
+      padding: 13px 15px;
+      border-radius: 10px;
+      background: var(--sec);
+      border-left: 3px solid var(--c-amber);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .callout ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .callout li { margin-bottom: 4px; }
+
+    @media (max-width: 720px) {
+      .hotel-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../">
+        <span>🇵🇪 Peru Reisgids</span>
+        <span class="brand-sub">27 dec 2026 – 23 jan 2027</span>
+      </a>
+      <nav class="nav">
+        <a href="../">✨ Reisgids &amp; Tijdlijn</a>
+        <a href="./" class="active">🏨 Hotels Arequipa</a>
+        <a href="../kaart/">🗺️ Interactieve Kaart</a>
+        <button id="themeBtn" type="button">☀️ Licht</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="box">
+      <h1 class="hero-title">🏨 Hotels in Arequipa (Oud &amp; Nieuw)</h1>
+      <p class="hero-sub">
+        Onze 6 beste boutique-opties in het historisch centrum van Arequipa (2.300 m) — op loopafstand van Plaza de Armas, Santa Catalina en de beste picanterías. Kies hieronder jullie check-in datum om direct de live beschikbaarheid en prijzen per hotel te checken.
+      </p>
+
+      <div class="date-toggle-bar">
+        <div class="toggle-group">
+          <button class="toggle-btn active" id="btn28" type="button">ma 28 dec – za 2 jan (5 nachten)</button>
+          <button class="toggle-btn" id="btn29" type="button">di 29 dec – za 2 jan (4 nachten)</button>
+        </div>
+        <div class="search-links">
+          <a id="allBooking" class="ext-btn primary" target="_blank" rel="noopener">🔍 Alle opties Booking.com ↗</a>
+          <a id="allGoogle" class="ext-btn" target="_blank" rel="noopener">Google Hotels ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="hotel-grid" id="hotelGrid"></section>
+
+    <section class="box">
+      <div class="callout">
+        <strong>💡 Slimme boekingstips voor Arequipa rond Oud &amp; Nieuw:</strong>
+        <ul>
+          <li><strong>Geen 18% btw (IGV):</strong> als buitenlandse toerist (&lt;60 dagen in Peru) betaal je op vertoon van je paspoort géén 18% btw over hotelovernachtingen. Booking.com toont die soms nog apart, maar bij check-in vervalt hij.</li>
+          <li><strong>Filter op gratis annuleren:</strong> handig zolang we nog kiezen tussen de avondvlucht op 28 dec of ochtendvlucht op 29 dec.</li>
+          <li><strong>Check 31 december:</strong> bij sommige grotere hotels zit er een optioneel of verplicht Oud &amp; Nieuw-galadiner bij — let even op de voorwaarden.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const HOTELS = [
+      {
+        name: "Katari Hotel at Plaza de Armas",
+        location: "Direct aan Plaza de Armas",
+        price: "~$85–130 / nacht",
+        breakfast: "Incl. ontbijt",
+        featured: true,
+        tags: ["NYE-topper", "Beroemd dakterras", "Uitzicht El Misti"],
+        desc: "Koloniaal boutiquehotel pal aan het centrale plein met een van de mooiste openlucht-dakterrassen van de stad.",
+        why: "🎆 Front-row uitzicht op de kathedraal, vulkaan El Misti én het vuurwerk met Oud & Nieuw!",
+        query: "Katari Hotel at Plaza de Armas Arequipa"
+      },
+      {
+        name: "La Hostería Boutique Hotel",
+        location: "Tegenover Santa Catalina-klooster",
+        price: "~$75–110 / nacht",
+        breakfast: "Incl. à-la-carte ontbijt",
+        featured: true,
+        tags: ["Sillar-steen", "Romeinse baden / spa", "Rustige binnentuin"],
+        desc: "Intiem, karaktervol hotel in traditioneel wit vulkaansteen met binnentuin en eigen warme baden/spa.",
+        why: "🛁 Super sfeervol én heerlijk rustig slapen (fijn op 1 januari en om te acclimatiseren).",
+        query: "La Hosteria Boutique Hotel Arequipa"
+      },
+      {
+        name: "Palla Boutique Hotel",
+        location: "Historisch centrum (2 min van plein)",
+        price: "~$70–120 / nacht",
+        breakfast: "Meestal incl. ontbijt",
+        featured: false,
+        tags: ["4-sterren", "Rooftop-zwembad", "Haciënda-stijl"],
+        desc: "Stijlvolle 4-sterren haciënda in het centrum met dakterras, zonnedek en klein zwembad op het dak.",
+        why: "☀️ Lekker zonnedek om tussen het sightseeing door in de Arequipa-zon bij te komen.",
+        query: "Palla Boutique Hotel Arequipa"
+      },
+      {
+        name: "Hotel Los Tambos Boutique",
+        location: "Centrum (nabij Plaza de Armas)",
+        price: "~$50–80 / nacht",
+        breakfast: "Incl. ontbijt op bestelling",
+        featured: false,
+        tags: ["Beste prijs-kwaliteit", "Dakterras", "Topreviews"],
+        desc: "Knus boutiquehotel dat steevast tot de hoogst beoordeelde plekken in Arequipa hoort vanwege de warme gastvrijheid.",
+        why: "💸 Scherpste prijs uit de shortlist zónder in te leveren op locatie, sfeer of uitzicht.",
+        query: "Hotel Los Tambos Boutique Arequipa"
+      },
+      {
+        name: "Tierra Viva Arequipa Plaza",
+        location: "Calle Jerusalén (1 blok van plein)",
+        price: "~$65–95 / nacht",
+        breakfast: "Incl. ontbijtbuffet",
+        featured: false,
+        tags: ["Modern & strak", "Betrouwbare keten", "Rustige kamers"],
+        desc: "Onderdeel van de geliefde Peruaanse Tierra Viva-keten: moderne, comfortabele kamers met lokale fotografie en sillar-details.",
+        why: "✅ Altijd goed, degelijke bedden, fijne douche en uitgebreid ontbijtbuffet.",
+        query: "Tierra Viva Arequipa Plaza"
+      },
+      {
+        name: "Casa Andina Select Arequipa Plaza",
+        location: "Direct aan Plaza de Armas",
+        price: "~$105–150 / nacht",
+        breakfast: "Vaak incl. ontbijt",
+        featured: false,
+        tags: ["Historisch pand", "Zwembad", "Balkonterras"],
+        desc: "Iets groter upscale hotel in een indrukwekkend monumentaal sillar-pand direct aan het hoofdplein.",
+        why: "🏛️ Veel faciliteiten (zwembad, restaurant, ruime kamers) én vaak langer kamers beschikbaar rond NYE.",
+        query: "Casa Andina Select Arequipa Plaza"
+      }
+    ];
+
+    let checkin = "2026-12-28";
+    const checkout = "2027-01-02";
+
+    function bookingUrl(query) {
+      return `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(query)}&checkin=${checkin}&checkout=${checkout}&group_adults=2&no_rooms=1`;
+    }
+
+    function googleHotelsUrl(query) {
+      const dateStr = checkin === "2026-12-28" ? "December 28 2026 to January 2 2027" : "December 29 2026 to January 2 2027";
+      return `https://www.google.com/travel/hotels?q=${encodeURIComponent(query + " " + dateStr)}`;
+    }
+
+    function render() {
+      document.getElementById("btn28").classList.toggle("active", checkin === "2026-12-28");
+      document.getElementById("btn29").classList.toggle("active", checkin === "2026-12-29");
+
+      document.getElementById("allBooking").href =
+        `https://www.booking.com/searchresults.html?ss=Arequipa%2C+Peru&checkin=${checkin}&checkout=${checkout}&group_adults=2&no_rooms=1&nflt=review_score%3D80`;
+      document.getElementById("allGoogle").href = googleHotelsUrl("hotels in Arequipa");
+
+      const nightsLabel = checkin === "2026-12-28" ? "28 dec – 2 jan" : "29 dec – 2 jan";
+      const grid = document.getElementById("hotelGrid");
+      grid.innerHTML = HOTELS.map((h) => `
+        <article class="hotel-card ${h.featured ? "featured" : ""}">
+          <div class="hotel-head">
+            <div>
+              <div class="hotel-name">${h.name}</div>
+              <div class="hotel-loc">📍 ${h.location} • ${h.breakfast}</div>
+            </div>
+            <span class="price-badge">${h.price}</span>
+          </div>
+          <div class="tags">
+            ${h.tags.map((t, i) => `<span class="tag ${i === 0 && h.featured ? "accent" : ""}">${t}</span>`).join("")}
+          </div>
+          <div class="hotel-desc">${h.desc}</div>
+          <div class="hotel-why">${h.why}</div>
+          <div class="hotel-actions">
+            <a class="ext-btn primary" href="${bookingUrl(h.query)}" target="_blank" rel="noopener">Check Booking (${nightsLabel}) ↗</a>
+            <a class="ext-btn" href="${googleHotelsUrl(h.query)}" target="_blank" rel="noopener">Google Hotels ↗</a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("btn28").addEventListener("click", () => { checkin = "2026-12-28"; render(); });
+    document.getElementById("btn29").addEventListener("click", () => { checkin = "2026-12-29"; render(); });
+
+    const themeBtn = document.getElementById("themeBtn");
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      themeBtn.textContent = t === "light" ? "🌙 Donker" : "☀️ Licht";
+      try { localStorage.setItem("peru-site-theme", t); } catch (_) {}
+    }
+    const saved = (() => { try { return localStorage.getItem("peru-site-theme"); } catch (_) { return null; } })();
+    applyTheme(saved || "dark");
+    themeBtn.addEventListener("click", () => applyTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light"));
+
+    render();
+  </script>
+</body>
+</html>
