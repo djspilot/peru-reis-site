@@ -16,7 +16,8 @@
       --primary: #2f9e79;
       --primary-fg: #ffffff;
       --c-amber: #d49428;
-      --c-trek: #d96348;
+      --c-pro: #2f9e79;
+      --c-con: #d96348;
     }
 
     [data-theme="light"] {
@@ -49,7 +50,7 @@
     }
 
     .topbar-inner {
-      max-width: 980px;
+      max-width: 1020px;
       margin: 0 auto;
       padding: 12px 18px;
       display: flex;
@@ -106,12 +107,12 @@
     }
 
     .container {
-      max-width: 980px;
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 18px 18px 48px;
+      padding: 18px 18px 52px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
 
     .box {
@@ -196,35 +197,87 @@
 
     .ext-btn:hover { opacity: 0.9; border-color: var(--primary); }
 
+    /* Visual Hotel Cards Grid */
     .hotel-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 14px;
     }
 
     .hotel-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 9px;
     }
 
     .hotel-card.featured {
-      border-color: color-mix(in srgb, var(--primary) 65%, var(--border));
+      border-color: color-mix(in srgb, var(--primary) 70%, var(--border));
     }
 
-    .hotel-head {
+    .photo-wrap {
+      position: relative;
+      width: 100%;
+      height: 205px;
+      overflow: hidden;
+      background: var(--sec);
+    }
+
+    .photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .hotel-card:hover .photo-wrap img {
+      transform: scale(1.03);
+    }
+
+    .photo-badge-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(19, 19, 18, 0.82);
+      color: #fff;
+      backdrop-filter: blur(6px);
+    }
+
+    .photo-badge-top.star {
+      background: rgba(47, 158, 121, 0.92);
+    }
+
+    .photo-price {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(19, 19, 18, 0.84);
+      color: #fff;
+      backdrop-filter: blur(6px);
+    }
+
+    .hotel-body {
+      padding: 15px 16px 16px;
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 10px;
+      flex: 1;
     }
 
     .hotel-name {
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 800;
       line-height: 1.25;
     }
@@ -235,52 +288,55 @@
       margin-top: 2px;
     }
 
-    .price-badge {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: var(--sec);
-      border: 1px solid var(--border);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    .tag {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--sec);
-      color: var(--muted-fg);
-      border: 1px solid var(--border);
-    }
-
-    .tag.accent {
-      background: color-mix(in srgb, var(--primary) 18%, transparent);
-      color: var(--primary);
-      border-color: color-mix(in srgb, var(--primary) 40%, transparent);
-    }
-
     .hotel-desc {
       font-size: 13px;
-      line-height: 1.5;
+      line-height: 1.48;
       color: var(--muted-fg);
     }
 
-    .hotel-why {
-      font-size: 12.5px;
-      line-height: 1.45;
-      padding: 8px 10px;
-      border-radius: 8px;
+    /* Pros & Cons 2-column grid inside each card */
+    .pros-cons {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .pc-col {
       background: var(--sec);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 10px;
+    }
+
+    .pc-col.pro {
+      border-top: 2.5px solid var(--c-pro);
+    }
+
+    .pc-col.con {
+      border-top: 2.5px solid var(--c-con);
+    }
+
+    .pc-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 5px;
+    }
+
+    .pc-col.pro .pc-title { color: var(--c-pro); }
+    .pc-col.con .pc-title { color: var(--c-con); }
+
+    .pc-list {
+      margin: 0;
+      padding-left: 14px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--fg);
+    }
+
+    .pc-list li {
+      margin-bottom: 3px;
     }
 
     .hotel-actions {
@@ -288,8 +344,51 @@
       flex-wrap: wrap;
       gap: 7px;
       margin-top: auto;
-      padding-top: 6px;
+      padding-top: 4px;
     }
+
+    /* Summary Comparison Matrix */
+    .matrix-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 10px;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      min-width: 640px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.4;
+    }
+
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted-fg);
+      background: var(--sec);
+    }
+
+    td.mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .pro-dot { color: var(--c-pro); font-weight: 700; }
+    .con-dot { color: var(--c-con); font-weight: 700; }
 
     .callout {
       padding: 13px 15px;
@@ -307,8 +406,9 @@
 
     .callout li { margin-bottom: 4px; }
 
-    @media (max-width: 720px) {
+    @media (max-width: 760px) {
       .hotel-grid { grid-template-columns: 1fr; }
+      .pros-cons { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -332,7 +432,7 @@
     <section class="box">
       <h1 class="hero-title">🏨 Hotels in Arequipa (Oud &amp; Nieuw)</h1>
       <p class="hero-sub">
-        Onze 6 beste boutique-opties in het historisch centrum van Arequipa (2.300 m) — op loopafstand van Plaza de Armas, Santa Catalina en de beste picanterías. Kies hieronder jullie check-in datum om direct de live beschikbaarheid en prijzen per hotel te checken.
+        Onze 6 beste opties in het historisch centrum van Arequipa (2.300 m) — met foto, eerlijke voor- en nadelen per hotel en directe live beschikbaarheidscheck.
       </p>
 
       <div class="date-toggle-bar">
@@ -350,12 +450,30 @@
     <section class="hotel-grid" id="hotelGrid"></section>
 
     <section class="box">
+      <h2 class="matrix-title">📊 Snel vergelijken: voor- &amp; nadelen op een rij</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Hotel</th>
+              <th>Richtprijs</th>
+              <th>Beste voor</th>
+              <th>✅ Grootste voordeel</th>
+              <th>⚠️ Grootste nadeel</th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="box">
       <div class="callout">
         <strong>💡 Slimme boekingstips voor Arequipa rond Oud &amp; Nieuw:</strong>
         <ul>
-          <li><strong>Geen 18% btw (IGV):</strong> als buitenlandse toerist (&lt;60 dagen in Peru) betaal je op vertoon van je paspoort géén 18% btw over hotelovernachtingen. Booking.com toont die soms nog apart, maar bij check-in vervalt hij.</li>
+          <li><strong>Geen 18% btw (IGV):</strong> als buitenlandse toerist (&lt;60 dagen in Peru) betaal je op vertoon van je paspoort géén 18% btw over hotelovernachtingen.</li>
           <li><strong>Filter op gratis annuleren:</strong> handig zolang we nog kiezen tussen de avondvlucht op 28 dec of ochtendvlucht op 29 dec.</li>
-          <li><strong>Check 31 december:</strong> bij sommige grotere hotels zit er een optioneel of verplicht Oud &amp; Nieuw-galadiner bij — let even op de voorwaarden.</li>
+          <li><strong>Check 31 december:</strong> let bij de grotere hotels even op of er een optioneel of verplicht Oud &amp; Nieuw-galadiner bij zit.</li>
         </ul>
       </div>
     </section>
@@ -365,68 +483,140 @@
     const HOTELS = [
       {
         name: "Katari Hotel at Plaza de Armas",
-        location: "Direct aan Plaza de Armas",
-        price: "~$85–130 / nacht",
-        breakfast: "Incl. ontbijt",
+        img: "./img/katari.jpg",
+        badge: "⭐ NYE-favoriet",
         featured: true,
-        tags: ["NYE-topper", "Beroemd dakterras", "Uitzicht El Misti"],
-        desc: "Koloniaal boutiquehotel pal aan het centrale plein met een van de mooiste openlucht-dakterrassen van de stad.",
-        why: "🎆 Front-row uitzicht op de kathedraal, vulkaan El Misti én het vuurwerk met Oud & Nieuw!",
+        location: "Direct aan Plaza de Armas • Incl. ontbijt",
+        price: "~$85–130 / nacht",
+        bestFor: "Oud & Nieuw & uitzicht",
+        desc: "Koloniaal boutiquehotel pal aan het centrale plein met een fenomenaal openlucht-dakterras met uitzicht op de kathedraal en vulkaan El Misti.",
+        pros: [
+          "Onverslaanbaar dakterras voor NYE & vuurwerk",
+          "Direct op Plaza de Armas (alles op loopafstand)",
+          "Sfeervolle koloniale stijl + goed ontbijt"
+        ],
+        cons: [
+          "Rond 31 dec het snelst volgeboekt",
+          "Kamers aan de pleinzijde kunnen levendig/gehorig zijn op 31 dec",
+          "Iets duurder in het hoogseizoen"
+        ],
+        topPro: "Front-row dakterras op kathedraal & El Misti",
+        topCon: "Snel vol & levendig aan het plein op 31 dec",
         query: "Katari Hotel at Plaza de Armas Arequipa"
       },
       {
         name: "La Hostería Boutique Hotel",
-        location: "Tegenover Santa Catalina-klooster",
-        price: "~$75–110 / nacht",
-        breakfast: "Incl. à-la-carte ontbijt",
+        img: "./img/hosteria.jpg",
+        badge: "⭐ Sfeer & rust",
         featured: true,
-        tags: ["Sillar-steen", "Romeinse baden / spa", "Rustige binnentuin"],
-        desc: "Intiem, karaktervol hotel in traditioneel wit vulkaansteen met binnentuin en eigen warme baden/spa.",
-        why: "🛁 Super sfeervol én heerlijk rustig slapen (fijn op 1 januari en om te acclimatiseren).",
+        location: "Tegenover Santa Catalina • Incl. à-la-carte ontbijt",
+        price: "~$75–110 / nacht",
+        bestFor: "Rustig slapen & charme",
+        desc: "Karaktervol boutiquehotel in wit vulkaansteen (sillar) met knusse binnentuin, eigen warme Romeinse baden/spa en top-ligging.",
+        pros: [
+          "Heerlijk rustig slapen (top voor 1 jan & acclimatiseren)",
+          "Authentieke sillar-architectuur & eigen warme baden/spa",
+          "Direct tegenover het Santa Catalina-klooster"
+        ],
+        cons: [
+          "Geen panoramisch dakterras aan Plaza de Armas",
+          "Kamers zijn knus/traditioneel, minder strak modern",
+          "Beperkt aantal kamers (kleinschalig)"
+        ],
+        topPro: "Sfeervol sillar-pand, rustig & eigen spa/baden",
+        topCon: "Geen groot dakterras met uitzicht op het plein",
         query: "La Hosteria Boutique Hotel Arequipa"
       },
       {
         name: "Palla Boutique Hotel",
+        img: "./img/palla.jpg",
+        badge: "4★ • Rooftop pool",
+        featured: false,
         location: "Historisch centrum (2 min van plein)",
         price: "~$70–120 / nacht",
-        breakfast: "Meestal incl. ontbijt",
-        featured: false,
-        tags: ["4-sterren", "Rooftop-zwembad", "Haciënda-stijl"],
-        desc: "Stijlvolle 4-sterren haciënda in het centrum met dakterras, zonnedek en klein zwembad op het dak.",
-        why: "☀️ Lekker zonnedek om tussen het sightseeing door in de Arequipa-zon bij te komen.",
+        bestFor: "Modern comfort + zonnedek",
+        desc: "Stijlvolle 4-sterren haciënda-stijl kamers met blootgelegde sillar-muren, Frans balkon en een klein zwembad/zonnedek op het dak.",
+        pros: [
+          "Ruime, stijlvolle boutique-kamers met karakter",
+          "Dakterras met klein zwembad & zonnedek",
+          "2 minuten lopen van Plaza de Armas"
+        ],
+        cons: [
+          "Ontbijt niet bij elk goedkoop tarief inbegrepen (check!)",
+          "Zwembad op 2.300 m kan fris zijn buiten de volle zon",
+          "Prijzen lopen snel op rond oud & nieuw"
+        ],
+        topPro: "Mooie ruime kamers + rooftop-zwembad & zonnedek",
+        topCon: "Let op of ontbijt is inbegrepen; frisser zwembad",
         query: "Palla Boutique Hotel Arequipa"
       },
       {
         name: "Hotel Los Tambos Boutique",
-        location: "Centrum (nabij Plaza de Armas)",
-        price: "~$50–80 / nacht",
-        breakfast: "Incl. ontbijt op bestelling",
+        img: "./img/tambos.jpg",
+        badge: "💸 Prijs-kwaliteit",
         featured: false,
-        tags: ["Beste prijs-kwaliteit", "Dakterras", "Topreviews"],
-        desc: "Knus boutiquehotel dat steevast tot de hoogst beoordeelde plekken in Arequipa hoort vanwege de warme gastvrijheid.",
-        why: "💸 Scherpste prijs uit de shortlist zónder in te leveren op locatie, sfeer of uitzicht.",
+        location: "Centrum (nabij Plaza de Armas) • Incl. ontbijt",
+        price: "~$50–80 / nacht",
+        bestFor: "Budget-slim & gastvrij",
+        desc: "Knus, warm boutiquehotel (met open haard-lounge en dakterras) dat steevast extreem hoog scoort op gastvrijheid en ontbijt.",
+        pros: [
+          "Scherpste prijs uit de hele shortlist (~$50–80)",
+          "Superpersoonlijke service & top ontbijt op bestelling",
+          "Fijn dakterras en loopafstand van alles"
+        ],
+        cons: [
+          "Kleiner & eenvoudiger dan een 4★ hotel",
+          "Minder luxe faciliteiten (geen spa of zwembad)",
+          "Let op: kies de 'Boutique'-vestiging (er is ook een 'Colonial')"
+        ],
+        topPro: "Beste prijs-kwaliteit & extreem hoge reviews",
+        topCon: "Eenvoudiger, geen zwembad/spa",
         query: "Hotel Los Tambos Boutique Arequipa"
       },
       {
         name: "Tierra Viva Arequipa Plaza",
-        location: "Calle Jerusalén (1 blok van plein)",
-        price: "~$65–95 / nacht",
-        breakfast: "Incl. ontbijtbuffet",
+        img: "./img/tierraviva.jpg",
+        badge: "Modern & betrouwbaar",
         featured: false,
-        tags: ["Modern & strak", "Betrouwbare keten", "Rustige kamers"],
-        desc: "Onderdeel van de geliefde Peruaanse Tierra Viva-keten: moderne, comfortabele kamers met lokale fotografie en sillar-details.",
-        why: "✅ Altijd goed, degelijke bedden, fijne douche en uitgebreid ontbijtbuffet.",
+        location: "Calle Jerusalén (1 blok van plein) • Incl. buffet",
+        price: "~$65–95 / nacht",
+        bestFor: "Zorgeloos & modern",
+        desc: "Onderdeel van de betrouwbare Peruaanse Tierra Viva-keten: frisse moderne kamers, goede bedden en een uitgebreid ontbijtbuffet.",
+        pros: [
+          "Altijd strak, schoon, goede bedden & fijne douche",
+          "Stevig ontbijtbuffet inbegrepen",
+          "1 blok van het plein maar net uit de ergste drukte"
+        ],
+        cons: [
+          "Minder uniek/romantisch dan Katari of La Hostería",
+          "Geen rooftop-uitzicht op de vulkanen",
+          "Sommige standaardkamers kijken uit op binnenplaats/muur"
+        ],
+        topPro: "Superbetrouwbaar, modern comfort & goed ontbijt",
+        topCon: "Minder authentieke boutique-sfeer, geen rooftop",
         query: "Tierra Viva Arequipa Plaza"
       },
       {
         name: "Casa Andina Select Arequipa Plaza",
+        img: "./img/casaandina.jpg",
+        badge: "🏛️ Monumentaal plein",
+        featured: false,
         location: "Direct aan Plaza de Armas",
         price: "~$105–150 / nacht",
-        breakfast: "Vaak incl. ontbijt",
-        featured: false,
-        tags: ["Historisch pand", "Zwembad", "Balkonterras"],
-        desc: "Iets groter upscale hotel in een indrukwekkend monumentaal sillar-pand direct aan het hoofdplein.",
-        why: "🏛️ Veel faciliteiten (zwembad, restaurant, ruime kamers) én vaak langer kamers beschikbaar rond NYE.",
+        bestFor: "Ruimte & faciliteiten",
+        desc: "Monumentaal sillar-pand direct op het hoofdplein met schitterende overdekte booggalerij, zwembad, restaurant en grotere capaciteit.",
+        pros: [
+          "Prachtig historisch terras met uitzicht op de kathedraal",
+          "Groter hotel → vaak langer beschikbaar rond NYE",
+          "Buitenzwembad, restaurant en veel faciliteiten"
+        ],
+        cons: [
+          "Duurste uit deze lijst (~$105–150/nacht)",
+          "Groter en daardoor minder intiem/kleinschalig",
+          "Check op 31 dec of er een verplicht NYE-diner bij zit"
+        ],
+        topPro: "Iconisch plein-terras + meeste beschikbaarheid",
+        topCon: "Hoogste prijs & minder kleinschalig",
         query: "Casa Andina Select Arequipa Plaza"
       }
     ];
@@ -452,26 +642,46 @@
       document.getElementById("allGoogle").href = googleHotelsUrl("hotels in Arequipa");
 
       const nightsLabel = checkin === "2026-12-28" ? "28 dec – 2 jan" : "29 dec – 2 jan";
-      const grid = document.getElementById("hotelGrid");
-      grid.innerHTML = HOTELS.map((h) => `
+
+      document.getElementById("hotelGrid").innerHTML = HOTELS.map((h) => `
         <article class="hotel-card ${h.featured ? "featured" : ""}">
-          <div class="hotel-head">
+          <div class="photo-wrap">
+            <img src="${h.img}" alt="${h.name}" loading="lazy" />
+            <span class="photo-badge-top ${h.featured ? "star" : ""}">${h.badge}</span>
+            <span class="photo-price">${h.price}</span>
+          </div>
+          <div class="hotel-body">
             <div>
               <div class="hotel-name">${h.name}</div>
-              <div class="hotel-loc">📍 ${h.location} • ${h.breakfast}</div>
+              <div class="hotel-loc">📍 ${h.location}</div>
             </div>
-            <span class="price-badge">${h.price}</span>
-          </div>
-          <div class="tags">
-            ${h.tags.map((t, i) => `<span class="tag ${i === 0 && h.featured ? "accent" : ""}">${t}</span>`).join("")}
-          </div>
-          <div class="hotel-desc">${h.desc}</div>
-          <div class="hotel-why">${h.why}</div>
-          <div class="hotel-actions">
-            <a class="ext-btn primary" href="${bookingUrl(h.query)}" target="_blank" rel="noopener">Check Booking (${nightsLabel}) ↗</a>
-            <a class="ext-btn" href="${googleHotelsUrl(h.query)}" target="_blank" rel="noopener">Google Hotels ↗</a>
+            <div class="hotel-desc">${h.desc}</div>
+            <div class="pros-cons">
+              <div class="pc-col pro">
+                <div class="pc-title">✅ Voordelen</div>
+                <ul class="pc-list">${h.pros.map((p) => `<li>${p}</li>`).join("")}</ul>
+              </div>
+              <div class="pc-col con">
+                <div class="pc-title">⚠️ Nadelen</div>
+                <ul class="pc-list">${h.cons.map((c) => `<li>${c}</li>`).join("")}</ul>
+              </div>
+            </div>
+            <div class="hotel-actions">
+              <a class="ext-btn primary" href="${bookingUrl(h.query)}" target="_blank" rel="noopener">Check Booking (${nightsLabel}) ↗</a>
+              <a class="ext-btn" href="${googleHotelsUrl(h.query)}" target="_blank" rel="noopener">Google Hotels ↗</a>
+            </div>
           </div>
         </article>
+      `).join("");
+
+      document.getElementById("matrixBody").innerHTML = HOTELS.map((h) => `
+        <tr>
+          <td><strong>${h.name}</strong></td>
+          <td class="mono">${h.price}</td>
+          <td>${h.bestFor}</td>
+          <td><span class="pro-dot">+</span> ${h.topPro}</td>
+          <td><span class="con-dot">−</span> ${h.topCon}</td>
+        </tr>
       `).join("");
     }
 
