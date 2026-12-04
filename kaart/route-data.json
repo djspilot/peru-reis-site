@@ -105,46 +105,60 @@
       "notes": "Hoogtepunt van de trek: over de Salkantay-pas (4.630 m) en lange afdaling naar Chaullay / Collpapampa (~2.900 m)."
     },
     {
-      "id": "aguas-calientes",
-      "name": "Aguas Calientes",
+      "id": "salkantay-d3",
+      "name": "Lucmabamba / Santa Teresa",
       "subtitle": "Salkantay-trek dag 3",
       "dateStart": "2027-01-08",
       "dateEnd": "2027-01-08",
       "dateLabel": "8 jan",
+      "altitude": 2000,
+      "phase": "trek",
+      "transportFromPrev": "trek",
+      "lat": -13.1995,
+      "lng": -72.6064,
+      "notes": "Door het nevelwoud & koffieplantages richting Lucmabamba / Santa Teresa (optioneel hot springs ~S/ 50). Slapen in panoramische cabins."
+    },
+    {
+      "id": "aguas-calientes",
+      "name": "Aguas Calientes",
+      "subtitle": "Salkantay-trek dag 4",
+      "dateStart": "2027-01-09",
+      "dateEnd": "2027-01-09",
+      "dateLabel": "9 jan",
       "altitude": 2050,
       "phase": "trek",
       "transportFromPrev": "trek",
       "lat": -13.1547,
       "lng": -72.5254,
-      "notes": "Verder omlaag door het nevelwoud via Lucmabamba / Hidroeléctrica naar Aguas Calientes (2.050 m)."
+      "notes": "Via Llactapata / Hidroeléctrica naar Aguas Calientes (2.050 m). Slapen in hostel vóór Machu Picchu."
     },
     {
       "id": "machu-picchu",
       "name": "Machu Picchu",
-      "subtitle": "Salkantay-trek dag 4",
-      "dateStart": "2027-01-09",
-      "dateEnd": "2027-01-09",
-      "dateLabel": "9 jan",
+      "subtitle": "Salkantay-trek dag 5",
+      "dateStart": "2027-01-10",
+      "dateEnd": "2027-01-10",
+      "dateLabel": "10 jan",
       "altitude": 2430,
       "phase": "trek",
       "transportFromPrev": "trek",
       "lat": -13.1631,
       "lng": -72.5450,
-      "notes": "za 9 jan: ochtendbezoek aan Machu Picchu! Daarna trein vanuit Aguas Calientes naar Ollantaytambo en transfer terug naar Cusco."
+      "notes": "zo 10 jan: bezoek aan Machu Picchu! Daarna toeristentrein Aguas Calientes → Ollantaytambo en transfer terug naar Cusco."
     },
     {
       "id": "cusco-beslissen",
       "name": "Cusco (bijkomen)",
       "subtitle": "Uitrusten & vervolg",
-      "dateStart": "2027-01-10",
-      "dateEnd": "2027-01-10",
-      "dateLabel": "10 jan",
+      "dateStart": "2027-01-11",
+      "dateEnd": "2027-01-11",
+      "dateLabel": "11 jan",
       "altitude": 3400,
       "phase": "beslissen",
       "transportFromPrev": "overland",
       "lat": -13.5240,
       "lng": -71.9710,
-      "notes": "Terug in Cusco na de trek. Hierna nog 13 dagen (10–23 jan) vrij in te vullen vóór de terugvlucht!"
+      "notes": "Terug in Cusco na de 5-daagse trek. Hierna nog 12 dagen (11–23 jan) vrij in te vullen vóór de terugvlucht!"
     },
     {
       "id": "lima-terug",
