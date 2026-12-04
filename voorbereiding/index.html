@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inpakken, Vluchten &amp; Regelen — Peru Reisgids</title>
+  <style>
+    :root {
+      --bg: #131312;
+      --fg: #f4f3ef;
+      --card: #1c1c1a;
+      --sec: #252522;
+      --muted-fg: #a3a199;
+      --border: #31312c;
+      --radius: 12px;
+      --primary: #2f9e79;
+      --primary-fg: #ffffff;
+      --c-amber: #d49428;
+      --c-pro: #2f9e79;
+      --c-con: #d96348;
+      --c-purple: #8b6bc6;
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f4ef;
+      --fg: #1b1b18;
+      --card: #ffffff;
+      --sec: #f0ede6;
+      --muted-fg: #5e5d56;
+      --border: #dedad0;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 16px;
+      text-decoration: none;
+      color: var(--fg);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted-fg);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav a, .nav button {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .nav a.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .nav a:hover:not(.active), .nav button:hover {
+      border-color: var(--primary);
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 18px 18px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .hero-title {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted-fg);
+      line-height: 1.5;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: var(--muted-fg);
+      margin-bottom: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+    }
+
+    .kpi-val {
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted-fg);
+      margin-top: 3px;
+    }
+
+    /* Main tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .tab-btn:hover:not(.active) {
+      border-color: var(--primary);
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    h2.sec-title {
+      margin: 0 0 10px;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    h3.sub-title {
+      margin: 14px 0 8px;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    p.lead {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      color: var(--muted-fg);
+      line-height: 1.5;
+    }
+
+    /* Weight meter */
+    .meter-card {
+      background: var(--sec);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .meter-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .meter-big {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .meter-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--muted-fg);
+    }
+
+    .meter-bar-wrap {
+      width: 100%;
+      height: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .meter-bar {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .meter-bar.warn { background: var(--c-amber); }
+    .meter-bar.over { background: var(--c-con); }
+
+    /* Filters */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--sec);
+      color: var(--fg);
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .btn-ghost {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted-fg);
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--c-con);
+      color: var(--fg);
+    }
+
+    /* Checklist grid */
+    .pack-groups {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .pack-group {
+      background: var(--sec);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .pack-group-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pack-group-title {
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .pack-group-wt {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .pack-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 6px 0;
+      border-bottom: 1px dashed color-mix(in srgb, var(--border) 70%, transparent);
+      font-size: 13px;
+      line-height: 1.4;
+      cursor: pointer;
+    }
+
+    .pack-item:last-child { border-bottom: none; }
+
+    .pack-item input[type="checkbox"] {
+      margin-top: 2px;
+      accent-color: var(--primary);
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .pack-item.checked .pack-name {
+      text-decoration: line-through;
+      color: var(--muted-fg);
+    }
+
+    .pack-meta {
+      margin-left: auto;
+      text-align: right;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+    }
+
+    .wt-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted-fg);
+      white-space: nowrap;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted-fg);
+      white-space: nowrap;
+    }
+
+    .badge.green {
+      background: color-mix(in srgb, var(--primary) 16%, transparent);
+      border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+      color: var(--primary);
+    }
+
+    .badge.amber {
+      background: color-mix(in srgb, var(--c-amber) 16%, transparent);
+      border-color: color-mix(in srgb, var(--c-amber) 45%, transparent);
+      color: var(--c-amber);
+    }
+
+    .badge.red {
+      background: color-mix(in srgb, var(--c-con) 16%, transparent);
+      border-color: color-mix(in srgb, var(--c-con) 45%, transparent);
+      color: var(--c-con);
+    }
+
+    .badge.purple {
+      background: color-mix(in srgb, var(--c-purple) 16%, transparent);
+      border-color: color-mix(in srgb, var(--c-purple) 45%, transparent);
+      color: var(--c-purple);
+    }
+
+    /* Info cards & grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .subcard {
+      background: var(--sec);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .subcard h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .subcard p, .subcard li {
+      font-size: 13px;
+      color: var(--muted-fg);
+      line-height: 1.5;
+    }
+
+    .subcard strong { color: var(--fg); }
+
+    .subcard ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--sec);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted-fg);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    tr.highlight-row {
+      background: color-mix(in srgb, var(--primary) 10%, transparent);
+    }
+
+    .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 9px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--sec);
+      color: var(--fg);
+    }
+
+    .btn-link.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .btn-link:hover { opacity: 0.92; border-color: var(--primary); }
+
+    .callout {
+      background: color-mix(in srgb, var(--c-amber) 11%, var(--card));
+      border: 1px solid color-mix(in srgb, var(--c-amber) 38%, var(--border));
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .callout.green {
+      background: color-mix(in srgb, var(--primary) 11%, var(--card));
+      border-color: color-mix(in srgb, var(--primary) 38%, var(--border));
+    }
+
+    .timeline-block {
+      background: var(--sec);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .timeline-block.urgent { border-left-color: var(--c-con); }
+    .timeline-block.amber { border-left-color: var(--c-amber); }
+
+    .timeline-block h3 {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
+    .timeline-block ul {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted-fg);
+    }
+
+    .timeline-block strong { color: var(--fg); }
+
+    @media (max-width: 820px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pack-groups, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../">
+        <span>🇵🇪 Peru Reisgids</span>
+        <span class="brand-sub">27 dec 2026 – 23 jan 2027</span>
+      </a>
+      <nav class="nav">
+        <a href="../">✨ Reisgids &amp; Tijdlijn</a>
+        <a href="../hotels/">🏨 Hotels Arequipa</a>
+        <a href="./" class="active">🎒 Inpakken &amp; Regelen</a>
+        <a href="../kaart/">🗺️ Interactieve Kaart</a>
+        <button id="themeBtn" type="button">☀️ Licht</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="box">
+      <h1 class="hero-title">🎒 Inpakken (12 kg), Vluchten &amp; Regelen</h1>
+      <p class="hero-sub">
+        Ons complete actie-overzicht vóór vertrek: 4 weken Peru in <strong>12 kg handbagage p.p.</strong>, live prijzen voor de binnenlandse vluchten (28 dec &amp; 4 jan), de opties voor een <strong>levensverzekering (ORV)</strong> en onze weekplanning van 4 t/m 26 december.
+      </p>
+    </section>
+
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Bagage-strategie</div>
+        <div class="kpi-val">12 kg handbagage</div>
+        <div class="kpi-sub">KLM + LATAM <em>Light</em> (0 ruimbagage)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">LIM → AQP (28 dec avond)</div>
+        <div class="kpi-val">€165 (2 pers.)</div>
+        <div class="kpi-sub">LATAM LA2326 • 19:15 → 20:45</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">AQP → CUZ (4 jan)</div>
+        <div class="kpi-val">€121 – €130 (2p)</div>
+        <div class="kpi-sub">LATAM 07:30 of 14:00 (1u direct)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Gear-week</div>
+        <div class="kpi-val">7 – 14 december</div>
+        <div class="kpi-sub">Decathlon &amp; Bever + batterij</div>
+      </div>
+    </section>
+
+    <div class="tab-bar" role="tablist">
+      <button class="tab-btn active" data-tab="paklijst" type="button">🎒 12 kg Paklijst &amp; Hacks</button>
+      <button class="tab-btn" data-tab="vluchten" type="button">✈️ Binnenlandse Vluchten</button>
+      <button class="tab-btn" data-tab="orv" type="button">🛡️ Levensverzekering (ORV)</button>
+      <button class="tab-btn" data-tab="planning" type="button">📅 Weekplanning (4–26 dec)</button>
+    </div>
+
+    <!-- TAB 1: 12 KG PAKLIJST -->
+    <section class="tab-panel active" id="tab-paklijst">
+      <div class="box">
+        <h2 class="sec-title">⚖️ Interactieve 12 kg Handbagage-calculator &amp; Paklijst</h2>
+        <p class="lead">
+          Vink af wat je al hebt of inpakt (wordt automatisch bewaard op dit apparaat). De meter telt het gewicht in je <strong>40L backpack + 20L dagrugzak</strong>; alles wat je <em>aan</em> hebt in het vliegtuig telt niet mee voor de 12 kg-limiet.
+        </p>
+
+        <div class="meter-card">
+          <div class="meter-top">
+            <div class="meter-big" id="bagWeightText">0,0 kg / 12,0 kg in tassen</div>
+            <div class="meter-stats">
+              <span id="wornWeightText">Aan boord: 0,0 kg</span>
+              <span id="duffelWeightText">Salkantay duffel-items: 0,0 kg (+ ~1,8 kg huurslaapzak)</span>
+              <span id="checkedCountText">Afgevinkt: 0 / 0</span>
+            </div>
+          </div>
+          <div class="meter-bar-wrap">
+            <div class="meter-bar" id="bagMeterBar" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <div class="filter-pills">
+            <button class="pill active" data-filter="all" type="button">Alles</button>
+            <button class="pill" data-filter="bag" type="button">In tas (≤12 kg)</button>
+            <button class="pill" data-filter="worn" type="button">Aan in vliegtuig</button>
+            <button class="pill" data-filter="duffel" type="button">Salkantay duffel (≤7 kg)</button>
+            <button class="pill" data-filter="shop" type="button">Shoppen 7–14 dec</button>
+            <button class="pill" data-filter="lima" type="button">Kopen in Lima (28 dec)</button>
+          </div>
+          <button class="btn-ghost" id="resetPackBtn" type="button">↺ Reset vinkjes</button>
+        </div>
+
+        <div class="pack-groups" id="packGroups"></div>
+      </div>
+
+      <div class="box">
+        <h2 class="sec-title">📐 Harde bagageregels &amp; de 6 gouden 12 kg-hacks</h2>
+        <div class="table-wrap" style="margin-bottom: 14px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Maatschappij</th>
+                <th>Grote handbagage</th>
+                <th>Persoonlijk item (onder stoel)</th>
+                <th>Max. gewicht</th>
+                <th>Let op</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row">
+                <td><strong>KLM</strong> (AMS ↔ LIM)</td>
+                <td>55 × 35 × 25 cm</td>
+                <td>40 × 30 × 15 cm</td>
+                <td><strong>12 kg totaal</strong></td>
+                <td>Beide tassen samen max 12 kg!</td>
+              </tr>
+              <tr class="highlight-row">
+                <td><strong>LATAM Peru (<em>Light</em>)</strong></td>
+                <td>55 × 35 × 25 cm</td>
+                <td>45 × 35 × 20 cm</td>
+                <td><strong>12 kg</strong> carry-on</td>
+                <td>Kies altijd <strong>Light</strong>, nooit Basic (geen overhead bag!)</td>
+              </tr>
+              <tr>
+                <td>SKY / JetSMART</td>
+                <td>55 × 35 × 25 cm (extra $)</td>
+                <td>45 × 35 × 25 cm</td>
+                <td>Max 10 kg</td>
+                <td>Strenger op 10 kg &amp; hoge gate-boetes → liever LATAM</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-3">
+          <div class="subcard">
+            <h3>1. Zwaarste spullen AAN</h3>
+            <p>Waterdichte wandelschoenen (~1,1 kg), lange wandelbroek, fleece en regenjas draag je in het vliegtuig. Scheelt direct <strong>~2,4 kg</strong> in je tas!</p>
+          </div>
+          <div class="subcard">
+            <h3>2. Pak voor 6 dagen (wassen!)</h3>
+            <p><em>Lavanderías</em> in <strong>Arequipa (30/31 dec)</strong> en <strong>Cusco (11 jan)</strong> wassen voor S/ 5–8 per kilo (~€2/kg) binnen 24 uur. Merinowol kan 3 dagen mee.</p>
+          </div>
+          <div class="subcard">
+            <h3>3. Vloeistoffen-hack (&lt;100 ml)</h3>
+            <p>Neem een <strong>shampoo/zeepbar</strong> + mini's mee in 1× 1-liter zak, en koop op <strong>ma 28 dec in Lima</strong> grote zonnebrand SPF 50 + DEET bij Inkafarma.</p>
+          </div>
+          <div class="subcard">
+            <h3>4. Huren op de Salkantay</h3>
+            <p>Huur <strong>slaapzak ($10) + wandelstokken ($10)</strong> op de briefing (di 5 jan). Stokken mogen sowieso <strong>niet</strong> in handbagage! Neem alleen een eigen lakenzak (~200 g) mee.</p>
+          </div>
+          <div class="subcard">
+            <h3>5. Droge slaapset in drybag</h3>
+            <p>In het regenseizoen drogen natte kleren op 3.900 m niet. Stop 1× thermoshirt, thermobroek, dikke merinosokken &amp; muts hermetisch in een <strong>drybag</strong> — heilig droog!</p>
+          </div>
+          <div class="subcard">
+            <h3>6. Souvenir-nooduitgang</h3>
+            <p>Koop je alpacatruien of souvenirs en ga je op de terugweg over 12 kg? Boek dan vlak vóór 23 jan alleen op de <strong>terugvlucht</strong> 1 gedeelde ruimbagage bij.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2 class="sec-title">🛒 Shoplijst Rotterdam (week van 7 – 14 december)</h2>
+        <div class="grid-2">
+          <div class="subcard">
+            <h3>Decathlon Alexandrium (Watermanweg 323)</h3>
+            <ul>
+              <li><strong>Forclaz Travel 500 40L</strong> (~1,45 kg, kofferopening, handbagagemaat)</li>
+              <li><strong>Forclaz MT100 donsjasje</strong> (~290 g, pakt piepklein op, warm op 4.630 m)</li>
+              <li><strong>Merinowol T-shirts &amp; sokken</strong> (MT500), <strong>thermokleding</strong> (slaapset)</li>
+              <li><strong>Regenjas</strong> (MH500/NH500) + lichte <strong>regenbroek</strong> + <strong>regenhoes</strong> dagrugzak</li>
+              <li><strong>2–3× drybags</strong>, <strong>lakenzak (liner)</strong>, <strong>hoofdlampje</strong>, sneldrogende handdoek</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <h3>Bever, Coolblue &amp; Kruidvat</h3>
+            <ul>
+              <li><strong>Bever Alexandrium</strong> (naast Decathlon!): beste pasvorm voor <strong>waterdichte wandelschoenen</strong> — direct inlopen vanaf 7–14 dec!</li>
+              <li><strong>Coolblue / ANWB:</strong> <strong>VS-reisadapter (type A)</strong> voor geaarde stekkers, <strong>powerbank 10.000–20.000 mAh</strong> (verplicht in handbagage!), compacte GaN-lader</li>
+              <li><strong>Kruidvat / Etos:</strong> Compeed blarenpleisters, sporttape, ORS, loperamide, paracetamol/ibuprofen, <strong>shampoo bar</strong>, lippenbalsem SPF, 1L ziplock</li>
+              <li><strong>Inkafarma Lima (ma 28 dec):</strong> <em>Acetazolamida 250 mg</em>, grote SPF 50 &amp; DEET</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: VLUCHTEN -->
+    <section class="tab-panel" id="tab-vluchten">
+      <div class="box">
+        <h2 class="sec-title">✈️ Vlucht 1: Lima (LIM) → Arequipa (AQP) — ma 28 dec 2026 avond</h2>
+        <p class="lead">
+          Overdag rustig Lima verkennen + <strong>Acetazolamida 250 mg</strong> (en zonnebrand/DEET) halen bij Inkafarma/Mifarma, en 's avonds vliegen naar Arequipa (1u 30m direct). Live prijzen gecheckt op <strong>4 dec 2026</strong> voor <strong>2 volwassenen</strong>:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Vertrek → Aankomst</th>
+                <th>Vlucht</th>
+                <th class="num">1 pers.</th>
+                <th class="num">2 pers. totaal</th>
+                <th>Beoordeling</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row">
+                <td><strong>19:15 → 20:45</strong></td>
+                <td><strong>LATAM LA2326</strong> <span class="badge green">🏆 Topkeuze</span></td>
+                <td class="num">€83</td>
+                <td class="num"><strong>€165</strong></td>
+                <td>Goedkoopst én beste tijd! Rond 15:30–16:00 naar vliegveld, rond 21:30 in Arequipa-hotel.</td>
+              </tr>
+              <tr>
+                <td>16:05 → 17:35</td>
+                <td>LATAM LA2330</td>
+                <td class="num">€93</td>
+                <td class="num">€185</td>
+                <td>Krapper overdag (~12:45 al naar vliegveld in Lima).</td>
+              </tr>
+              <tr>
+                <td>18:50 → 20:20</td>
+                <td>JetSMART JA7009</td>
+                <td class="num">€70</td>
+                <td class="num">€190</td>
+                <td><span class="badge red">Excl. carry-on</span> 2e stoel duurder + overhead bag kost extra (max 10 kg).</td>
+              </tr>
+              <tr>
+                <td>16:55 → 18:25</td>
+                <td>LATAM LA2115</td>
+                <td class="num">€100</td>
+                <td class="num">€200</td>
+                <td>Middagvertrek (~13:30 naar vliegveld).</td>
+              </tr>
+              <tr>
+                <td>18:40 → 20:10</td>
+                <td>LATAM LA2117</td>
+                <td class="num">€104</td>
+                <td class="num">€207</td>
+                <td>Prima tijd, €42 duurder dan LA2326.</td>
+              </tr>
+              <tr>
+                <td>19:50 → 21:20</td>
+                <td>LATAM LA2319</td>
+                <td class="num">€111</td>
+                <td class="num">€222</td>
+                <td>Laatste LATAM-vlucht, €57 duurder.</td>
+              </tr>
+              <tr>
+                <td>19:15 → 20:55</td>
+                <td>SKY Airline H25115</td>
+                <td class="num">—</td>
+                <td class="num"><em>check site</em></td>
+                <td>Carry-on max <strong>10 kg</strong> (vs. 12 kg bij LATAM/KLM) &amp; excl. in Zero-tarief.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="btn-row">
+          <a class="btn-link primary" href="https://www.google.com/travel/flights?q=Flights+to+AQP+from+LIM+on+2026-12-28+oneway+2+adults&curr=EUR" target="_blank" rel="noopener">🔎 Google Flights (28 dec, 2p)</a>
+          <a class="btn-link" href="https://www.latamairlines.com" target="_blank" rel="noopener">✈️ LATAM Peru</a>
+          <a class="btn-link" href="https://www.skyairline.com" target="_blank" rel="noopener">✈️ SKY Airline</a>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2 class="sec-title">✈️ Vlucht 2: Arequipa (AQP) → Cusco (CUZ) — ma 4 jan 2027</h2>
+        <p class="lead">
+          Na Colca Canyon (za 2 – zo 3 jan) direct doorvliegen naar Cusco (<strong>1u 00m</strong>, alleen LATAM vliegt nonstop). Live prijzen op <strong>4 dec 2026</strong> voor <strong>2 volwassenen</strong>:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Datum &amp; tijd</th>
+                <th>Vlucht</th>
+                <th class="num">1 pers.</th>
+                <th class="num">2 pers. totaal</th>
+                <th>Hoe past dit na Colca Canyon?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row">
+                <td><strong>ma 4 jan — 14:00 → 15:00</strong></td>
+                <td><strong>LATAM LA2321</strong> <span class="badge green">🏆 Meest relaxt</span></td>
+                <td class="num">€65</td>
+                <td class="num"><strong>€130</strong></td>
+                <td>Zo 3 jan middag terug naar Arequipa (1 nacht) → ma 4 jan rustig ontbijten → 15:00 in Cusco (nog 1,5 dag vóór briefing di 5 jan 19:00).</td>
+              </tr>
+              <tr>
+                <td><strong>ma 4 jan — 07:30 → 08:30</strong></td>
+                <td><strong>LATAM LA2324</strong> <span class="badge amber">Goedkoopst</span></td>
+                <td class="num">€61</td>
+                <td class="num"><strong>€121</strong></td>
+                <td>Hele maandag in Cusco, maar vroeg op (~05:30 naar vliegveld Arequipa).</td>
+              </tr>
+              <tr>
+                <td>ma 4 jan — 18:10 → 19:10</td>
+                <td>LATAM LA2329</td>
+                <td class="num">€86</td>
+                <td class="num">€172</td>
+                <td>Duurder en pas 's avonds aankomst in Cusco.</td>
+              </tr>
+              <tr>
+                <td><em>Alternatief:</em> zo 3 jan — 18:10 → 19:10</td>
+                <td>LATAM LA2329</td>
+                <td class="num">€65</td>
+                <td class="num">€130</td>
+                <td>Scheelt 1 nacht Arequipa, maar krap (vertrek Colca ~11:30 → ~15:30 AQP; weinig marge bij regen/file op de pas).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="btn-row">
+          <a class="btn-link primary" href="https://www.google.com/travel/flights?q=Flights+to+CUZ+from+AQP+on+2027-01-04+oneway+2+adults&curr=EUR" target="_blank" rel="noopener">🔎 Google Flights (4 jan, 2p)</a>
+          <a class="btn-link" href="https://www.latamairlines.com" target="_blank" rel="noopener">✈️ LATAM Peru</a>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>⚠️ Belangrijk bij het boeken op LATAM (i.v.m. onze 12 kg handbagage):</strong><br />
+        Kies op beide vluchten minimaal het <strong>Light</strong>-tarief (inclusief 1 persoonlijk item + <strong>12 kg carry-on 55×35×25 cm</strong>, exact gelijk aan KLM) en <strong>niet Basic</strong> (Basic geeft alleen een kleine tas onder de stoel). Reken in Lima op <strong>1–1,5 uur reistijd</strong> van Miraflores/Barranco naar het nieuwe Jorge Chávez Airport in de namiddagspits!
+      </div>
+    </section>
+
+    <!-- TAB 3: LEVENSVERZEKERING (ORV) -->
+    <section class="tab-panel" id="tab-orv">
+      <div class="box">
+        <h2 class="sec-title">🛡️ Levensverzekering (ORV) — Opties &amp; keuzes vóór 27 december</h2>
+        <p class="lead">
+          Een <strong>overlijdensrisicoverzekering (ORV)</strong> keert een vooraf afgesproken bedrag uit aan partner/nabestaanden bij overlijden tijdens de looptijd. Omdat medische acceptatie soms 1–2 weken duurt, is <strong>deze week aanvragen</strong> slim.
+        </p>
+
+        <div class="callout green" style="margin-bottom: 14px;">
+          <strong>Belangrijk onderscheid:</strong> een <strong>ORV</strong> dekt het financiële risico bij overlijden. Voor redding, helikopter-evacuatie en ziekenhuiskosten op de Salkantay (4.630 m) heb je een <strong>reisverzekering met werelddekking + bergsport/bijzondere sporten</strong> nodig — voor beide reizigers apart checken!
+        </div>
+
+        <h3 class="sub-title">1. Welke vorm kies je? (3 standaard opties)</h3>
+        <div class="grid-3">
+          <div class="subcard">
+            <h3>Gelijkblijvend <span class="badge green">Meest flexibel</span></h3>
+            <p>Het verzekerde bedrag blijft de hele looptijd gelijk (bijv. €100.000 of €250.000). Fijn als er geen specifieke dalende schuld aan hangt en je gewoon zekerheid voor elkaar wilt.</p>
+          </div>
+          <div class="subcard">
+            <h3>Lineair dalend</h3>
+            <p>Het verzekerde bedrag daalt elk jaar met een vast bedrag. Iets lagere maandpremie dan gelijkblijvend, logisch als lasten of afhankelijkheid over tijd afnemen.</p>
+          </div>
+          <div class="subcard">
+            <h3>Annuïtair dalend</h3>
+            <p>Volgt het aflossingsschema van een annuïteitenhypotheek (daalt eerst langzaam, later sneller). Meestal de laagste premie.</p>
+          </div>
+        </div>
+
+        <h3 class="sub-title">2. Bekende Nederlandse aanbieders naast elkaar</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Aanbieder</th>
+                <th>Sterke punten</th>
+                <th>Voorlopige ongevallendekking?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Allianz</strong></td>
+                <td>Snel, volledig digitaal aanvraagproces; vaak scherp voor gezonde, jongere aanvragers.</td>
+                <td>✅ Ja, direct na complete aanvraag (tot max. polislimiet)</td>
+              </tr>
+              <tr>
+                <td><strong>TAF</strong></td>
+                <td>Volmachtpartij met ruime keuze, scherpe premies en veel ervaring met sporters/maatwerk.</td>
+                <td>✅ Ja, bij overlijden door ongeval tijdens beoordeling</td>
+              </tr>
+              <tr>
+                <td><strong>Scildon</strong></td>
+                <td>Flexibele polissen en vaak lage of €0 eenmalige afsluitkosten.</td>
+                <td>✅ Ja, standaard voorlopige ongevallendekking</td>
+              </tr>
+              <tr>
+                <td><strong>DELA</strong></td>
+                <td>Solide, begrijpelijk en stabiele premie zonder kleine-letter-verrassingen.</td>
+                <td>✅ Ja, tijdens medische acceptatieperiode</td>
+              </tr>
+              <tr>
+                <td><strong>Nationale-Nederlanden (NN)</strong></td>
+                <td>Grote gevestigde speler, transparante voorwaarden en concurrerende tarieven.</td>
+                <td>✅ Ja, meestal tot €200.000–€300.000 bij ongeval</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn-link primary" href="https://www.independer.nl/overlijdensrisicoverzekering/intro.aspx" target="_blank" rel="noopener">🔎 Vergelijk direct via Independer</a>
+          <a class="btn-link" href="https://www.consumentenbond.nl/overlijdensrisicoverzekering" target="_blank" rel="noopener">📘 Uitleg Consumentenbond</a>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2 class="sec-title">📋 4 praktische aandachtspunten bij het afsluiten</h2>
+        <div class="grid-2">
+          <div class="subcard">
+            <h3>Kruislings afsluiten (erfbelasting-tip)</h3>
+            <p>Als partners elkaar verzekeren met een samenlevingscontract of huwelijkse voorwaarden, sluit dan <strong>kruislings</strong> af: partner A is verzekeringnemer &amp; betaalt premie op het leven van partner B, en andersom. Zo valt de uitkering vaak buiten de nalatenschap (scheelt erfbelasting).</p>
+          </div>
+          <div class="subcard">
+            <h3>Doorlooptijd &amp; medische acceptatie</h3>
+            <p>Tot €250.000 gebruik je de standaard digitale gezondheidsverklaring. Zijn alle antwoorden <em>nee</em>, dan is de polis vaak binnen <strong>1–3 dagen</strong> definitief. Bij extra medische vragen kan het 2–4 weken duren — dus niet uitstellen!</p>
+          </div>
+          <div class="subcard">
+            <h3>Bergwandelen &amp; Salkantay (4.630 m)</h3>
+            <p>Als de vragenlijst vraagt naar gevaarlijke sporten of verre reizen: <strong>altijd eerlijk invullen</strong>. Georganiseerd bergwandelen (zonder technisch klimmen met touw/ijs) wordt door de meeste NL-verzekeraars tegen gewoon tarief geaccepteerd.</p>
+          </div>
+          <div class="subcard">
+            <h3>Let op afsluitkosten</h3>
+            <p>Vergelijk niet alleen de maandpremie: eenmalige afsluit-/poliskosten variëren van <strong>€0 tot ~€80</strong>. Check ook of de voorlopige ongevallendekking eventuele uitsluitingen kent voor risicosporten zolang de definitieve polis nog niet binnen is.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: WEEKPLANNING -->
+    <section class="tab-panel" id="tab-planning">
+      <div class="box">
+        <h2 class="sec-title">📅 Onze aftelplanning naar vertrek (zo 27 december)</h2>
+        <p class="lead">
+          Overzicht per weekblok — zodat alle spullen al in <strong>7–14 december</strong> binnen zijn en de laatste week rustig blijft voor Revolut, Airalo en de mobiel-check.
+        </p>
+
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <div class="timeline-block urgent">
+            <h3>🔴 Nu / dit weekend (4 – 6 december) — Boeken &amp; verzekeren</h3>
+            <ul>
+              <li><strong>Machu Picchu Team checken:</strong> navragen of het toegangsticket voor <strong>zo 10 jan</strong> (circuit + tijdslot) al is uitgegeven + paspoortfoto's klaarzetten.</li>
+              <li><strong>Arequipa Oud &amp; Nieuw hotel boeken (28 dec – 2 jan, 5 nachten):</strong> samen knoop doorhakken uit de <a href="../hotels/" style="color: var(--primary);">6 hotels-shortlist</a>.</li>
+              <li><strong>Binnenlandse vluchten boeken (LATAM <em>Light</em>, 12 kg):</strong> ma 28 dec avond <strong>LIM → AQP</strong> (<code>LA2326</code> 19:15) &amp; ma 4 jan <strong>AQP → CUZ</strong> (<code>LA2321</code> 14:00 of <code>LA2324</code> 07:30).</li>
+              <li><strong>Levensverzekering (ORV) aanvragen</strong> (i.v.m. doorlooptijd gezondheidsverklaring) + <strong>reisverzekeringen checken</strong> op werelddekking &amp; bergsport tot 4.630 m (voor beiden apart!).</li>
+            </ul>
+          </div>
+
+          <div class="timeline-block amber">
+            <h3>🟡 Week van ma 7 – zo 14 december — Spullen halen &amp; batterij</h3>
+            <ul>
+              <li><strong>🛒 Gear-rondje Rotterdam:</strong> Decathlon &amp; Bever Alexandrium + Kruidvat + Coolblue/ANWB — grootste deel van de 12 kg paklijst nu al in huis halen &amp; wandelschoenen direct inlopen.</li>
+              <li><strong>🔋 Telefoonbatterij laten vervangen</strong> (nu doen vóór de kerstdrukte — accu's lopen in de kou op 3.900 m dubbel zo snel leeg!).</li>
+              <li><strong>💳 Revolut-account aanmaken &amp; evt. fysieke pas bestellen:</strong> virtuele kaart werkt direct, maar een fysieke pas (om bij Peruaanse ATM's cash soles te pinnen) heeft ~5–10 werkdagen levertijd.</li>
+              <li><strong>Overige hotels Deel 1 afronden:</strong> Lima (27–28 dec, 1 nacht), Colca/Yanque (2–3 jan), Arequipa (3–4 jan), Cusco (4–6 jan &amp; vanaf 10 jan — hotelnaam daarna doorgeven voor Salkantay pick-up!).</li>
+              <li><strong>Paspoorten checken</strong> (≥6 maanden geldig) + paspoortgegevens invullen bij KLM Mijn Reis.</li>
+            </ul>
+          </div>
+
+          <div class="timeline-block">
+            <h3>🟢 Laatste week (zo 20 – za 26 december) — Revolut, Airalo &amp; mobiel-check</h3>
+            <ul>
+              <li><strong>💳 Revolut / digitale kaarten + NL-bankpassen:</strong> virtuele kaart in Apple/Google Pay zetten, budget laden (wissel op werkdag i.v.m. 1% weekendopslag!), NL-passen op werelddekking &amp; creditcard-limiet checken.</li>
+              <li><strong>📶 Airalo eSIM (Peru) + 📱 volledige mobiel-check:</strong>
+                check eSIM-compatibiliteit &amp; simlockvrij (<code>*#06#</code> → <code>EID</code> zichtbaar), test nieuwe batterij, installeer Airalo vóór vertrek (pas aanzetten in Lima: <em>dataroaming AAN op Airalo, UIT op NL-sim</em>, maar laat NL-sim aan voor 2FA-SMS!).
+              </li>
+              <li><strong>Offline voorbereiding:</strong> Google Maps (Lima, Arequipa, Colca, Cusco), AllTrails/Maps.me (Salkantay), Spaans offline in Google Translate, en kopieën van alle tickets/paspoorten offline op beide telefoons.</li>
+              <li><strong>Za 26 dec 05:40:</strong> online inchecken voor de heenvlucht naar Lima!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const PACK_ITEMS = [
+      // Tassen
+      { id: "bag-40l", group: "Tassen & opbergen", name: "40L handbagage-backpack (Forclaz Travel 500)", g: 1450, mode: "bag", tags: ["bag", "shop"], badge: "Decathlon" },
+      { id: "bag-20l", group: "Tassen & opbergen", name: "Slanke 20L dagrugzak (≤40×30×15 cm)", g: 450, mode: "bag", tags: ["bag"], badge: "Dagrugzak trek" },
+      { id: "drybags", group: "Tassen & opbergen", name: "2–3× drybags (droge slaapset + elektronica)", g: 120, mode: "bag", tags: ["bag", "duffel", "shop"], badge: "Decathlon" },
+      { id: "raincover", group: "Tassen & opbergen", name: "Regenhoes voor dagrugzak", g: 90, mode: "bag", tags: ["bag", "shop"], badge: "Decathlon" },
+
+      // Aan in vliegtuig
+      { id: "boots", group: "Aan in het vliegtuig (telt niet mee!)", name: "Waterdichte wandelschoenen (goed ingelopen!)", g: 1100, mode: "worn", tags: ["worn", "shop"], badge: "Bever • aan boord" },
+      { id: "pants-1", group: "Aan in het vliegtuig (telt niet mee!)", name: "Lange sneldrogende wandelbroek", g: 350, mode: "worn", tags: ["worn"], badge: "Aan boord" },
+      { id: "fleece", group: "Aan in het vliegtuig (telt niet mee!)", name: "Warme fleece / mid-layer + merino shirt", g: 520, mode: "worn", tags: ["worn", "duffel"], badge: "Aan boord" },
+      { id: "rainjacket", group: "Aan in het vliegtuig (telt niet mee!)", name: "Water- en winddichte regenjas (MH500/Gore-Tex)", g: 480, mode: "worn", tags: ["worn", "shop"], badge: "Aan boord" },
+
+      // Kleding in tas
+      { id: "merino-shirts", group: "Kleding (6 dagen + laagjes)", name: "3× merinowol T-shirt + 1× longsleeve", g: 640, mode: "bag", tags: ["bag", "duffel", "shop"], badge: "Decathlon" },
+      { id: "pants-extra", group: "Kleding (6 dagen + laagjes)", name: "1× extra wandelbroek + 1× korte broek", g: 520, mode: "bag", tags: ["bag", "duffel"], badge: "" },
+      { id: "down-mt100", group: "Kleding (6 dagen + laagjes)", name: "Licht donsjasje (Forclaz MT100 — 4.630 m pas!)", g: 290, mode: "bag", tags: ["bag", "duffel", "shop"], badge: "Decathlon" },
+      { id: "rainpants", group: "Kleding (6 dagen + laagjes)", name: "Lichtgewicht regenbroek (Salkantay januari)", g: 250, mode: "bag", tags: ["bag", "duffel", "shop"], badge: "Decathlon" },
+      { id: "sleepset", group: "Kleding (6 dagen + laagjes)", name: "Droge slaapset in drybag (thermo boven/onder + dikke sokken)", g: 480, mode: "bag", tags: ["bag", "duffel", "shop"], badge: "Heilig droog!" },
+      { id: "undies-socks", group: "Kleding (6 dagen + laagjes)", name: "6× ondergoed + 4× merino wandelsokken", g: 420, mode: "bag", tags: ["bag", "duffel", "shop"], badge: "" },
+      { id: "cold-acc", group: "Kleding (6 dagen + laagjes)", name: "Muts, buff, waterafstotende handschoenen, pet", g: 220, mode: "bag", tags: ["bag", "duffel"], badge: "4.630 m pas" },
+      { id: "swim-nye", group: "Kleding (6 dagen + laagjes)", name: "Zwemkleding (hot springs) + 1× netter NYE-shirt", g: 280, mode: "bag", tags: ["bag"], badge: "Oud & Nieuw" },
+
+      // Schoenen in tas
+      { id: "sneakers", group: "Schoenen in tas", name: "Lichte sneakers / stadsschoenen (Lima/Arequipa/Cusco)", g: 560, mode: "bag", tags: ["bag"], badge: "" },
+      { id: "flipflops", group: "Schoenen in tas", name: "Ultralichte slippers (kamp / douches / hot springs)", g: 200, mode: "bag", tags: ["bag", "duffel"], badge: "" },
+
+      // Trek-gear & slapen
+      { id: "liner", group: "Trek-gear & slapen", name: "Lakenzak / sleeping bag liner (voor huurslaapzak)", g: 200, mode: "bag", tags: ["bag", "duffel", "shop"], badge: "Decathlon" },
+      { id: "towel", group: "Trek-gear & slapen", name: "Sneldrogende microvezel handdoek", g: 150, mode: "bag", tags: ["bag", "duffel", "shop"], badge: "Decathlon" },
+      { id: "headlamp", group: "Trek-gear & slapen", name: "Hoofdlampje (USB-oplaadbaar)", g: 80, mode: "bag", tags: ["bag", "duffel", "shop"], badge: "Decathlon" },
+      { id: "bottle", group: "Trek-gear & slapen", name: "Opvouwbare waterfles / 2L drinkzak (leeg bij security)", g: 150, mode: "bag", tags: ["bag"], badge: "" },
+      { id: "misc-sleep", group: "Trek-gear & slapen", name: "Zonnebril, slotje, oordopjes, slaapmasker", g: 140, mode: "bag", tags: ["bag", "duffel"], badge: "" },
+      { id: "rent-cusco", group: "Huren in Cusco (5 jan briefing)", name: "Slaapzak ($10) + Wandelstokken ($10) — NIET in handbagage!", g: 0, mode: "local", tags: ["duffel"], badge: "Huren $20" },
+
+      // Elektronica
+      { id: "powerbank", group: "Elektronica (altijd in handbagage!)", name: "Powerbank 10.000–20.000 mAh", g: 320, mode: "bag", tags: ["bag", "duffel", "shop"], badge: "Coolblue" },
+      { id: "charger", group: "Elektronica (altijd in handbagage!)", name: "Compacte multi-USB GaN-lader + kabels", g: 200, mode: "bag", tags: ["bag", "shop"], badge: "Coolblue" },
+      { id: "adapter", group: "Elektronica (altijd in handbagage!)", name: "VS-reisadapter (type A, voor geaarde NL-stekkers)", g: 80, mode: "bag", tags: ["bag", "shop"], badge: "ANWB/Coolblue" },
+      { id: "earbuds", group: "Elektronica (altijd in handbagage!)", name: "Oortjes + paspoort/passen/telefoon", g: 100, mode: "bag", tags: ["bag"], badge: "" },
+
+      // Toilet & apotheek
+      { id: "solid-soap", group: "Toilet (<100 ml) & Reisapotheek", name: "Shampoo bar + zeepbar + tandenborstel + mini-tandpasta", g: 260, mode: "bag", tags: ["bag", "duffel", "shop"], badge: "Geen vloeistof!" },
+      { id: "liquids-1l", group: "Toilet (<100 ml) & Reisapotheek", name: "1L ziplock: mini-deo, lippenbalsem SPF, mini-SPF, desinfectie", g: 220, mode: "bag", tags: ["bag", "shop"], badge: "Kruidvat ≤100ml" },
+      { id: "meds", group: "Toilet (<100 ml) & Reisapotheek", name: "Compeed, sporttape, ORS, loperamide, paracetamol/ibuprofen, vochtige doekjes", g: 340, mode: "bag", tags: ["bag", "duffel", "shop"], badge: "Kruidvat" },
+      { id: "lima-buy", group: "Kopen in Lima (ma 28 dec — Inkafarma)", name: "Acetazolamida 250 mg + grote SPF 50 + DEET muggenspray", g: 0, mode: "local", tags: ["lima"], badge: "Lima 28 dec" }
+    ];
+
+    let currentFilter = "all";
+    let checked = {};
+    try {
+      checked = JSON.parse(localStorage.getItem("peru-pack-v1") || "{}");
+    } catch (_) { checked = {}; }
+
+    function saveChecked() {
+      try { localStorage.setItem("peru-pack-v1", JSON.stringify(checked)); } catch (_) {}
+    }
+
+    function fmtKg(g) {
+      return (g / 1000).toFixed(2).replace(".", ",") + " kg";
+    }
+
+    function renderPack() {
+      const container = document.getElementById("packGroups");
+      const filtered = PACK_ITEMS.filter(it => currentFilter === "all" || it.tags.includes(currentFilter));
+
+      const groups = new Map();
+      for (const it of filtered) {
+        if (!groups.has(it.group)) groups.set(it.group, []);
+        groups.get(it.group).push(it);
+      }
+
+      container.innerHTML = Array.from(groups.entries()).map(([gname, items]) => {
+        const groupG = items.reduce((s, x) => s + x.g, 0);
+        return `
+          <div class="pack-group">
+            <div class="pack-group-head">
+              <span class="pack-group-title">${gname}</span>
+              <span class="pack-group-wt">${groupG > 0 ? fmtKg(groupG) : "ter plekke"}</span>
+            </div>
+            ${items.map(it => {
+              const isChk = !!checked[it.id];
+              return `
+                <label class="pack-item ${isChk ? "checked" : ""}">
+                  <input type="checkbox" data-id="${it.id}" ${isChk ? "checked" : ""} />
+                  <span class="pack-name">${it.name}</span>
+                  <span class="pack-meta">
+                    ${it.g > 0 ? `<span class="wt-tag">${it.g >= 1000 ? fmtKg(it.g) : it.g + " g"}</span>` : ""}
+                    ${it.badge ? `<span class="badge ${it.mode === "local" ? "amber" : (it.mode === "worn" ? "purple" : "green")}">${it.badge}</span>` : ""}
+                  </span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener("change", () => {
+          checked[cb.dataset.id] = cb.checked;
+          saveChecked();
+          renderPack();
+        });
+      });
+
+      // Weight totals across ALL items (total plan)
+      const totalBagG = PACK_ITEMS.filter(x => x.mode === "bag").reduce((s, x) => s + x.g, 0);
+      const totalWornG = PACK_ITEMS.filter(x => x.mode === "worn").reduce((s, x) => s + x.g, 0);
+      const totalDuffelG = PACK_ITEMS.filter(x => x.tags.includes("duffel") && x.mode === "bag").reduce((s, x) => s + x.g, 0);
+      const doneCount = PACK_ITEMS.filter(x => checked[x.id]).length;
+
+      document.getElementById("bagWeightText").textContent = `${fmtKg(totalBagG)} / 12,00 kg in tassen (marge: ${fmtKg(Math.max(0, 12000 - totalBagG))})`;
+      document.getElementById("wornWeightText").textContent = `Aan in vliegtuig: ${fmtKg(totalWornG)}`;
+      document.getElementById("duffelWeightText").textContent = `Salkantay duffel-items: ~${fmtKg(totalDuffelG)} (+ ~1,8 kg huurslaapzak ≤ 7 kg)`;
+      document.getElementById("checkedCountText").textContent = `Afgevinkt: ${doneCount} / ${PACK_ITEMS.length}`;
+
+      const pct = Math.min(100, (totalBagG / 12000) * 100);
+      const bar = document.getElementById("bagMeterBar");
+      bar.style.width = pct.toFixed(1) + "%";
+      bar.className = "meter-bar" + (totalBagG > 12000 ? " over" : totalBagG > 10500 ? " warn" : "");
+    }
+
+    document.querySelectorAll(".pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll(".pill").forEach(b => b.classList.toggle("active", b === btn));
+        renderPack();
+      });
+    });
+
+    document.getElementById("resetPackBtn").addEventListener("click", () => {
+      checked = {};
+      saveChecked();
+      renderPack();
+    });
+
+    // Main tabs + hash support
+    function activateTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tabId));
+      try { history.replaceState(null, "", "#" + tabId); } catch (_) {}
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => activateTab(btn.dataset.tab));
+    });
+
+    const initialHash = location.hash.replace("#", "");
+    if (["paklijst", "vluchten", "orv", "planning"].includes(initialHash)) {
+      activateTab(initialHash);
+    }
+
+    // Theme toggle (shared across peru-reis-site)
+    const themeBtn = document.getElementById("themeBtn");
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      themeBtn.textContent = t === "light" ? "🌙 Donker" : "☀️ Licht";
+      try { localStorage.setItem("peru-site-theme", t); } catch (_) {}
+    }
+    const savedTheme = (() => { try { return localStorage.getItem("peru-site-theme"); } catch (_) { return null; } })();
+    applyTheme(savedTheme || "dark");
+    themeBtn.addEventListener("click", () => applyTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light"));
+
+    renderPack();
+  </script>
+</body>
+</html>
