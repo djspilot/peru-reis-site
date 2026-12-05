@@ -604,6 +604,7 @@
       .pack-groups, .grid-2, .grid-3 { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/readable.css" />
 </head>
 <body>
   <header class="topbar">
@@ -617,7 +618,7 @@
         <a href="../hotels/">🏨 Hotels Deel 1</a>
         <a href="./" class="active">🎒 Inpakken &amp; Regelen</a>
         <a href="../kaart/">🗺️ Interactieve Kaart</a>
-        <button id="themeBtn" type="button">☀️ Licht</button>
+        <button id="themeBtn" type="button">🌙 Donker</button>
       </nav>
     </div>
   </header>
@@ -1291,10 +1292,10 @@
     function applyTheme(t) {
       document.documentElement.setAttribute("data-theme", t);
       themeBtn.textContent = t === "light" ? "🌙 Donker" : "☀️ Licht";
-      try { localStorage.setItem("peru-site-theme", t); } catch (_) {}
+      try { localStorage.setItem("peru-site-theme-v2", t); } catch (_) {}
     }
-    const savedTheme = (() => { try { return localStorage.getItem("peru-site-theme"); } catch (_) { return null; } })();
-    applyTheme(savedTheme || "dark");
+    const savedTheme = (() => { try { return localStorage.getItem("peru-site-theme-v2"); } catch (_) { return null; } })();
+    applyTheme(savedTheme || "light");
     themeBtn.addEventListener("click", () => applyTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light"));
 
     async function init() {

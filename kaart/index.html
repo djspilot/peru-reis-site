@@ -318,6 +318,7 @@
       .stops-list { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/readable.css" />
 </head>
 <body>
   <header class="topbar">
@@ -331,7 +332,7 @@
         <a href="../hotels/">🏨 Hotels Deel 1</a>
         <a href="../voorbereiding/">🎒 Inpakken &amp; Regelen</a>
         <a href="./" class="active">🗺️ Interactieve Kaart</a>
-        <button id="themeBtn" type="button" title="Wissel licht/donker thema">☀️ Licht</button>
+        <button id="themeBtn" type="button" title="Wissel licht/donker thema">🌙 Donker</button>
       </nav>
     </div>
   </header>
@@ -731,15 +732,15 @@
       showToast("Route hersteld.", true);
     });
 
-    // Shared light/dark theme toggle
+    // Shared light/dark theme toggle (default: crisp sunlit light mode)
     const themeBtn = document.getElementById("themeBtn");
     function applyTheme(t) {
       document.documentElement.setAttribute("data-theme", t);
       themeBtn.textContent = t === "light" ? "🌙 Donker" : "☀️ Licht";
-      try { localStorage.setItem("peru-site-theme", t); } catch (_) {}
+      try { localStorage.setItem("peru-site-theme-v2", t); } catch (_) {}
     }
-    const savedTheme = (() => { try { return localStorage.getItem("peru-site-theme"); } catch (_) { return null; } })();
-    applyTheme(savedTheme || "dark");
+    const savedTheme = (() => { try { return localStorage.getItem("peru-site-theme-v2"); } catch (_) { return null; } })();
+    applyTheme(savedTheme || "light");
     themeBtn.addEventListener("click", () => applyTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light"));
 
     async function init() {

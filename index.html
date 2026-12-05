@@ -462,6 +462,7 @@
       .cards-grid { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="./assets/readable.css" />
 </head>
 <body>
   <header class="topbar">
@@ -475,7 +476,7 @@
         <a href="./hotels/">🏨 Hotels Deel 1</a>
         <a href="./voorbereiding/">🎒 Inpakken &amp; Regelen</a>
         <a href="./kaart/">🗺️ Interactieve Kaart</a>
-        <button id="themeBtn" type="button" title="Wissel licht/donker thema">☀️ Licht</button>
+        <button id="themeBtn" type="button" title="Wissel licht/donker thema">🌙 Donker</button>
       </nav>
     </div>
   </header>
@@ -547,8 +548,8 @@
       let html = "";
       [2000, 3500, 4630].forEach((ga) => {
         const y = yOf(ga);
-        html += `<line x1="12" y1="${y}" x2="688" y2="${y}" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3 4" />`;
-        html += `<text x="12" y="${y - 3}" fill="currentColor" fill-opacity="0.38" font-size="9.5" font-family="ui-monospace, monospace">${ga}m</text>`;
+        html += `<line x1="12" y1="${y}" x2="688" y2="${y}" stroke="currentColor" stroke-opacity="0.14" stroke-dasharray="3 4" />`;
+        html += `<text x="12" y="${y - 4}" fill="currentColor" fill-opacity="0.58" font-size="10.5" font-weight="600" font-family="ui-monospace, monospace">${ga}m</text>`;
       });
 
       const sleepPts = pts.filter((p) => !p.pass);
@@ -578,7 +579,7 @@
           html += `<circle cx="${p.x}" cy="${y}" r="11" fill="${fill}" fill-opacity="0.22" />`;
         }
         html += `<circle cx="${p.x}" cy="${y}" r="${r}" fill="${fill}" stroke="#ffffff" stroke-width="${p.pass ? 1.2 : 2}" />`;
-        html += `<text x="${labelX}" y="${labelY}" text-anchor="middle" fill="currentColor" fill-opacity="${isSel ? 1 : 0.72}" font-size="${isSel ? 11 : 10}" font-weight="${isSel ? 700 : 500}" font-family="ui-monospace, monospace">${p.label}</text>`;
+        html += `<text x="${labelX}" y="${labelY}" text-anchor="middle" fill="currentColor" fill-opacity="${isSel ? 1 : 0.85}" font-size="${isSel ? 12 : 11}" font-weight="${isSel ? 700 : 600}" font-family="ui-monospace, monospace">${p.label}</text>`;
         html += `</g>`;
       });
 
@@ -676,15 +677,15 @@
       renderDetail();
     };
 
-    // Light / Dark theme toggle
+    // Light / Dark theme toggle (default: crisp sunlit light mode)
     const themeBtn = document.getElementById("themeBtn");
     function applyTheme(t) {
       document.documentElement.setAttribute("data-theme", t);
       themeBtn.textContent = t === "light" ? "🌙 Donker" : "☀️ Licht";
-      try { localStorage.setItem("peru-site-theme", t); } catch (_) {}
+      try { localStorage.setItem("peru-site-theme-v2", t); } catch (_) {}
     }
-    const savedTheme = (() => { try { return localStorage.getItem("peru-site-theme"); } catch (_) { return null; } })();
-    applyTheme(savedTheme || "dark");
+    const savedTheme = (() => { try { return localStorage.getItem("peru-site-theme-v2"); } catch (_) { return null; } })();
+    applyTheme(savedTheme || "light");
     themeBtn.addEventListener("click", () => {
       const cur = document.documentElement.getAttribute("data-theme");
       applyTheme(cur === "light" ? "dark" : "light");

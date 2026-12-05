@@ -1,0 +1,662 @@
+/* Shared readability & typography system for Peru Reisgids
+   Warm sunlit paper light mode by default; high-contrast dark mode via [data-theme="dark"] */
+
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+:root,
+[data-theme="light"] {
+  --bg: #faf8f4;
+  --fg: #1b1a17;
+  --card: #ffffff;
+  --sec: #f4f1ea;
+  --muted-fg: #4e4c45;
+  --border: #e5e0d5;
+  --radius: 14px;
+  --primary: #1f7a5c;
+  --primary-hover: #18644b;
+  --primary-fg: #ffffff;
+  --c-gray: #6b685f;
+  --c-green: #1f7a5c;
+  --c-pro: #1f7a5c;
+  --c-con: #c2412c;
+  --c-trek: #c2412c;
+  --c-purple: #6d4ec4;
+  --c-amber: #a16207;
+  --phase-aankomst: #6b685f;
+  --phase-acclimatiseren: #1f7a5c;
+  --phase-reserve: #57606a;
+  --phase-trek: #c2412c;
+  --phase-beslissen: #6d4ec4;
+  --phase-idea: #b47409;
+  --shadow-soft: 0 1px 2px rgba(27, 26, 23, 0.04);
+}
+
+[data-theme="dark"] {
+  --bg: #141413;
+  --fg: #f3f1eb;
+  --card: #1d1d1b;
+  --sec: #262522;
+  --muted-fg: #c5c2b9;
+  --border: #35342f;
+  --primary: #279470;
+  --primary-hover: #2fa880;
+  --primary-fg: #ffffff;
+  --c-gray: #9a978e;
+  --c-green: #38b88e;
+  --c-pro: #38b88e;
+  --c-con: #e87259;
+  --c-trek: #e87259;
+  --c-purple: #a78bfa;
+  --c-amber: #eab340;
+  --phase-aankomst: #9a978e;
+  --phase-acclimatiseren: #38b88e;
+  --phase-reserve: #8c959f;
+  --phase-trek: #e87259;
+  --phase-beslissen: #a78bfa;
+  --phase-idea: #eab340;
+  --shadow-soft: none;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary) 22%, transparent);
+  color: var(--fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9em;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--fg) 7%, transparent);
+  color: var(--fg);
+}
+
+/* Top navigation — airy, scannable, touch-friendly */
+.topbar {
+  background: color-mix(in srgb, var(--bg) 92%, transparent) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.topbar-inner {
+  max-width: 1040px !important;
+  padding: 14px 22px !important;
+  gap: 12px !important;
+}
+
+.brand {
+  font-size: 17px !important;
+  letter-spacing: -0.02em;
+}
+
+.brand-sub {
+  font-size: 13px !important;
+  color: var(--muted-fg) !important;
+}
+
+.nav {
+  gap: 8px !important;
+}
+
+.nav a,
+.nav button {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  padding: 8px 14px !important;
+  border-radius: 10px !important;
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+/* Main layout & breathing room */
+.container {
+  max-width: 1040px !important;
+  padding: 24px 22px 64px !important;
+  gap: 22px !important;
+}
+
+.box,
+.panel {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  padding: 24px 26px !important;
+  box-shadow: var(--shadow-soft);
+}
+
+/* Headings & editorial copy hierarchy */
+.hero-title,
+.place-title {
+  font-size: clamp(22px, 3vw, 28px) !important;
+  font-weight: 800 !important;
+  line-height: 1.22 !important;
+  letter-spacing: -0.025em !important;
+  text-wrap: balance;
+  margin-bottom: 8px !important;
+}
+
+.hero-sub,
+.place-tagline,
+p.lead {
+  font-size: 15.5px !important;
+  line-height: 1.65 !important;
+  color: var(--muted-fg) !important;
+  max-width: 72ch;
+}
+
+p.lead {
+  margin: 0 0 18px !important;
+}
+
+h2.sec-title,
+.section-title,
+.matrix-title {
+  font-size: 20px !important;
+  font-weight: 800 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.02em !important;
+  text-wrap: balance;
+}
+
+h2.sec-title {
+  margin: 0 0 10px !important;
+}
+
+h3.sub-title {
+  margin: 24px 0 12px !important;
+  font-size: 16.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+}
+
+.section-hint {
+  font-size: 14px !important;
+  color: var(--muted-fg) !important;
+}
+
+/* KPI summary cards */
+.kpi-grid {
+  gap: 12px !important;
+}
+
+.kpi {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  padding: 16px 18px !important;
+  box-shadow: var(--shadow-soft);
+}
+
+.kpi-label {
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted-fg) !important;
+  margin-bottom: 5px !important;
+}
+
+.kpi-val {
+  font-size: 16.5px !important;
+  font-weight: 800 !important;
+  line-height: 1.3 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-sub {
+  font-size: 13.5px !important;
+  line-height: 1.45 !important;
+  color: var(--muted-fg) !important;
+  margin-top: 4px !important;
+}
+
+/* Tabs & pills */
+.tab-bar,
+.city-tabs,
+.subtabs {
+  gap: 8px !important;
+}
+
+.tab-btn,
+.city-tab,
+.subtab,
+.toggle-btn {
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  padding: 10px 16px !important;
+  border-radius: 10px !important;
+  min-height: 42px;
+}
+
+.pill {
+  font-size: 13px !important;
+  padding: 6px 13px !important;
+}
+
+/* Home page: timeline, cards & day-by-day strip */
+.timeline-row {
+  gap: 10px !important;
+}
+
+.tl-btn {
+  padding: 12px 13px !important;
+  border-radius: 11px !important;
+  gap: 4px !important;
+}
+
+.tl-date {
+  font-size: 12px !important;
+}
+
+.tl-place {
+  font-size: 14.5px !important;
+  line-height: 1.25 !important;
+}
+
+.tl-alt {
+  font-size: 12.5px !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.legend-bar {
+  font-size: 13px !important;
+  gap: 16px !important;
+  margin-top: 14px !important;
+}
+
+.cards-grid {
+  gap: 14px !important;
+}
+
+.item-card {
+  padding: 18px 20px !important;
+  border-radius: 12px !important;
+  gap: 8px !important;
+}
+
+.item-name {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+}
+
+.item-tag {
+  font-size: 12px !important;
+  padding: 3px 10px !important;
+}
+
+.item-desc {
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+  color: var(--fg) !important;
+  opacity: 0.88;
+}
+
+.item-tip {
+  font-size: 14px !important;
+  line-height: 1.55 !important;
+  padding-top: 10px !important;
+  margin-top: 4px !important;
+  color: var(--fg) !important;
+}
+
+.day-strip {
+  gap: 10px !important;
+  margin-top: 10px !important;
+}
+
+.day-row {
+  grid-template-columns: 112px 1fr !important;
+  gap: 14px !important;
+  padding: 13px 16px !important;
+  border-radius: 11px !important;
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+}
+
+.day-date {
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+}
+
+/* Callouts & timeline blocks — calm tinted surface, no harsh thick side-bar */
+.callout {
+  padding: 16px 20px !important;
+  border-radius: 12px !important;
+  border: 1px solid color-mix(in srgb, var(--c-amber) 35%, var(--border)) !important;
+  border-left: 1px solid color-mix(in srgb, var(--c-amber) 35%, var(--border)) !important;
+  background: color-mix(in srgb, var(--c-amber) 9%, var(--card)) !important;
+  font-size: 15px !important;
+  line-height: 1.65 !important;
+  color: var(--fg) !important;
+}
+
+.callout.green {
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border)) !important;
+  background: color-mix(in srgb, var(--primary) 8%, var(--card)) !important;
+}
+
+.timeline-block {
+  background: var(--sec) !important;
+  border: 1px solid var(--border) !important;
+  border-left: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  padding: 20px 22px !important;
+}
+
+.timeline-block.urgent {
+  background: color-mix(in srgb, var(--c-con) 6%, var(--card)) !important;
+  border-color: color-mix(in srgb, var(--c-con) 28%, var(--border)) !important;
+}
+
+.timeline-block.amber {
+  background: color-mix(in srgb, var(--c-amber) 6%, var(--card)) !important;
+  border-color: color-mix(in srgb, var(--c-amber) 28%, var(--border)) !important;
+}
+
+.timeline-block h3 {
+  margin: 0 0 12px !important;
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  line-height: 1.35 !important;
+}
+
+.timeline-block ul {
+  gap: 11px !important;
+  padding-left: 20px !important;
+  font-size: 15px !important;
+  line-height: 1.65 !important;
+  color: var(--fg) !important;
+  max-width: 76ch;
+}
+
+.timeline-block li {
+  color: color-mix(in srgb, var(--fg) 88%, var(--muted-fg));
+}
+
+.timeline-block strong {
+  color: var(--fg) !important;
+}
+
+/* Subcards & grids — 2 columns max for comfortable reading measure */
+.grid-2,
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+}
+
+.subcard {
+  background: var(--sec) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  padding: 18px 20px !important;
+}
+
+.subcard h3 {
+  margin: 0 0 10px !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  line-height: 1.35 !important;
+}
+
+.subcard p,
+.subcard li {
+  font-size: 14.5px !important;
+  line-height: 1.62 !important;
+  color: color-mix(in srgb, var(--fg) 86%, var(--muted-fg)) !important;
+}
+
+.subcard ul {
+  margin: 8px 0 0 !important;
+  gap: 8px !important;
+}
+
+/* Packing checklist */
+.meter-card {
+  padding: 18px 20px !important;
+  border-radius: 12px !important;
+}
+
+.meter-big {
+  font-size: 22px !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.meter-stats {
+  font-size: 14px !important;
+  gap: 16px !important;
+}
+
+.pack-groups {
+  gap: 16px !important;
+}
+
+.pack-group {
+  padding: 18px 20px !important;
+  border-radius: 12px !important;
+}
+
+.pack-group-head {
+  margin-bottom: 10px !important;
+  padding-bottom: 10px !important;
+}
+
+.pack-group-title {
+  font-size: 16px !important;
+}
+
+.pack-group-wt {
+  font-size: 14px !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.pack-item {
+  gap: 12px !important;
+  padding: 10px 0 !important;
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+}
+
+.pack-item input[type="checkbox"] {
+  width: 18px !important;
+  height: 18px !important;
+  margin-top: 3px !important;
+}
+
+.wt-tag {
+  font-size: 13px !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.badge {
+  font-size: 12px !important;
+  padding: 3px 9px !important;
+}
+
+/* Tables — spacious, crisp, tabular numbers */
+.table-wrap,
+.table-scroll {
+  border-radius: 12px !important;
+}
+
+table {
+  font-size: 14.5px !important;
+  line-height: 1.55 !important;
+}
+
+th,
+td {
+  padding: 13px 14px !important;
+}
+
+th {
+  font-size: 12px !important;
+  letter-spacing: 0.04em;
+  color: var(--muted-fg) !important;
+}
+
+tbody tr:hover {
+  background: color-mix(in srgb, var(--fg) 3%, transparent);
+}
+
+tr.highlight-row {
+  background: color-mix(in srgb, var(--primary) 9%, transparent) !important;
+}
+
+/* Hotels page — airy cards, legible pros/cons */
+.hotel-grid {
+  gap: 18px !important;
+}
+
+.hotel-body {
+  padding: 20px 22px 22px !important;
+  gap: 12px !important;
+}
+
+.hotel-name {
+  font-size: 19px !important;
+  line-height: 1.3 !important;
+}
+
+.hotel-loc {
+  font-size: 13.5px !important;
+}
+
+.hotel-desc {
+  font-size: 15px !important;
+  line-height: 1.62 !important;
+  color: color-mix(in srgb, var(--fg) 88%, var(--muted-fg)) !important;
+}
+
+.pros-cons {
+  grid-template-columns: 1fr !important;
+  gap: 10px !important;
+}
+
+.pc-col {
+  padding: 12px 14px !important;
+  border-radius: 10px !important;
+  border-top-width: 1px !important;
+}
+
+.pc-col.pro {
+  background: color-mix(in srgb, var(--c-pro) 7%, var(--card)) !important;
+  border-color: color-mix(in srgb, var(--c-pro) 26%, var(--border)) !important;
+}
+
+.pc-col.con {
+  background: color-mix(in srgb, var(--c-con) 6%, var(--card)) !important;
+  border-color: color-mix(in srgb, var(--c-con) 24%, var(--border)) !important;
+}
+
+.pc-title {
+  font-size: 12px !important;
+  margin-bottom: 6px !important;
+}
+
+.pc-list {
+  padding-left: 18px !important;
+  font-size: 14px !important;
+  line-height: 1.55 !important;
+}
+
+.pc-list li {
+  margin-bottom: 5px !important;
+}
+
+.ext-btn,
+.btn-link {
+  font-size: 14px !important;
+  padding: 9px 15px !important;
+  border-radius: 10px !important;
+  min-height: 40px;
+}
+
+/* Interactive map page readability */
+.active-where {
+  font-size: 17px !important;
+}
+
+.active-meta {
+  font-size: 14px !important;
+}
+
+.date-pill {
+  font-size: 13.5px !important;
+  padding: 5px 12px !important;
+}
+
+.controls-row button {
+  font-size: 13.5px !important;
+  padding: 8px 13px !important;
+  border-radius: 9px !important;
+  min-height: 38px;
+}
+
+.footer {
+  font-size: 13.5px !important;
+  color: var(--muted-fg) !important;
+  margin-top: 12px !important;
+}
+
+/* Mobile ergonomics */
+@media (max-width: 820px) {
+  .topbar-inner {
+    padding: 12px 16px !important;
+  }
+
+  .container {
+    padding: 16px 14px 48px !important;
+    gap: 16px !important;
+  }
+
+  .box,
+  .panel {
+    padding: 18px 16px !important;
+  }
+
+  .grid-2,
+  .grid-3,
+  .pack-groups,
+  .hotel-grid,
+  .cards-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .day-row {
+    grid-template-columns: 1fr !important;
+    gap: 4px !important;
+  }
+
+  .timeline-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
