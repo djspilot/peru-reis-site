@@ -630,27 +630,8 @@
       </p>
     </section>
 
-    <section class="kpi-grid">
-      <div class="kpi">
-        <div class="kpi-label">Bagage-strategie</div>
-        <div class="kpi-val">12 kg handbagage</div>
-        <div class="kpi-sub">KLM + LATAM <em>Light</em> (0 ruimbagage)</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">LIM → AQP (28 dec avond)</div>
-        <div class="kpi-val">€165 (2 pers.)</div>
-        <div class="kpi-sub">LATAM LA2326 • 19:15 → 20:45</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">AQP → CUZ (4 jan)</div>
-        <div class="kpi-val">€121 – €130 (2p)</div>
-        <div class="kpi-sub">LATAM 07:30 of 14:00 (1u direct)</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Gear-week</div>
-        <div class="kpi-val">7 – 14 december</div>
-        <div class="kpi-sub">Decathlon &amp; Bever + batterij</div>
-      </div>
+    <section class="kpi-grid" id="prepKpiGrid">
+      <div class="kpi"><div class="kpi-label">Laden...</div><div class="kpi-val">12 kg handbagage</div><div class="kpi-sub">Gegevens uit data/trip.json</div></div>
     </section>
 
     <div class="tab-bar" role="tablist">
@@ -808,57 +789,7 @@
                 <th>Beoordeling</th>
               </tr>
             </thead>
-            <tbody>
-              <tr class="highlight-row">
-                <td><strong>19:15 → 20:45</strong></td>
-                <td><strong>LATAM LA2326</strong> <span class="badge green">🏆 Topkeuze</span></td>
-                <td class="num">€83</td>
-                <td class="num"><strong>€165</strong></td>
-                <td>Goedkoopst én beste tijd! Rond 15:30–16:00 naar vliegveld, rond 21:30 in Arequipa-hotel.</td>
-              </tr>
-              <tr>
-                <td>16:05 → 17:35</td>
-                <td>LATAM LA2330</td>
-                <td class="num">€93</td>
-                <td class="num">€185</td>
-                <td>Krapper overdag (~12:45 al naar vliegveld in Lima).</td>
-              </tr>
-              <tr>
-                <td>18:50 → 20:20</td>
-                <td>JetSMART JA7009</td>
-                <td class="num">€70</td>
-                <td class="num">€190</td>
-                <td><span class="badge red">Excl. carry-on</span> 2e stoel duurder + overhead bag kost extra (max 10 kg).</td>
-              </tr>
-              <tr>
-                <td>16:55 → 18:25</td>
-                <td>LATAM LA2115</td>
-                <td class="num">€100</td>
-                <td class="num">€200</td>
-                <td>Middagvertrek (~13:30 naar vliegveld).</td>
-              </tr>
-              <tr>
-                <td>18:40 → 20:10</td>
-                <td>LATAM LA2117</td>
-                <td class="num">€104</td>
-                <td class="num">€207</td>
-                <td>Prima tijd, €42 duurder dan LA2326.</td>
-              </tr>
-              <tr>
-                <td>19:50 → 21:20</td>
-                <td>LATAM LA2319</td>
-                <td class="num">€111</td>
-                <td class="num">€222</td>
-                <td>Laatste LATAM-vlucht, €57 duurder.</td>
-              </tr>
-              <tr>
-                <td>19:15 → 20:55</td>
-                <td>SKY Airline H25115</td>
-                <td class="num">—</td>
-                <td class="num"><em>check site</em></td>
-                <td>Carry-on max <strong>10 kg</strong> (vs. 12 kg bij LATAM/KLM) &amp; excl. in Zero-tarief.</td>
-              </tr>
-            </tbody>
+            <tbody id="limAqpBody"></tbody>
           </table>
         </div>
         <div class="btn-row">
@@ -871,7 +802,7 @@
       <div class="box">
         <h2 class="sec-title">✈️ Vlucht 2: Arequipa (AQP) → Cusco (CUZ) — ma 4 jan 2027</h2>
         <p class="lead">
-          Na Colca Canyon (za 2 – zo 3 jan) direct doorvliegen naar Cusco (<strong>1u 00m</strong>, alleen LATAM vliegt nonstop). Live prijzen op <strong>4 dec 2026</strong> voor <strong>2 volwassenen</strong>:
+          Na Colca Canyon (za 2 – zo 3 jan) direct doorvliegen naar Cusco (<strong>1u 00m</strong>, alleen LATAM vliegt nonstop). Live prijzen op <strong id="flightCheckedDate2">4 dec 2026</strong> voor <strong>2 volwassenen</strong>:
         </p>
         <div class="table-wrap">
           <table>
@@ -884,36 +815,7 @@
                 <th>Hoe past dit na Colca Canyon?</th>
               </tr>
             </thead>
-            <tbody>
-              <tr class="highlight-row">
-                <td><strong>ma 4 jan — 14:00 → 15:00</strong></td>
-                <td><strong>LATAM LA2321</strong> <span class="badge green">🏆 Meest relaxt</span></td>
-                <td class="num">€65</td>
-                <td class="num"><strong>€130</strong></td>
-                <td>Zo 3 jan middag terug naar Arequipa (1 nacht) → ma 4 jan rustig ontbijten → 15:00 in Cusco (nog 1,5 dag vóór briefing di 5 jan 19:00).</td>
-              </tr>
-              <tr>
-                <td><strong>ma 4 jan — 07:30 → 08:30</strong></td>
-                <td><strong>LATAM LA2324</strong> <span class="badge amber">Goedkoopst</span></td>
-                <td class="num">€61</td>
-                <td class="num"><strong>€121</strong></td>
-                <td>Hele maandag in Cusco, maar vroeg op (~05:30 naar vliegveld Arequipa).</td>
-              </tr>
-              <tr>
-                <td>ma 4 jan — 18:10 → 19:10</td>
-                <td>LATAM LA2329</td>
-                <td class="num">€86</td>
-                <td class="num">€172</td>
-                <td>Duurder en pas 's avonds aankomst in Cusco.</td>
-              </tr>
-              <tr>
-                <td><em>Alternatief:</em> zo 3 jan — 18:10 → 19:10</td>
-                <td>LATAM LA2329</td>
-                <td class="num">€65</td>
-                <td class="num">€130</td>
-                <td>Scheelt 1 nacht Arequipa, maar krap (vertrek Colca ~11:30 → ~15:30 AQP; weinig marge bij regen/file op de pas).</td>
-              </tr>
-            </tbody>
+            <tbody id="aqpCuzBody"></tbody>
           </table>
         </div>
         <div class="btn-row">
@@ -1072,54 +974,8 @@
   </main>
 
   <script>
-    const PACK_ITEMS = [
-      // Tassen
-      { id: "bag-40l", group: "Tassen & opbergen", name: "40L handbagage-backpack (Forclaz Travel 500)", g: 1450, mode: "bag", tags: ["bag", "shop"], badge: "Decathlon" },
-      { id: "bag-20l", group: "Tassen & opbergen", name: "Slanke 20L dagrugzak (≤40×30×15 cm)", g: 450, mode: "bag", tags: ["bag"], badge: "Dagrugzak trek" },
-      { id: "drybags", group: "Tassen & opbergen", name: "2–3× drybags (droge slaapset + elektronica)", g: 120, mode: "bag", tags: ["bag", "duffel", "shop"], badge: "Decathlon" },
-      { id: "raincover", group: "Tassen & opbergen", name: "Regenhoes voor dagrugzak", g: 90, mode: "bag", tags: ["bag", "shop"], badge: "Decathlon" },
-
-      // Aan in vliegtuig
-      { id: "boots", group: "Aan in het vliegtuig (telt niet mee!)", name: "Waterdichte wandelschoenen (goed ingelopen!)", g: 1100, mode: "worn", tags: ["worn", "shop"], badge: "Bever • aan boord" },
-      { id: "pants-1", group: "Aan in het vliegtuig (telt niet mee!)", name: "Lange sneldrogende wandelbroek", g: 350, mode: "worn", tags: ["worn"], badge: "Aan boord" },
-      { id: "fleece", group: "Aan in het vliegtuig (telt niet mee!)", name: "Warme fleece / mid-layer + merino shirt", g: 520, mode: "worn", tags: ["worn", "duffel"], badge: "Aan boord" },
-      { id: "rainjacket", group: "Aan in het vliegtuig (telt niet mee!)", name: "Water- en winddichte regenjas (MH500/Gore-Tex)", g: 480, mode: "worn", tags: ["worn", "shop"], badge: "Aan boord" },
-
-      // Kleding in tas
-      { id: "merino-shirts", group: "Kleding (6 dagen + laagjes)", name: "3× merinowol T-shirt + 1× longsleeve", g: 640, mode: "bag", tags: ["bag", "duffel", "shop"], badge: "Decathlon" },
-      { id: "pants-extra", group: "Kleding (6 dagen + laagjes)", name: "1× extra wandelbroek + 1× korte broek", g: 520, mode: "bag", tags: ["bag", "duffel"], badge: "" },
-      { id: "down-mt100", group: "Kleding (6 dagen + laagjes)", name: "Licht donsjasje (Forclaz MT100 — 4.630 m pas!)", g: 290, mode: "bag", tags: ["bag", "duffel", "shop"], badge: "Decathlon" },
-      { id: "rainpants", group: "Kleding (6 dagen + laagjes)", name: "Lichtgewicht regenbroek (Salkantay januari)", g: 250, mode: "bag", tags: ["bag", "duffel", "shop"], badge: "Decathlon" },
-      { id: "sleepset", group: "Kleding (6 dagen + laagjes)", name: "Droge slaapset in drybag (thermo boven/onder + dikke sokken)", g: 480, mode: "bag", tags: ["bag", "duffel", "shop"], badge: "Heilig droog!" },
-      { id: "undies-socks", group: "Kleding (6 dagen + laagjes)", name: "6× ondergoed + 4× merino wandelsokken", g: 420, mode: "bag", tags: ["bag", "duffel", "shop"], badge: "" },
-      { id: "cold-acc", group: "Kleding (6 dagen + laagjes)", name: "Muts, buff, waterafstotende handschoenen, pet", g: 220, mode: "bag", tags: ["bag", "duffel"], badge: "4.630 m pas" },
-      { id: "swim-nye", group: "Kleding (6 dagen + laagjes)", name: "Zwemkleding (hot springs) + 1× netter NYE-shirt", g: 280, mode: "bag", tags: ["bag"], badge: "Oud & Nieuw" },
-
-      // Schoenen in tas
-      { id: "sneakers", group: "Schoenen in tas", name: "Lichte sneakers / stadsschoenen (Lima/Arequipa/Cusco)", g: 560, mode: "bag", tags: ["bag"], badge: "" },
-      { id: "flipflops", group: "Schoenen in tas", name: "Ultralichte slippers (kamp / douches / hot springs)", g: 200, mode: "bag", tags: ["bag", "duffel"], badge: "" },
-
-      // Trek-gear & slapen
-      { id: "liner", group: "Trek-gear & slapen", name: "Lakenzak / sleeping bag liner (voor huurslaapzak)", g: 200, mode: "bag", tags: ["bag", "duffel", "shop"], badge: "Decathlon" },
-      { id: "towel", group: "Trek-gear & slapen", name: "Sneldrogende microvezel handdoek", g: 150, mode: "bag", tags: ["bag", "duffel", "shop"], badge: "Decathlon" },
-      { id: "headlamp", group: "Trek-gear & slapen", name: "Hoofdlampje (USB-oplaadbaar)", g: 80, mode: "bag", tags: ["bag", "duffel", "shop"], badge: "Decathlon" },
-      { id: "bottle", group: "Trek-gear & slapen", name: "Opvouwbare waterfles / 2L drinkzak (leeg bij security)", g: 150, mode: "bag", tags: ["bag"], badge: "" },
-      { id: "misc-sleep", group: "Trek-gear & slapen", name: "Zonnebril, slotje, oordopjes, slaapmasker", g: 140, mode: "bag", tags: ["bag", "duffel"], badge: "" },
-      { id: "rent-cusco", group: "Huren in Cusco (5 jan briefing)", name: "Slaapzak ($10) + Wandelstokken ($10) — NIET in handbagage!", g: 0, mode: "local", tags: ["duffel"], badge: "Huren $20" },
-
-      // Elektronica
-      { id: "powerbank", group: "Elektronica (altijd in handbagage!)", name: "Powerbank 10.000–20.000 mAh", g: 320, mode: "bag", tags: ["bag", "duffel", "shop"], badge: "Coolblue" },
-      { id: "charger", group: "Elektronica (altijd in handbagage!)", name: "Compacte multi-USB GaN-lader + kabels", g: 200, mode: "bag", tags: ["bag", "shop"], badge: "Coolblue" },
-      { id: "adapter", group: "Elektronica (altijd in handbagage!)", name: "VS-reisadapter (type A, voor geaarde NL-stekkers)", g: 80, mode: "bag", tags: ["bag", "shop"], badge: "ANWB/Coolblue" },
-      { id: "earbuds", group: "Elektronica (altijd in handbagage!)", name: "Oortjes + paspoort/passen/telefoon", g: 100, mode: "bag", tags: ["bag"], badge: "" },
-
-      // Toilet & apotheek
-      { id: "solid-soap", group: "Toilet (<100 ml) & Reisapotheek", name: "Shampoo bar + zeepbar + tandenborstel + mini-tandpasta", g: 260, mode: "bag", tags: ["bag", "duffel", "shop"], badge: "Geen vloeistof!" },
-      { id: "liquids-1l", group: "Toilet (<100 ml) & Reisapotheek", name: "1L ziplock: mini-deo, lippenbalsem SPF, mini-SPF, desinfectie", g: 220, mode: "bag", tags: ["bag", "shop"], badge: "Kruidvat ≤100ml" },
-      { id: "meds", group: "Toilet (<100 ml) & Reisapotheek", name: "Compeed, sporttape, ORS, loperamide, paracetamol/ibuprofen, vochtige doekjes", g: 340, mode: "bag", tags: ["bag", "duffel", "shop"], badge: "Kruidvat" },
-      { id: "lima-buy", group: "Kopen in Lima (ma 28 dec — Inkafarma)", name: "Acetazolamida 250 mg + grote SPF 50 + DEET muggenspray", g: 0, mode: "local", tags: ["lima"], badge: "Lima 28 dec" }
-    ];
-
+    let PACK_ITEMS = [];
+    let LIMIT_GRAMS = 12000;
     let currentFilter = "all";
     let checked = {};
     try {
@@ -1132,6 +988,28 @@
 
     function fmtKg(g) {
       return (g / 1000).toFixed(2).replace(".", ",") + " kg";
+    }
+
+    function renderKpis(kpis) {
+      document.getElementById("prepKpiGrid").innerHTML = (kpis || []).map((k) => `
+        <div class="kpi">
+          <div class="kpi-label">${k.label}</div>
+          <div class="kpi-val">${k.val}</div>
+          <div class="kpi-sub">${k.sub}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderFlightRows(tbodyId, rows) {
+      document.getElementById(tbodyId).innerHTML = (rows || []).map((r) => `
+        <tr class="${r.highlight ? "highlight-row" : ""}">
+          <td>${r.highlight ? `<strong>${r.when}</strong>` : r.when}</td>
+          <td>${r.highlight ? `<strong>${r.flight}</strong>` : r.flight} ${r.badge ? `<span class="badge ${r.badgeTone || "green"}">${r.badge}</span>` : ""}</td>
+          <td class="num">${r.p1}</td>
+          <td class="num">${r.highlight ? `<strong>${r.p2}</strong>` : r.p2}</td>
+          <td>${r.note}</td>
+        </tr>
+      `).join("");
     }
 
     function renderPack() {
@@ -1177,21 +1055,20 @@
         });
       });
 
-      // Weight totals across ALL items (total plan)
       const totalBagG = PACK_ITEMS.filter(x => x.mode === "bag").reduce((s, x) => s + x.g, 0);
       const totalWornG = PACK_ITEMS.filter(x => x.mode === "worn").reduce((s, x) => s + x.g, 0);
       const totalDuffelG = PACK_ITEMS.filter(x => x.tags.includes("duffel") && x.mode === "bag").reduce((s, x) => s + x.g, 0);
       const doneCount = PACK_ITEMS.filter(x => checked[x.id]).length;
 
-      document.getElementById("bagWeightText").textContent = `${fmtKg(totalBagG)} / 12,00 kg in tassen (marge: ${fmtKg(Math.max(0, 12000 - totalBagG))})`;
+      document.getElementById("bagWeightText").textContent = `${fmtKg(totalBagG)} / ${fmtKg(LIMIT_GRAMS)} in tassen (marge: ${fmtKg(Math.max(0, LIMIT_GRAMS - totalBagG))})`;
       document.getElementById("wornWeightText").textContent = `Aan in vliegtuig: ${fmtKg(totalWornG)}`;
       document.getElementById("duffelWeightText").textContent = `Salkantay duffel-items: ~${fmtKg(totalDuffelG)} (+ ~1,8 kg huurslaapzak ≤ 7 kg)`;
       document.getElementById("checkedCountText").textContent = `Afgevinkt: ${doneCount} / ${PACK_ITEMS.length}`;
 
-      const pct = Math.min(100, (totalBagG / 12000) * 100);
+      const pct = Math.min(100, (totalBagG / LIMIT_GRAMS) * 100);
       const bar = document.getElementById("bagMeterBar");
       bar.style.width = pct.toFixed(1) + "%";
-      bar.className = "meter-bar" + (totalBagG > 12000 ? " over" : totalBagG > 10500 ? " warn" : "");
+      bar.className = "meter-bar" + (totalBagG > LIMIT_GRAMS ? " over" : totalBagG > LIMIT_GRAMS - 1500 ? " warn" : "");
     }
 
     document.querySelectorAll(".pill").forEach(btn => {
@@ -1208,7 +1085,6 @@
       renderPack();
     });
 
-    // Main tabs + hash support
     function activateTab(tabId) {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tabId));
@@ -1224,7 +1100,6 @@
       activateTab(initialHash);
     }
 
-    // Theme toggle (shared across peru-reis-site)
     const themeBtn = document.getElementById("themeBtn");
     function applyTheme(t) {
       document.documentElement.setAttribute("data-theme", t);
@@ -1235,7 +1110,26 @@
     applyTheme(savedTheme || "dark");
     themeBtn.addEventListener("click", () => applyTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light"));
 
-    renderPack();
+    async function init() {
+      try {
+        const res = await fetch("../data/trip.json", { cache: "no-cache" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        renderKpis(data.kpis?.prep);
+        if (data.flights?.checkedDate) {
+          document.getElementById("flightCheckedDate2").textContent = data.flights.checkedDate;
+        }
+        renderFlightRows("limAqpBody", data.flights?.limToAqp);
+        renderFlightRows("aqpCuzBody", data.flights?.aqpToCuz);
+        LIMIT_GRAMS = data.packing?.limitGrams || 12000;
+        PACK_ITEMS = data.packing?.items || [];
+        renderPack();
+      } catch (err) {
+        document.getElementById("packGroups").innerHTML = `<div class="callout">Kon <code>../data/trip.json</code> niet laden (${err.message}).</div>`;
+      }
+    }
+
+    init();
   </script>
 </body>
 </html>

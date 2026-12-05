@@ -481,149 +481,9 @@
   </main>
 
   <script>
-    const HOTELS = [
-      {
-        name: "Katari Hotel at Plaza de Armas",
-        img: "./img/katari.jpg",
-        badge: "⭐ NYE-favoriet",
-        featured: true,
-        location: "Direct aan Plaza de Armas • Incl. ontbijt",
-        price: "~$85–130 / nacht",
-        bestFor: "Oud & Nieuw & uitzicht",
-        desc: "Koloniaal boutiquehotel pal aan het centrale plein met een fenomenaal openlucht-dakterras met uitzicht op de kathedraal en vulkaan El Misti.",
-        pros: [
-          "Onverslaanbaar dakterras voor NYE & vuurwerk",
-          "Direct op Plaza de Armas (alles op loopafstand)",
-          "Sfeervolle koloniale stijl + goed ontbijt"
-        ],
-        cons: [
-          "Rond 31 dec het snelst volgeboekt",
-          "Kamers aan de pleinzijde kunnen levendig/gehorig zijn op 31 dec",
-          "Iets duurder in het hoogseizoen"
-        ],
-        topPro: "Front-row dakterras op kathedraal & El Misti",
-        topCon: "Snel vol & levendig aan het plein op 31 dec",
-        query: "Katari Hotel at Plaza de Armas Arequipa"
-      },
-      {
-        name: "La Hostería Boutique Hotel",
-        img: "./img/hosteria.jpg",
-        badge: "⭐ Sfeer & rust",
-        featured: true,
-        location: "Tegenover Santa Catalina • Incl. à-la-carte ontbijt",
-        price: "~$75–110 / nacht",
-        bestFor: "Rustig slapen & charme",
-        desc: "Karaktervol boutiquehotel in wit vulkaansteen (sillar) met knusse binnentuin, eigen warme Romeinse baden/spa en top-ligging.",
-        pros: [
-          "Heerlijk rustig slapen (top voor 1 jan & acclimatiseren)",
-          "Authentieke sillar-architectuur & eigen warme baden/spa",
-          "Direct tegenover het Santa Catalina-klooster"
-        ],
-        cons: [
-          "Geen panoramisch dakterras aan Plaza de Armas",
-          "Kamers zijn knus/traditioneel, minder strak modern",
-          "Beperkt aantal kamers (kleinschalig)"
-        ],
-        topPro: "Sfeervol sillar-pand, rustig & eigen spa/baden",
-        topCon: "Geen groot dakterras met uitzicht op het plein",
-        query: "La Hosteria Boutique Hotel Arequipa"
-      },
-      {
-        name: "Palla Boutique Hotel",
-        img: "./img/palla.jpg",
-        badge: "4★ • Rooftop pool",
-        featured: false,
-        location: "Historisch centrum (2 min van plein)",
-        price: "~$70–120 / nacht",
-        bestFor: "Modern comfort + zonnedek",
-        desc: "Stijlvolle 4-sterren haciënda-stijl kamers met blootgelegde sillar-muren, Frans balkon en een klein zwembad/zonnedek op het dak.",
-        pros: [
-          "Ruime, stijlvolle boutique-kamers met karakter",
-          "Dakterras met klein zwembad & zonnedek",
-          "2 minuten lopen van Plaza de Armas"
-        ],
-        cons: [
-          "Ontbijt niet bij elk goedkoop tarief inbegrepen (check!)",
-          "Zwembad op 2.300 m kan fris zijn buiten de volle zon",
-          "Prijzen lopen snel op rond oud & nieuw"
-        ],
-        topPro: "Mooie ruime kamers + rooftop-zwembad & zonnedek",
-        topCon: "Let op of ontbijt is inbegrepen; frisser zwembad",
-        query: "Palla Boutique Hotel Arequipa"
-      },
-      {
-        name: "Hotel Los Tambos Boutique",
-        img: "./img/tambos.jpg",
-        badge: "💸 Prijs-kwaliteit",
-        featured: false,
-        location: "Centrum (nabij Plaza de Armas) • Incl. ontbijt",
-        price: "~$50–80 / nacht",
-        bestFor: "Budget-slim & gastvrij",
-        desc: "Knus, warm boutiquehotel (met open haard-lounge en dakterras) dat steevast extreem hoog scoort op gastvrijheid en ontbijt.",
-        pros: [
-          "Scherpste prijs uit de hele shortlist (~$50–80)",
-          "Superpersoonlijke service & top ontbijt op bestelling",
-          "Fijn dakterras en loopafstand van alles"
-        ],
-        cons: [
-          "Kleiner & eenvoudiger dan een 4★ hotel",
-          "Minder luxe faciliteiten (geen spa of zwembad)",
-          "Let op: kies de 'Boutique'-vestiging (er is ook een 'Colonial')"
-        ],
-        topPro: "Beste prijs-kwaliteit & extreem hoge reviews",
-        topCon: "Eenvoudiger, geen zwembad/spa",
-        query: "Hotel Los Tambos Boutique Arequipa"
-      },
-      {
-        name: "Tierra Viva Arequipa Plaza",
-        img: "./img/tierraviva.jpg",
-        badge: "Modern & betrouwbaar",
-        featured: false,
-        location: "Calle Jerusalén (1 blok van plein) • Incl. buffet",
-        price: "~$65–95 / nacht",
-        bestFor: "Zorgeloos & modern",
-        desc: "Onderdeel van de betrouwbare Peruaanse Tierra Viva-keten: frisse moderne kamers, goede bedden en een uitgebreid ontbijtbuffet.",
-        pros: [
-          "Altijd strak, schoon, goede bedden & fijne douche",
-          "Stevig ontbijtbuffet inbegrepen",
-          "1 blok van het plein maar net uit de ergste drukte"
-        ],
-        cons: [
-          "Minder uniek/romantisch dan Katari of La Hostería",
-          "Geen rooftop-uitzicht op de vulkanen",
-          "Sommige standaardkamers kijken uit op binnenplaats/muur"
-        ],
-        topPro: "Superbetrouwbaar, modern comfort & goed ontbijt",
-        topCon: "Minder authentieke boutique-sfeer, geen rooftop",
-        query: "Tierra Viva Arequipa Plaza"
-      },
-      {
-        name: "Casa Andina Select Arequipa Plaza",
-        img: "./img/casaandina.jpg",
-        badge: "🏛️ Monumentaal plein",
-        featured: false,
-        location: "Direct aan Plaza de Armas",
-        price: "~$105–150 / nacht",
-        bestFor: "Ruimte & faciliteiten",
-        desc: "Monumentaal sillar-pand direct op het hoofdplein met schitterende overdekte booggalerij, zwembad, restaurant en grotere capaciteit.",
-        pros: [
-          "Prachtig historisch terras met uitzicht op de kathedraal",
-          "Groter hotel → vaak langer beschikbaar rond NYE",
-          "Buitenzwembad, restaurant en veel faciliteiten"
-        ],
-        cons: [
-          "Duurste uit deze lijst (~$105–150/nacht)",
-          "Groter en daardoor minder intiem/kleinschalig",
-          "Check op 31 dec of er een verplicht NYE-diner bij zit"
-        ],
-        topPro: "Iconisch plein-terras + meeste beschikbaarheid",
-        topCon: "Hoogste prijs & minder kleinschalig",
-        query: "Casa Andina Select Arequipa Plaza"
-      }
-    ];
-
+    let HOTELS = [];
     let checkin = "2026-12-28";
-    const checkout = "2027-01-02";
+    let checkout = "2027-01-02";
 
     function bookingUrl(query) {
       return `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(query)}&checkin=${checkin}&checkout=${checkout}&group_adults=2&no_rooms=1`;
@@ -699,7 +559,22 @@
     applyTheme(saved || "dark");
     themeBtn.addEventListener("click", () => applyTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light"));
 
-    render();
+    async function init() {
+      try {
+        const res = await fetch("../data/trip.json", { cache: "no-cache" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        const aq = data.hotels?.arequipa || {};
+        HOTELS = aq.items || [];
+        checkin = aq.defaultCheckin || "2026-12-28";
+        checkout = aq.checkout || "2027-01-02";
+        render();
+      } catch (err) {
+        document.getElementById("hotelGrid").innerHTML = `<div class="box">Kon <code>../data/trip.json</code> niet laden (${err.message}).</div>`;
+      }
+    }
+
+    init();
   </script>
 </body>
 </html>

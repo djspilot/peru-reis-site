@@ -1,8 +1,14 @@
-# Peru Reisgids (GitHub Pages)
+# 🇵🇪 Peru Reisgids (GitHub Pages)
 
-Publieke website met de interactieve reisgids, hoogtetijdlijn en Leaflet-kaart voor onze reis naar Peru (27 dec 2026 – 23 jan 2027).
+Publieke website voor onze reis naar Peru (**27 dec 2026 – 23 jan 2027**). Alle pagina's worden gevoed vanuit **één centraal databestand** ([`data/trip.json`](data/trip.json)) zodat route, hoogtes, hotels, vluchten en paklijst altijd op één plek worden bijgehouden.
 
-- **Live site:** https://djspilot.github.io/peru-reis-site/
-- **Interactieve kaart:** https://djspilot.github.io/peru-reis-site/kaart/
+## Live pagina's
+- **✨ Reisgids & Hoogtetijdlijn:** https://djspilot.github.io/peru-reis-site/
+- **🏨 Hotels Arequipa (Oud & Nieuw):** https://djspilot.github.io/peru-reis-site/hotels/
+- **🎒 Inpakken (12 kg), Vluchten & Regelen:** https://djspilot.github.io/peru-reis-site/voorbereiding/
+- **🗺️ Interactieve Leaflet-kaart:** https://djspilot.github.io/peru-reis-site/kaart/
 
-*(Bevat bewust geen persoonlijke boekingsnummers, e-tickets of documenten — die staan veilig in de private repo `djspilot/peru-reis`.)*
+## Architectuur & Privacy
+- **Single Source of Truth:** pas [`data/trip.json`](data/trip.json) aan en alle 4 pagina's tonen automatisch dezelfde up-to-date gegevens.
+- **Automatische privacy- & validatiecheck:** [`scripts/check_site.py`](scripts/check_site.py) controleert (lokaal én via GitHub Actions bij elke push) dat `data/trip.json` geldig is én dat er nooit boekingscodes, e-tickets, polisnummers, achternamen of e-mailadressen in deze publieke repo terechtkomen.
+- Persoonlijke boekingsdetails, paspoort-todo's en budget staan veilig in de private repo `djspilot/peru-reis`.

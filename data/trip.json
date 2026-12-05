@@ -1,0 +1,644 @@
+{
+  "trip": {
+    "title": "Peru Reisgids",
+    "dateRangeLabel": "27 dec 2026 – 23 jan 2027",
+    "startDate": "2026-12-27",
+    "endDate": "2027-01-23",
+    "nights": 27,
+    "lastUpdated": "2026-12-05"
+  },
+  "kpis": {
+    "home": [
+      { "label": "Reisperiode", "val": "27 dec – 23 jan", "sub": "27 nachten in Peru" },
+      { "label": "Oud & Nieuw", "val": "Arequipa (2.300 m)", "sub": "28 dec avond – 2 jan (5 nachten)" },
+      { "label": "Salkantay-trek (geboekt)", "val": "6–10 jan (5 dagen)", "sub": "Pas 4.630 m → Machu Picchu (10 jan)" },
+      { "label": "Deel 2 (op gevoel)", "val": "11–23 jan (12 dgn)", "sub": "Kust, Amazone of Bolivia" }
+    ],
+    "prep": [
+      { "label": "Bagage-strategie", "val": "12 kg handbagage", "sub": "KLM + LATAM Light (0 ruimbagage)" },
+      { "label": "LIM → AQP (28 dec avond)", "val": "€165 (2 pers.)", "sub": "LATAM LA2326 • 19:15 → 20:45" },
+      { "label": "AQP → CUZ (4 jan)", "val": "€121 – €130 (2p)", "sub": "LATAM 07:30 of 14:00 (1u direct)" },
+      { "label": "Gear-week", "val": "7 – 14 december", "sub": "Decathlon & Bever + batterij" }
+    ]
+  },
+  "altitudePoints": [
+    { "id": "lima", "x": 58, "alt": 0, "label": "0 m" },
+    { "id": "arequipa", "x": 175, "alt": 2300, "label": "2.300 m" },
+    { "id": "colca", "x": 248, "alt": 4910, "label": "4.910 m pas*", "pass": true },
+    { "id": "colca", "x": 292, "alt": 3450, "label": "3.450 m", "labelDx": 16 },
+    { "id": "cusco", "x": 408, "alt": 3400, "label": "3.400 m" },
+    { "id": "salkantay", "x": 505, "alt": 4630, "label": "4.630 m pas" },
+    { "id": "salkantay", "x": 558, "alt": 2050, "label": "2.050 m" },
+    { "id": "deel2", "x": 642, "alt": 3400, "label": "3.400 m" }
+  ],
+  "places": [
+    {
+      "id": "lima",
+      "shortDate": "27–28 dec",
+      "fullDate": "zo 27 dec – ma 28 dec (1 nacht + avondvlucht AQP)",
+      "name": "Lima",
+      "altitude": "0 m",
+      "phase": "aankomst",
+      "phaseLabel": "Aankomst & opstart",
+      "tagline": "Relaxt landen, top eten in Miraflores/Barranco & Diamox scoren voor de bergen",
+      "altitudeTip": "<strong>Hoogte &amp; medisch:</strong> Haal op <strong>ma 28 dec</strong> overdag bij <strong>Inkafarma</strong> of <strong>Mifarma</strong> generieke <code>Acetazolamida 250 mg</code> (check de werkzame stof op het doosje — geen Sorojchi Pills) + grote SPF 50 &amp; DEET. Vlieg daarna <strong>ma 28 dec 's avonds</strong> (bijv. LATAM <code>LA2326</code> 19:15→20:45) in 1u30 naar Arequipa.",
+      "days": [
+        { "d": "zo 27 dec", "t": "Landing om 18:10 → transfer naar Miraflores/Barranco → avond chillen &amp; makkelijk diner (bijv. Tanta of Osaka)." },
+        { "d": "ma 28 dec", "t": "Dagje stad: wandelen langs de kliffen (Malecón), Barranco, ceviche-lunch bij La Mar (rond 12:00!) + Acetazolamida, SPF 50 &amp; DEET halen → rond 15:30–16:00 naar vliegveld voor avondvlucht LIM → AQP!" }
+      ],
+      "activities": [
+        { "name": "Malecón de Miraflores &amp; Parque del Amor", "tag": "Wandelen", "desc": "Luchtige klifwandeling boven de Stille Oceaan met paragliders en uitzicht op zee. Heerlijk om de vlucht uit de benen te lopen.", "tip": "Perfect begin van ma 28 dec met een koffie to-go." },
+        { "name": "Barranco &amp; Puente de los Suspiros", "tag": "Wijk", "desc": "Bohemien kustwijk met kleurrijke herenhuizen, muurschilderingen, kleine galeries en fijne koffiebarretjes.", "tip": "Goed te combineren met lunch bij Isolina." },
+        { "name": "Historisch Centrum (Plaza Mayor)", "tag": "Cultuur", "desc": "Koloniale balkons, kathedraal en het klooster van San Francisco met de catacomben.", "tip": "Bewaar eventueel voor de afsluiter op 22–23 jan zodat je ma 28 dec rustig aan de kust (Miraflores/Barranco) kunt blijven." },
+        { "name": "Apotheek-stop: Acetazolamida + SPF + DEET", "tag": "Praktisch", "desc": "Vraag bij Inkafarma of Mifarma naar 'Acetazolamida 250 mg (genérico), por favor' (~10 soles) en koop meteen een grote fles SPF 50 &amp; DEET (handbagage-hack!).", "tip": "Mocht één filiaal om een recept vragen, loop 2 straten verder naar de volgende." }
+      ],
+      "restaurants": [
+        { "name": "La Mar (Miraflores)", "tag": "Ma lunch • Topkeuze", "desc": "Legendarische open-air cevichería van Gastón Acurio. Supervers, levendig en een must in Lima.", "tip": "Alleen lunch (12:00–17:00), geen reservering → ga rond 12:00!" },
+        { "name": "Isolina Taberna Peruana (Barranco)", "tag": "Ma lunch", "desc": "Authentieke taberna criolla in een sfeervol herenhuis. Enorme porties om samen te delen (lomo saltado, seco, causa).", "tip": "Top alternatief voor ma 28 dec lunch in Barranco." },
+        { "name": "Tanta (Miraflores / Larcomar)", "tag": "Zo avond • Chill", "desc": "Relaxt, betaalbaar en altijd goed voor de eerste avond na de landing (open tot 22:00–23:00).", "tip": "Fijn zonder reserveringsstress op zo 27 dec." },
+        { "name": "Osaka (San Isidro)", "tag": "Zo avond • Uitpakken", "desc": "Top Nikkei (Peruaans-Japans) dat ook op zondagavond open is.", "tip": "Mérito &amp; Siete zijn op maandag dicht — bewaar die voor 21–23 jan!" }
+      ],
+      "hotels": [
+        { "name": "Casa Republica Barranco", "tag": "Barranco • Boutique", "desc": "Prachtig gerestaureerd 20e-eeuws herenhuis met knusse binnentuin, op loopafstand van de leukste barretjes en Isolina.", "tip": "Ideaal als je een creatieve, sfeervolle wijk zoekt." },
+        { "name": "Hotel Souma (Miraflores)", "tag": "Miraflores • Modern", "desc": "Strak, modern boutiquehotel vlak bij de Malecón-kliffen met stille kamers (fijn na een lange vlucht).", "tip": "Top locatie om lopend naar La Mar en Punto Azul te gaan." },
+        { "name": "Villa Barranco", "tag": "Barranco • Intiem", "desc": "Kleinschalige 1920s villa met heerlijk dakterras en heel persoonlijke sfeer.", "tip": "Iets duurder segment, maar super om de reis relaxed te starten." }
+      ]
+    },
+    {
+      "id": "arequipa",
+      "shortDate": "28 dec–1 jan",
+      "fullDate": "ma 28 dec avond – za 2 jan (5 nachten)",
+      "name": "Arequipa",
+      "altitude": "2.300 m",
+      "phase": "acclimatiseren",
+      "phaseLabel": "Acclimatiseren + Oud &amp; Nieuw",
+      "tagline": "De Witte Stad aan de voet van vulkaan El Misti — rustig wennen én Oud &amp; Nieuw vieren!",
+      "altitudeTip": "<strong>Acclimatisatie-aanpak (2.300 m):</strong> Perfect eerste plateau! Drink 3L water/dag en doe de eerste dag rustig aan. Groot voordeel: op 2.300 m kun je met <strong>Oud &amp; Nieuw (31 dec)</strong> ontspannen feesten zonder hoogteziekte, en op 1 jan uitslapen vóór de sprong naar Colca. <em>Tip:</em> laat op 30/31 dec je was doen bij een lavandería (~S/ 5–8/kg) voor onze 12 kg-strategie!",
+      "days": [
+        { "d": "ma 28 dec", "t": "Avondvlucht vanuit Lima (bijv. 19:15→20:45) → inchecken en rustig slapen op 2.300 m." },
+        { "d": "di 29 dec", "t": "Rustig wakker worden &amp; wennen: Plaza de Armas, San Lázaro, vroege lunch." },
+        { "d": "wo 30 dec", "t": "Monasterio de Santa Catalina, Museo Santuarios Andinos (ijsmummie Juanita), was inleveren + uitgebreide lunch in een picantería." },
+        { "d": "do 31 dec", "t": "Mirador de Yanahuara (+ queso helado) of halve dag Ruta del Sillar → 's avonds Oud &amp; Nieuw-diner + vuurwerk bij Plaza de Armas!" },
+        { "d": "vr 1 jan", "t": "Rustig uitslapen, koffie &amp; brunchen, spullen klaarzetten voor Colca (evt. starten met preventieve halve tablet Acetazolamida)." }
+      ],
+      "activities": [
+        { "name": "Monasterio de Santa Catalina", "tag": "Must-see", "desc": "Een complete ommuurde kloosterstad midden in het centrum vol knalblauwe en terracotta steegjes. Neem er rustig 2–3 uur voor.", "tip": "Ga laat in de middag voor prachtig licht en minder drukte." },
+        { "name": "Mirador de Yanahuara &amp; San Lázaro", "tag": "Uitzicht &amp; sfeer", "desc": "Witte vulkaansteen-bogen met vrij uitzicht op vulkaan El Misti (5.822 m) + dwalen door de oudste witte steegjes van San Lázaro.", "tip": "Haal op het pleintje bij Yanahuara een bekertje verse queso helado!" },
+        { "name": "Museo Santuarios Andinos (Juanita)", "tag": "Cultuur", "desc": "Het indrukwekkende verhaal van de Inca-ijsmummie Juanita, gevonden op 6.300 m hoogte op vulkaan Ampato.", "tip": "Rondleiding duurt ~1 uur — ideaal als rustige acclimatisatie-activiteit." },
+        { "name": "Ruta del Sillar / Chilina-vallei", "tag": "Halve dag", "desc": "Indrukwekkende witte vulkaansteen-groeves (Añashuayco) net buiten de stad, of licht wandelen langs de groene terrassen van Carmen Alto.", "tip": "Amper extra hoogte — top als je op 30 of 31 dec iets actiefs wilt." }
+      ],
+      "restaurants": [
+        { "name": "La Nueva Palomino", "tag": "Lunch • Picantería", "desc": "Dé beroemde traditionele picantería in Yanahuara. Probeer rocoto relleno, pastel de papa en chupe de camarones.", "tip": "Picanterías zijn vooral voor een lange, gezellige lunch (check opening op 1 jan)." },
+        { "name": "Zig Zag", "tag": "Oud &amp; Nieuw diner!", "desc": "Sfeervol restaurant in een historisch pand met een trap ontworpen door Eiffel; bekend om vlees/alpaca op hete lavasteen.", "tip": "Reserveer tijdig voor do 31 dec!" },
+        { "name": "Chicha by Gastón Acurio", "tag": "Topkeuze diner", "desc": "Verfijnde Arequipa-keuken met lokale ingrediënten op een steenworp van Santa Catalina.", "tip": "Heel goed alternatief voor 30 of 31 december." },
+        { "name": "Mercado San Camilo &amp; Queso Helado", "tag": "Lokaal &amp; tussendoor", "desc": "Overdekte markt vol exotisch fruit, verse sapjes (lucuma, chirimoya) en lokaal leven.", "tip": "Goede plek om gedroogd fruit/noten te halen voor Colca." }
+      ],
+      "hotels": [
+        { "name": "Katari Hotel at Plaza de Armas", "tag": "NYE-topper • Rooftop", "desc": "Direct aan het centrale plein met een fenomenaal dakterras met front-row uitzicht op de kathedraal, El Misti én het nieuwjaarsvuurwerk.", "tip": "Bekijk alle 6 opties met foto's op de pagina Hotels Arequipa!" },
+        { "name": "La Hostería Boutique Hotel", "tag": "Sfeervol • Spa", "desc": "Knus, warm sillar-pand tegenover Santa Catalina met groene binnentuin en eigen warme Romeinse baden.", "tip": "Heerlijk rustig slapen op 1 januari." },
+        { "name": "Palla Boutique Hotel", "tag": "4★ • Rooftop pool", "desc": "Stijlvol boutiquehotel met ruime kamers en zonnedek op 2 min lopen van het plein.", "tip": "Check alle 6 hotels + live prijzen op de Hotels-tab!" }
+      ]
+    },
+    {
+      "id": "colca",
+      "shortDate": "2–3 jan",
+      "fullDate": "za 2 jan – zo 3 jan (1 nacht Colca + 1 nacht AQP)",
+      "name": "Colca Canyon",
+      "altitude": "3.450 m",
+      "phase": "acclimatiseren",
+      "phaseLabel": "Hoogte-tussenstap",
+      "tagline": "Condors, diepe canyon, warmwaterbronnen & perfecte generale repetitie voor Cusco",
+      "altitudeTip": "<strong>Hoogte &amp; doorreis:</strong> Onderweg rijd je kort over de <strong>Patapampa-pas (~4.910 m)</strong> — stap even rustig uit voor het vulkaanuitzicht maar doe geen sprintjes! Slaap in <strong>Yanque (~3.420 m)</strong> i.p.v. Chivay (3.635 m). Zo 3 jan middag terug naar Arequipa → <strong>ma 4 jan directe vlucht AQP → CUZ (1u)</strong>!",
+      "days": [
+        { "d": "za 2 jan", "t": "Ochtend vertrek vanuit Arequipa → fotostop Salinas/vicuña's &amp; Patapampa-pas (4.910 m) → aankomst Yanque (3.420 m) → relaxen in de warmwaterbronnen." },
+        { "d": "zo 3 jan", "t": "Vroeg naar Cruz del Cóndor (grootste kans op zwevende condors!) + lichte wandeling langs de rand van de kloof → middag terug naar Arequipa (1 nacht vóór vlucht 4 jan)." }
+      ],
+      "activities": [
+        { "name": "Mirador Cruz del Cóndor", "tag": "Highlight", "desc": "Uitzichtpunt boven een van de diepste kloven ter wereld waar 's ochtends vroeg enorme Andescondors op de thermiek voorbijzweven.", "tip": "Tussen 07:30 en 09:30 is de meeste kans op condors." },
+        { "name": "Warmwaterbronnen (Chacapi / Colca Lodge)", "tag": "Ontspannen", "desc": "Natuurlijke hete bronnen langs de Colca-rivier met uitzicht op de bergwanden — heerlijk na de rit over de koude pas.", "tip": "Neem zwemkleding en slippers mee in je dagtas!" },
+        { "name": "Lichte wandeling Yanque → Uyo Uyo", "tag": "Acclimatiseren", "desc": "Mooie, niet te zware wandeling door terrassen naar pre-Inca ruïnes aan de overkant van de vallei.", "tip": "Test rustig hoe je benen en ademhaling voelen op ~3.450 m." },
+        { "name": "Patapampa-pas (Mirador de los Andes)", "tag": "4.910 m stop", "desc": "Korte pas-passage onderweg met panorama op 8 vulkanen (o.a. Sabancaya die vaak rookt!).", "tip": "Warm jasje bij de hand houden — het kan hier vriezen." }
+      ],
+      "restaurants": [
+        { "name": "Restaurant bij Colca Lodge / Killawasi (Yanque)", "tag": "Beste keus", "desc": "In de Colca-vallei eet je 's avonds het lekkerst en warmst bij je eigen lodge (verse forel uit de rivier, quinoasoep, alpaca).", "tip": "In Yanque zelf zijn weinig losse restaurants; lodge-diner is echt het fijnst." },
+        { "name": "Traditionele lunchstop onderweg (Chivay)", "tag": "Lunch", "desc": "Lokale buffetten of kleine eettentjes met alpaca, forel en maïssoep.", "tip": "Eet op dag 1 op 3.450 m niet te zwaar (helpt tegen hoogteziekte)." }
+      ],
+      "hotels": [
+        { "name": "Colca Lodge Spa &amp; Hot Springs (Yanque)", "tag": "Topkeuze • Bronnen", "desc": "Prachtige eco-lodge direct aan de rivier met eigen privé-warmwaterbronnen in de rotsen. Echt een cadeautje midden in de natuur.", "tip": "Ideaal voor 1 onvergetelijke nacht na Oud &amp; Nieuw!" },
+        { "name": "Killawasi Lodge (Yanque)", "tag": "Boutique • Kleinschalig", "desc": "Warm, door een familie gerunde eco-lodge met stenen huisjes, mooie tuin en uitzicht over de vallei.", "tip": "Super persoonlijke service en scherpere prijs dan Colca Lodge." }
+      ]
+    },
+    {
+      "id": "cusco",
+      "shortDate": "4–5 jan",
+      "fullDate": "ma 4 jan – di 5 jan (2 nachten vóór trek)",
+      "name": "Cusco",
+      "altitude": "3.400 m",
+      "phase": "acclimatiseren",
+      "phaseLabel": "Klaarstomen &amp; briefing",
+      "tagline": "Inca-hoofdstad, steegjes van San Blas, laatste acclimatisatie &amp; Salkantay-briefing",
+      "altitudeTip": "<strong>Laatste check voor Salkantay:</strong> Na Arequipa + Colca voelt Cusco (3.400 m) veel makkelijker! Loop op <strong>di 5 jan</strong> rustig omhoog naar <strong>Sacsayhuamán (~3.700 m)</strong> ('climb high, sleep low'). Om <strong>19:00</strong> is de verplichte briefing bij Plaza Regocijo: duffel (max 7 kg) ophalen + slaapzak ($10) &amp; wandelstokken ($10) huren!",
+      "days": [
+        { "d": "ma 4 jan", "t": "Directe LATAM-vlucht AQP → CUZ (1u, bijv. 14:00→15:00 of 07:30→08:30) → inchecken in San Blas → rustig dwalen langs Inca-muren &amp; Plaza de Armas." },
+        { "d": "di 5 jan", "t": "Ochtend: korte acclimatisatiewandeling naar Sacsayhuamán (3.700 m) + Mercado San Pedro. 19:00: verplichte Salkantay-briefing (Plaza Regocijo), slaapzak &amp; stokken huren, 7 kg duffel pakken!" }
+      ],
+      "activities": [
+        { "name": "Sacsayhuamán (acclimatisatiewandeling)", "tag": "3.700 m • Slim", "desc": "Gigantische Inca-muren direct boven Cusco. Rustig omhoog lopen is de perfecte laatste test voor je longen.", "tip": "Loop op di 5 jan rustig op eigen tempo naar boven en pak evt. een taxi terug." },
+        { "name": "Wijk San Blas &amp; 12-hoekige steen", "tag": "Sfeervol", "desc": "Steile keienstraatjes vol ateliers, boetiekjes, koffiebarretjes en de beroemde Inca-steen op Calle Hatun Rumiyoc.", "tip": "Heerlijke uitvalsbasis om te slapen — net boven de drukste toeristenstraten." },
+        { "name": "Mercado Central de San Pedro", "tag": "Lokaal", "desc": "Kleurrijke markt voor verse fruitsapjes, snacks voor op de trek (noten, gedroogd fruit) en warme alpacatruien.", "tip": "Scoor hier je laatste trek-snacks op 5 jan." },
+        { "name": "Salkantay-briefing (di 5 jan 19:00)", "tag": "Verplicht", "desc": "Bij Plaza Regocijo (1 blok van Plaza de Armas): je krijgt je 7 kg duffelbag, regelt huur van slaapzak ($10) &amp; wandelstokken ($10) en krijgt de laatste weerupdate.", "tip": "Overige tassen laat je gratis achter bij je Cusco-hotel of bij het kantoor." }
+      ],
+      "restaurants": [
+        { "name": "Cicciolina", "tag": "Topkeuze diner", "desc": "Fantastische tapasbar &amp; restaurant in een koloniaal pand bovenin; geweldige sfeer, wijn en verfijnde Peruaanse gerechten.", "tip": "Super voor ma 4 jan of om op 10/11 jan de voltooide trek te vieren!" },
+        { "name": "Morena Peruvian Kitchen", "tag": "Modern Peruaans", "desc": "Levendig en stijlvol vlak bij Plaza de Armas — geweldige lomo saltado, ceviche en cocktails.", "tip": "Handig om even vooraf te reserveren." },
+        { "name": "Jack's Café (San Blas)", "tag": "Stevig ontbijt", "desc": "Iconische ontbijt- en lunchplek met enorme porties pannenkoeken, eieren en koffie.", "tip": "Perfect op di 5 jan of de ochtend ná de Salkantay-trek (ma 11 jan)!" },
+        { "name": "Green Point (San Blas)", "tag": "Licht &amp; gezond", "desc": "Bekend veganistisch restaurant in een groene binnentuin — licht eten helpt op 3.400 m hoogte!", "tip": "Top op de avond vóór vertrek van de trek (én ideaal voor vegetarisch eten)." }
+      ],
+      "hotels": [
+        { "name": "Antigua Casona San Blas", "tag": "Topkeuze • Zuurstof", "desc": "Schitterend koloniaal herenhuis met vuurkorf op de binnenplaats én zuurstofverrijkte kamers tegen hoogteziekte!", "tip": "Kies hetzelfde hotel voor 4–6 jan én vanaf zo 10 jan → grote bagage blijft er gratis staan." },
+        { "name": "Casa San Blas Boutique Hotel", "tag": "Warm &amp; knus", "desc": "Geliefd 3-sterren boutiquehotel met Andes-textiel, fijne douche en een warme kruik in je bed 's avonds.", "tip": "Hele goede prijs-kwaliteit midden in San Blas." },
+        { "name": "Illa Hotel", "tag": "Originele Incamuren", "desc": "Familiehotel in een rustig straatje in San Blas met echte Inca-muren, kunst en binnentuin.", "tip": "Kleinschalig en super veilig voor bagage-opslag tijdens de trek (6–10 jan)." }
+      ]
+    },
+    {
+      "id": "salkantay",
+      "shortDate": "6–10 jan",
+      "fullDate": "wo 6 jan – zo 10 jan (5 dagen / 4 nachten — geboekt!)",
+      "name": "Salkantay-trek → Machu Picchu",
+      "altitude": "4.630 m pas → 2.050 m",
+      "phase": "trek",
+      "phaseLabel": "Geboekt: 5-daagse trek",
+      "tagline": "Van gletsjermeer &amp; 4.630 m bergpas via Sky Star Domes &amp; nevelwoud naar Machu Picchu!",
+      "altitudeTip": "<strong>Praktisch &amp; januari-check:</strong> Briefing op <strong>di 5 jan om 19:00</strong> (Plaza Regocijo, duffel max 7 kg, slaapzak $10 &amp; stokken $10 huren). Pick-up <strong>wo 6 jan 04:30–05:00</strong> bij hotel Cusco. Neem <strong>origineel paspoort</strong> + contant soles mee (Humantay S/ 20 p.p., evt. hot springs Santa Teresa ~S/ 50, fooien) + droge slaapset in drybag!",
+      "days": [
+        { "d": "wo 6 jan", "t": "Dag 1: Pick-up Cusco 04:30–05:00 → Soraypampa (~3.900 m) + Laguna Humantay (4.200 m, S/ 20 cash). Slapen in Sky Star Domes." },
+        { "d": "do 7 jan", "t": "Dag 2 (koninginnenrit!): Omhoog naar de Salkantay-pas (4.630 m!) → lange afdaling naar Chaullay (~2.900 m). Slapen in Sky Star Domes." },
+        { "d": "vr 8 jan", "t": "Dag 3: Door het nevelwoud (koffieplantages, fruitbomen) richting Lucmabamba / Santa Teresa (optioneel hot springs ~S/ 50). Slapen in panoramische cabins." },
+        { "d": "za 9 jan", "t": "Dag 4: Llactapata / Hidroeléctrica → wandelen langs het spoor naar Aguas Calientes (2.050 m). Slapen in hostel (warm bed &amp; douche!)." },
+        { "d": "zo 10 jan", "t": "Dag 5: Ochtendbezoek aan Machu Picchu (2.430 m)! Daarna toeristentrein Aguas Calientes → Ollantaytambo + transfer terug naar Cusco." }
+      ],
+      "activities": [
+        { "name": "Laguna Humantay (4.200 m)", "tag": "Dag 1 • 6 jan", "desc": "Steile maar korte klim vanuit Soraypampa naar een felblauw gletsjermeer onder besneeuwde toppen.", "tip": "Rustig tempo lopen — morgen wacht de pas! (S/ 20 cash entree)." },
+        { "name": "Salkantay-pas (4.630 m)", "tag": "Dag 2 • 7 jan Piek", "desc": "Het hoogste punt van de hele reis, recht onder de 6.271 m hoge berg Salkantay. Daarna duik je in één dag van sneeuwgrens naar subtropisch dal.", "tip": "Wandelstokken (gehuurd op 5 jan) zijn goud waard voor je knieën tijdens de lange afdaling!" },
+        { "name": "Nevelwoud, koffie &amp; Llactapata", "tag": "Dag 3–4 • 8–9 jan", "desc": "Spectaculaire klimaatovergang: van ruige Andes naar warm nevelwoud vol fruitbomen, koffieboeren, optionele hot springs en uitzicht op Machu Picchu vanaf Llactapata.", "tip": "Vanaf hier DEET-muggenspray (gekocht in Lima) paraat hebben!" },
+        { "name": "Machu Picchu (zo 10 jan)", "tag": "Dag 5 • Finale", "desc": "De iconische Inca-citadel! Daarna met de toeristentrein terug naar Ollantaytambo en transfer naar Cusco.", "tip": "Geen wc's binnen de ruïnes (S/ 2 vóór de ingang) &amp; tassen max 40×35×20 cm!" }
+      ],
+      "restaurants": [
+        { "name": "Trek-maaltijden (dag 1–4)", "tag": "Inbegrepen ✅", "desc": "Eigen kok mee op de hele trek: 5× ontbijt, 4× lunch, 4× diner (vegetarische optie is doorgegeven!).", "tip": "Neem alleen wat eigen trail-snacks (noten/chocola) mee." },
+        { "name": "Indio Feliz (Aguas Calientes)", "tag": "Avond za 9 jan", "desc": "Beroemde, gezellige Frans-Peruaanse bistro in Aguas Calientes — fijne plek voor een drankje of extraatje vóór Machu Picchu.", "tip": "Vroeg naar bed want zo 10 jan gaat de wekker vroeg!" },
+        { "name": "Tree House Restaurant (Aguas Calientes)", "tag": "Sfeervol", "desc": "Knus restaurantje met verse forel, houtovenpizza en goede pisco sours.", "tip": "Leuk voor een vroege lunch na Machu Picchu vóór de trein." }
+      ],
+      "hotels": [
+        { "name": "Sky Star Domes (nacht 1 &amp; 2 — 6 &amp; 7 jan)", "tag": "Geboekt ✅", "desc": "Slapen onder de sterrenhemel in koepels bij Soraypampa &amp; Chaullay. Neem een warme droge slaapset + lakenzak mee voor de koude eerste nacht!", "tip": "Slaap met je telefoon &amp; powerbank in je slaapzak tegen de kou." },
+        { "name": "Panoramische Cabins (nacht 3 — 8 jan)", "tag": "Geboekt ✅", "desc": "Warmer nevelwoud-kamp bij Lucmabamba / Santa Teresa midden tussen de koffieplantages.", "tip": "Heerlijk contrast na twee frisse bergnachten." },
+        { "name": "Hostel Aguas Calientes (nacht 4 — 9 jan)", "tag": "Geboekt ✅", "desc": "Echt bed en warme douche in Aguas Calientes aan de voet van Machu Picchu vóór de grote finale op zo 10 jan.", "tip": "Laad hier alle apparaten en powerbank weer 100% op!" }
+      ]
+    },
+    {
+      "id": "deel2",
+      "shortDate": "11–23 jan",
+      "fullDate": "ma 11 jan – za 23 jan (12 dagen — kies op gevoel!)",
+      "name": "Deel 2 — Kies in Cusco hoe jullie je voelen",
+      "altitude": "0 – 3.812 m",
+      "phase": "open",
+      "phaseLabel": "12 vrije dagen",
+      "tagline": "Vier kant-en-klare scenario's om op 11 januari in Cusco uit te kiezen",
+      "altitudeTip": "<strong>Enige regel vooraf:</strong> Vaccinaties zijn al op orde ✅ — zorg vooral dat jullie uiterlijk <strong>vr 22 jan</strong> terug in Lima zijn voor de avondvlucht op <strong>za 23 jan</strong> (i.v.m. regenseizoen-vertragingen in de Andes)!",
+      "days": [
+        { "d": "ma 11 jan", "t": "Bijkomen in Cusco (3.400 m): uitslapen, wasdag (lavandería!), massage, lekker eten (Cicciolina!) en kiezen tussen Optie A, B, C of D." },
+        { "d": "12–21 jan", "t": "10 volle dagen voor jullie gekozen vervolg (Heilige Vallei + Kust, Amazone, of Bolivia/Uyuni!)." },
+        { "d": "22–23 jan", "t": "Afsluiter in Lima (eten bij Mérito of Siete!) → jaszakken checken op cocabladeren → za 23 jan avond terugvlucht → zo 24 jan thuis." }
+      ],
+      "activities": [
+        { "name": "Optie A — Chill, Heilige Vallei &amp; Warme Kust", "tag": "Rustig • Zon", "desc": "3 dagen ontspannen in de Heilige Vallei (2.800 m: Pisac, Maras, Moray) → vlucht Lima + 4 dagen Paracas &amp; Huacachina (zomerweer: 25–30 °C, zee, duinen, pisco) → 2–3 dagen culinair Lima.", "tip": "Beste keus als jullie na de trek zin hebben in warmte, zon &amp; benen omhoog!" },
+        { "name": "Optie B — Amazone (Puerto Maldonado / Tambopata)", "tag": "Natuur • 1u vlucht", "desc": "Directe vlucht vanuit Cusco (~1 uur) naar een junglelodge aan de Tambopata-rivier (3–4 nachten: ara's, reuzenotters, kaaimannen, nachtwandeling) → vlucht naar Lima + paar dagen kust.", "tip": "Super makkelijk aan te plakken vanuit Cusco!" },
+        { "name": "Optie C — Bolivia: La Paz &amp; Salar de Uyuni", "tag": "Episch • Spiegel!", "desc": "Cusco → Titicacameer/Copacabana → La Paz (kabelbanen) → vlucht naar Uyuni voor de zoutvlakte in hét beroemde januari-spiegeleffect! Terugvlucht La Paz → Lima uiterlijk 21–22 jan.", "tip": "NL-paspoort is visumvrij! Wel het actiefst — neem sandalen &amp; bufferdagen." },
+        { "name": "Optie D — Peru Compleet (Vallei + Titicaca + Kust)", "tag": "Gevarieerd", "desc": "3 dagen Heilige Vallei + 2–3 dagen Puno/Titicacameer (3.812 m — nu top geacclimatiseerd!) + afsluiten aan de warme kust (Paracas/Lima).", "tip": "Alles binnen Peru zonder grensovergang, toch enorme afwisseling." }
+      ],
+      "restaurants": [
+        { "name": "Mérito (Barranco, Lima)", "tag": "Di–za • Bewaren!", "desc": "Een van de populairste restaurants van Zuid-Amerika (Latijns-Amerikaanse fusion). Op 28 dec dicht (maandag), dus perfect voor 21–22 jan!", "tip": "Reserveer zodra je weet op welke dag je terug bent in Lima." },
+        { "name": "Siete (Barranco, Lima)", "tag": "Di–za • Trendy", "desc": "Intieme, moderne bistro in Barranco — geweldige afsluiter van de reis.", "tip": "Zondagavond &amp; maandag dicht, dus ideaal op het einde van de trip." },
+        { "name": "El Huacatay (Urubamba) / Chuncho (Ollantaytambo)", "tag": "Heilige Vallei", "desc": "Super fijne, sfeervolle restaurants in de Heilige Vallei met lokale ingrediënten als jullie Optie A/D kiezen.", "tip": "Combineer met een relaxte middag bij Maras/Moray." },
+        { "name": "El Piloto / kusttentjes (Paracas)", "tag": "Warme kust", "desc": "Verse gegrilde vis en ceviche met je voeten bijna in het zand.", "tip": "Heerlijk contrast na 2 weken Andes!" }
+      ],
+      "hotels": [
+        { "name": "Sol y Luna / Las Qolqas (Heilige Vallei)", "tag": "Vallei • Relax", "desc": "Groene tuinen, spa en rust op 2.800 m — geweldige plekken om de spierpijn van de Salkantay-trek eruit te zwemmen.", "tip": "Las Qolqas EcoResort in Ollantaytambo is een hele leuke glamping-optie!" },
+        { "name": "Refugio Amazonas / Posada Amazonas (Tambopata)", "tag": "Amazone • Lodge", "desc": "Hoog gewaardeerde eco-lodges met uitzichttoren boven het bladerdak, gidsen en all-inclusive maaltijden.", "tip": "Boek 3 nachten voor de kleilik met ara's." },
+        { "name": "Hotel Paracas / Aranwa Paracas", "tag": "Kust • Zon", "desc": "Direct aan zee met zwembad (of boetiekopties in Paracas zelf) om bij te komen in de januarizon.", "tip": "Zomerhoogseizoen aan de kust — paar dagen vooraf boeken is slim." },
+        { "name": "Hotel Mitru Sur / Atix Hotel (La Paz)", "tag": "Bolivia-optie", "desc": "Fijne, moderne designhotels in de veilige, gezellige wijk Calacoto/Zona Sur in La Paz.", "tip": "Zona Sur ligt bovendien ~400 m lager dan het centrum van La Paz." }
+      ]
+    }
+  ],
+  "map": {
+    "stops": [
+      {
+        "id": "lima-aankomst",
+        "name": "Lima",
+        "subtitle": "Aankomst, stad & apotheek",
+        "dateStart": "2026-12-27",
+        "dateEnd": "2026-12-28",
+        "altitude": 0,
+        "phase": "aankomst",
+        "transportFromPrev": "start",
+        "lat": -12.1211,
+        "lng": -77.0297,
+        "notes": "zo 27 dec aankomst ~18:10, avond chillen (1 nacht Lima). ma 28 dec: Miraflores/Barranco + Acetazolamida 250 mg, SPF 50 & DEET halen bij Inkafarma/Mifarma → avondvlucht naar Arequipa (bijv. LATAM LA2326 19:15→20:45)."
+      },
+      {
+        "id": "arequipa",
+        "name": "Arequipa",
+        "subtitle": "Wennen + Oud & Nieuw!",
+        "dateStart": "2026-12-28",
+        "dateEnd": "2027-01-01",
+        "altitude": 2300,
+        "phase": "acclimatiseren",
+        "transportFromPrev": "vlucht",
+        "lat": -16.3989,
+        "lng": -71.5350,
+        "notes": "Avondvlucht LIM → AQP op ma 28 dec (5 nachten: 28 dec – 2 jan). Rustig wennen op 2.300 m: Santa Catalina, Yanahuara, picanterías, wasdag, Ruta del Sillar. do 31 dec: Oud & Nieuw vieren! vr 1 jan: bijkomen."
+      },
+      {
+        "id": "patapampa",
+        "name": "Patapampa-pas",
+        "subtitle": "Passage onderweg",
+        "dateStart": "2027-01-02",
+        "dateEnd": "2027-01-02",
+        "altitude": 4910,
+        "phase": "acclimatiseren",
+        "transportFromPrev": "overland",
+        "isWaypoint": true,
+        "lat": -15.7244,
+        "lng": -71.5944,
+        "notes": "Hoogste punt onderweg van Arequipa naar Colca (~4.910 m). Alleen korte fotostop/passage — we slapen hier niet."
+      },
+      {
+        "id": "colca",
+        "name": "Colca Canyon",
+        "subtitle": "Acclimatisatie-tussenstap",
+        "dateStart": "2027-01-02",
+        "dateEnd": "2027-01-03",
+        "altitude": 3450,
+        "phase": "acclimatiseren",
+        "transportFromPrev": "overland",
+        "lat": -15.6500,
+        "lng": -71.6531,
+        "notes": "Slapen in Yanque (~3.420 m) + warmwaterbronnen. Ochtend zo 3 jan: Cruz del Cóndor & lichte wandeling langs de kloof, middag terug naar Arequipa voor de directe vlucht op ma 4 jan."
+      },
+      {
+        "id": "cusco-prep",
+        "name": "Cusco (voorbereiding)",
+        "subtitle": "Klaarstomen + briefing",
+        "dateStart": "2027-01-04",
+        "dateEnd": "2027-01-05",
+        "altitude": 3400,
+        "phase": "reserve",
+        "transportFromPrev": "vlucht",
+        "lat": -13.5167,
+        "lng": -71.9788,
+        "notes": "ma 4 jan: directe LATAM-vlucht AQP → CUZ (1u, bijv. 14:00→15:00). Laatste acclimatisatie (Sacsayhuamán ~3.700 m op 5 jan). di 5 jan 19:00: verplichte Salkantay-briefing (Plaza Regocijo), slaapzak & stokken huren, grote tas in hotel laten."
+      },
+      {
+        "id": "salkantay-d1",
+        "name": "Soraypampa & Humantay",
+        "subtitle": "Salkantay-trek dag 1",
+        "dateStart": "2027-01-06",
+        "dateEnd": "2027-01-06",
+        "altitude": 3900,
+        "phase": "trek",
+        "transportFromPrev": "trek",
+        "lat": -13.3917,
+        "lng": -72.5733,
+        "notes": "Start 5-daagse Salkantay-trek (geboekt!): pick-up 04:30–05:00 vanuit Cusco naar Soraypampa (~3.900 m) + Laguna Humantay (4.200 m, S/ 20 cash). Slapen in Sky Star Domes."
+      },
+      {
+        "id": "salkantay-pas",
+        "name": "Salkantay-pas",
+        "subtitle": "Salkantay-trek dag 2 (pas)",
+        "dateStart": "2027-01-07",
+        "dateEnd": "2027-01-07",
+        "altitude": 4630,
+        "phase": "trek",
+        "transportFromPrev": "trek",
+        "lat": -13.3372,
+        "lng": -72.5806,
+        "notes": "Hoogtepunt van de trek: over de Salkantay-pas (4.630 m) en lange afdaling naar Chaullay (~2.900 m). Slapen in Sky Star Domes."
+      },
+      {
+        "id": "salkantay-d3",
+        "name": "Lucmabamba / Santa Teresa",
+        "subtitle": "Salkantay-trek dag 3",
+        "dateStart": "2027-01-08",
+        "dateEnd": "2027-01-08",
+        "altitude": 2000,
+        "phase": "trek",
+        "transportFromPrev": "trek",
+        "lat": -13.1995,
+        "lng": -72.6064,
+        "notes": "Door het nevelwoud & koffieplantages richting Lucmabamba / Santa Teresa (optioneel hot springs ~S/ 50). Slapen in panoramische cabins."
+      },
+      {
+        "id": "aguas-calientes",
+        "name": "Aguas Calientes",
+        "subtitle": "Salkantay-trek dag 4",
+        "dateStart": "2027-01-09",
+        "dateEnd": "2027-01-09",
+        "altitude": 2050,
+        "phase": "trek",
+        "transportFromPrev": "trek",
+        "lat": -13.1547,
+        "lng": -72.5254,
+        "notes": "Via Llactapata / Hidroeléctrica naar Aguas Calientes (2.050 m). Slapen in hostel (echt bed + douche) vóór Machu Picchu."
+      },
+      {
+        "id": "machu-picchu",
+        "name": "Machu Picchu",
+        "subtitle": "Salkantay-trek dag 5",
+        "dateStart": "2027-01-10",
+        "dateEnd": "2027-01-10",
+        "altitude": 2430,
+        "phase": "trek",
+        "transportFromPrev": "trek",
+        "lat": -13.1631,
+        "lng": -72.5450,
+        "notes": "zo 10 jan: bezoek aan Machu Picchu! Daarna toeristentrein Aguas Calientes → Ollantaytambo en transfer terug naar Cusco."
+      },
+      {
+        "id": "cusco-beslissen",
+        "name": "Cusco (bijkomen)",
+        "subtitle": "Uitrusten & vervolg",
+        "dateStart": "2027-01-11",
+        "dateEnd": "2027-01-11",
+        "altitude": 3400,
+        "phase": "beslissen",
+        "transportFromPrev": "overland",
+        "lat": -13.5240,
+        "lng": -71.9710,
+        "notes": "Terug in Cusco na de 5-daagse trek: bijkomen, wasdag & kiezen uit de 4 opties voor de laatste 12 dagen (11–23 jan)!"
+      },
+      {
+        "id": "lima-terug",
+        "name": "Lima Airport (terug)",
+        "subtitle": "Avondvlucht terug",
+        "dateStart": "2027-01-23",
+        "dateEnd": "2027-01-23",
+        "altitude": 0,
+        "phase": "aankomst",
+        "transportFromPrev": "vlucht",
+        "lat": -12.0219,
+        "lng": -77.1143,
+        "notes": "Terugvlucht za 23 jan avond vanuit Lima (aankomst thuis zo 24 jan). Advies: op vr 22 jan al in Lima zijn — én jaszakken checken op cocabladeren!"
+      }
+    ],
+    "ideas": [
+      {
+        "id": "idea-heilige-vallei",
+        "name": "Heilige Vallei (na de trek)",
+        "altitude": 2800,
+        "lat": -13.3043,
+        "lng": -72.1157,
+        "notes": "Idee voor 11–23 jan: 2–3 relaxte dagen op 2.800 m (Pisac, Moray, Maras, Ollantaytambo) om bij te komen na de Salkantay-trek."
+      },
+      {
+        "id": "idea-amazone",
+        "name": "Puerto Maldonado (Amazone)",
+        "altitude": 183,
+        "lat": -12.5933,
+        "lng": -69.1891,
+        "notes": "Idee voor 11–23 jan: ~1 uur vliegen vanuit Cusco, 3–4 dagen Tambopata regenwoudlodge."
+      },
+      {
+        "id": "idea-titicaca",
+        "name": "Puno & Titicacameer",
+        "altitude": 3812,
+        "lat": -15.8402,
+        "lng": -70.0219,
+        "notes": "Idee voor 11–23 jan: na de Salkantay-trek zijn we al top geacclimatiseerd voor 3.812 m."
+      },
+      {
+        "id": "idea-paracas",
+        "name": "Paracas & Huacachina",
+        "altitude": 50,
+        "lat": -13.8350,
+        "lng": -76.2508,
+        "notes": "Idee voor 11–23 jan: zon, zee & zandduinen aan de kust (lekker warm in januari!) op weg terug naar Lima."
+      },
+      {
+        "id": "idea-lapaz",
+        "name": "La Paz (Bolivia)",
+        "altitude": 3640,
+        "lat": -16.4897,
+        "lng": -68.1193,
+        "notes": "Idee voor 11–23 jan (Bolivia-optie): kabelbanen, Valle de la Luna, vlucht naar Uyuni én terugvlucht naar Lima."
+      },
+      {
+        "id": "idea-uyuni",
+        "name": "Salar de Uyuni (Bolivia)",
+        "altitude": 3656,
+        "lat": -20.1338,
+        "lng": -67.4891,
+        "notes": "Idee voor 11–23 jan (Bolivia-optie): januari = hét beroemde spiegeleffect-seizoen op de zoutvlakte! Visumvrij met NL-paspoort."
+      }
+    ]
+  },
+  "hotels": {
+    "arequipa": {
+      "defaultCheckin": "2026-12-28",
+      "checkout": "2027-01-02",
+      "items": [
+        {
+          "name": "Katari Hotel at Plaza de Armas",
+          "img": "./img/katari.jpg",
+          "badge": "⭐ NYE-favoriet",
+          "featured": true,
+          "location": "Direct aan Plaza de Armas • Incl. ontbijt",
+          "price": "~$85–130 / nacht",
+          "bestFor": "Oud & Nieuw & uitzicht",
+          "desc": "Koloniaal boutiquehotel pal aan het centrale plein met een fenomenaal openlucht-dakterras met uitzicht op de kathedraal en vulkaan El Misti.",
+          "pros": [
+            "Onverslaanbaar dakterras voor NYE & vuurwerk",
+            "Direct op Plaza de Armas (alles op loopafstand)",
+            "Sfeervolle koloniale stijl + goed ontbijt"
+          ],
+          "cons": [
+            "Rond 31 dec het snelst volgeboekt",
+            "Kamers aan de pleinzijde kunnen levendig/gehorig zijn op 31 dec",
+            "Iets duurder in het hoogseizoen"
+          ],
+          "topPro": "Front-row dakterras op kathedraal & El Misti",
+          "topCon": "Snel vol & levendig aan het plein op 31 dec",
+          "query": "Katari Hotel at Plaza de Armas Arequipa"
+        },
+        {
+          "name": "La Hostería Boutique Hotel",
+          "img": "./img/hosteria.jpg",
+          "badge": "⭐ Sfeer & rust",
+          "featured": true,
+          "location": "Tegenover Santa Catalina • Incl. à-la-carte ontbijt",
+          "price": "~$75–110 / nacht",
+          "bestFor": "Rustig slapen & charme",
+          "desc": "Karaktervol boutiquehotel in wit vulkaansteen (sillar) met knusse binnentuin, eigen warme Romeinse baden/spa en top-ligging.",
+          "pros": [
+            "Heerlijk rustig slapen (top voor 1 jan & acclimatiseren)",
+            "Authentieke sillar-architectuur & eigen warme baden/spa",
+            "Direct tegenover het Santa Catalina-klooster"
+          ],
+          "cons": [
+            "Geen panoramisch dakterras aan Plaza de Armas",
+            "Kamers zijn knus/traditioneel, minder strak modern",
+            "Beperkt aantal kamers (kleinschalig)"
+          ],
+          "topPro": "Sfeervol sillar-pand, rustig & eigen spa/baden",
+          "topCon": "Geen groot dakterras met uitzicht op het plein",
+          "query": "La Hosteria Boutique Hotel Arequipa"
+        },
+        {
+          "name": "Palla Boutique Hotel",
+          "img": "./img/palla.jpg",
+          "badge": "4★ • Rooftop pool",
+          "featured": false,
+          "location": "Historisch centrum (2 min van plein)",
+          "price": "~$70–120 / nacht",
+          "bestFor": "Modern comfort + zonnedek",
+          "desc": "Stijlvolle 4-sterren haciënda-stijl kamers met blootgelegde sillar-muren, Frans balkon en een klein zwembad/zonnedek op het dak.",
+          "pros": [
+            "Ruime, stijlvolle boutique-kamers met karakter",
+            "Dakterras met klein zwembad & zonnedek",
+            "2 minuten lopen van Plaza de Armas"
+          ],
+          "cons": [
+            "Ontbijt niet bij elk goedkoop tarief inbegrepen (check!)",
+            "Zwembad op 2.300 m kan fris zijn buiten de volle zon",
+            "Prijzen lopen snel op rond oud & nieuw"
+          ],
+          "topPro": "Mooie ruime kamers + rooftop-zwembad & zonnedek",
+          "topCon": "Let op of ontbijt is inbegrepen; frisser zwembad",
+          "query": "Palla Boutique Hotel Arequipa"
+        },
+        {
+          "name": "Hotel Los Tambos Boutique",
+          "img": "./img/tambos.jpg",
+          "badge": "💸 Prijs-kwaliteit",
+          "featured": false,
+          "location": "Centrum (nabij Plaza de Armas) • Incl. ontbijt",
+          "price": "~$50–80 / nacht",
+          "bestFor": "Budget-slim & gastvrij",
+          "desc": "Knus, warm boutiquehotel (met open haard-lounge en dakterras) dat steevast extreem hoog scoort op gastvrijheid en ontbijt.",
+          "pros": [
+            "Scherpste prijs uit de hele shortlist (~$50–80)",
+            "Superpersoonlijke service & top ontbijt op bestelling",
+            "Fijn dakterras en loopafstand van alles"
+          ],
+          "cons": [
+            "Kleiner & eenvoudiger dan een 4★ hotel",
+            "Minder luxe faciliteiten (geen spa of zwembad)",
+            "Let op: kies de 'Boutique'-vestiging (er is ook een 'Colonial')"
+          ],
+          "topPro": "Beste prijs-kwaliteit & extreem hoge reviews",
+          "topCon": "Eenvoudiger, geen zwembad/spa",
+          "query": "Hotel Los Tambos Boutique Arequipa"
+        },
+        {
+          "name": "Tierra Viva Arequipa Plaza",
+          "img": "./img/tierraviva.jpg",
+          "badge": "Modern & betrouwbaar",
+          "featured": false,
+          "location": "Calle Jerusalén (1 blok van plein) • Incl. buffet",
+          "price": "~$65–95 / nacht",
+          "bestFor": "Zorgeloos & modern",
+          "desc": "Onderdeel van de betrouwbare Peruaanse Tierra Viva-keten: frisse moderne kamers, goede bedden en een uitgebreid ontbijtbuffet.",
+          "pros": [
+            "Altijd strak, schoon, goede bedden & fijne douche",
+            "Stevig ontbijtbuffet inbegrepen",
+            "1 blok van het plein maar net uit de ergste drukte"
+          ],
+          "cons": [
+            "Minder uniek/romantisch dan Katari of La Hostería",
+            "Geen rooftop-uitzicht op de vulkanen",
+            "Sommige standaardkamers kijken uit op binnenplaats/muur"
+          ],
+          "topPro": "Superbetrouwbaar, modern comfort & goed ontbijt",
+          "topCon": "Minder authentieke boutique-sfeer, geen rooftop",
+          "query": "Tierra Viva Arequipa Plaza"
+        },
+        {
+          "name": "Casa Andina Select Arequipa Plaza",
+          "img": "./img/casaandina.jpg",
+          "badge": "🏛️ Monumentaal plein",
+          "featured": false,
+          "location": "Direct aan Plaza de Armas",
+          "price": "~$105–150 / nacht",
+          "bestFor": "Ruimte & faciliteiten",
+          "desc": "Monumentaal sillar-pand direct op het hoofdplein met schitterende overdekte booggalerij, zwembad, restaurant en grotere capaciteit.",
+          "pros": [
+            "Prachtig historisch terras met uitzicht op de kathedraal",
+            "Groter hotel → vaak langer beschikbaar rond NYE",
+            "Buitenzwembad, restaurant en veel faciliteiten"
+          ],
+          "cons": [
+            "Duurste uit deze lijst (~$105–150/nacht)",
+            "Groter en daardoor minder intiem/kleinschalig",
+            "Check op 31 dec of er een verplicht NYE-diner bij zit"
+          ],
+          "topPro": "Iconisch plein-terras + meeste beschikbaarheid",
+          "topCon": "Hoogste prijs & minder kleinschalig",
+          "query": "Casa Andina Select Arequipa Plaza"
+        }
+      ]
+    }
+  },
+  "flights": {
+    "checkedDate": "4 dec 2026",
+    "limToAqp": [
+      { "when": "19:15 → 20:45", "flight": "LATAM LA2326", "badge": "🏆 Topkeuze", "badgeTone": "green", "highlight": true, "p1": "€83", "p2": "€165", "note": "Goedkoopst én beste tijd! Rond 15:30–16:00 naar vliegveld, rond 21:30 in Arequipa-hotel." },
+      { "when": "16:05 → 17:35", "flight": "LATAM LA2330", "p1": "€93", "p2": "€185", "note": "Krapper overdag (~12:45 al naar vliegveld in Lima)." },
+      { "when": "18:50 → 20:20", "flight": "JetSMART JA7009", "badge": "Excl. carry-on", "badgeTone": "red", "p1": "€70", "p2": "€190", "note": "2e stoel duurder + overhead bag kost extra (max 10 kg)." },
+      { "when": "16:55 → 18:25", "flight": "LATAM LA2115", "p1": "€100", "p2": "€200", "note": "Middagvertrek (~13:30 naar vliegveld)." },
+      { "when": "18:40 → 20:10", "flight": "LATAM LA2117", "p1": "€104", "p2": "€207", "note": "Prima tijd, €42 duurder dan LA2326." },
+      { "when": "19:50 → 21:20", "flight": "LATAM LA2319", "p1": "€111", "p2": "€222", "note": "Laatste LATAM-vlucht, €57 duurder." },
+      { "when": "19:15 → 20:55", "flight": "SKY Airline H25115", "p1": "—", "p2": "check site", "note": "Carry-on max 10 kg (vs. 12 kg bij LATAM/KLM) & excl. in Zero-tarief." }
+    ],
+    "aqpToCuz": [
+      { "when": "ma 4 jan — 14:00 → 15:00", "flight": "LATAM LA2321", "badge": "🏆 Meest relaxt", "badgeTone": "green", "highlight": true, "p1": "€65", "p2": "€130", "note": "Zo 3 jan middag terug naar Arequipa (1 nacht) → ma 4 jan rustig ontbijten → 15:00 in Cusco (nog 1,5 dag vóór briefing di 5 jan 19:00)." },
+      { "when": "ma 4 jan — 07:30 → 08:30", "flight": "LATAM LA2324", "badge": "Goedkoopst", "badgeTone": "amber", "p1": "€61", "p2": "€121", "note": "Hele maandag in Cusco, maar vroeg op (~05:30 naar vliegveld Arequipa)." },
+      { "when": "ma 4 jan — 18:10 → 19:10", "flight": "LATAM LA2329", "p1": "€86", "p2": "€172", "note": "Duurder en pas 's avonds aankomst in Cusco." },
+      { "when": "Alt.: zo 3 jan — 18:10 → 19:10", "flight": "LATAM LA2329", "p1": "€65", "p2": "€130", "note": "Scheelt 1 nacht Arequipa, maar krap (vertrek Colca ~11:30 → ~15:30 AQP; weinig marge bij regen/file op de pas)." }
+    ]
+  },
+  "packing": {
+    "limitGrams": 12000,
+    "items": [
+      { "id": "bag-40l", "group": "Tassen & opbergen", "name": "40L handbagage-backpack (Forclaz Travel 500)", "g": 1450, "mode": "bag", "tags": ["bag", "shop"], "badge": "Decathlon" },
+      { "id": "bag-20l", "group": "Tassen & opbergen", "name": "Slanke 20L dagrugzak (≤40×30×15 cm)", "g": 450, "mode": "bag", "tags": ["bag"], "badge": "Dagrugzak trek" },
+      { "id": "drybags", "group": "Tassen & opbergen", "name": "2–3× drybags (droge slaapset + elektronica)", "g": 120, "mode": "bag", "tags": ["bag", "duffel", "shop"], "badge": "Decathlon" },
+      { "id": "raincover", "group": "Tassen & opbergen", "name": "Regenhoes voor dagrugzak", "g": 90, "mode": "bag", "tags": ["bag", "shop"], "badge": "Decathlon" },
+      { "id": "boots", "group": "Aan in het vliegtuig (telt niet mee!)", "name": "Waterdichte wandelschoenen (goed ingelopen!)", "g": 1100, "mode": "worn", "tags": ["worn", "shop"], "badge": "Bever • aan boord" },
+      { "id": "pants-1", "group": "Aan in het vliegtuig (telt niet mee!)", "name": "Lange sneldrogende wandelbroek", "g": 350, "mode": "worn", "tags": ["worn"], "badge": "Aan boord" },
+      { "id": "fleece", "group": "Aan in het vliegtuig (telt niet mee!)", "name": "Warme fleece / mid-layer + merino shirt", "g": 520, "mode": "worn", "tags": ["worn", "duffel"], "badge": "Aan boord" },
+      { "id": "rainjacket", "group": "Aan in het vliegtuig (telt niet mee!)", "name": "Water- en winddichte regenjas (MH500/Gore-Tex)", "g": 480, "mode": "worn", "tags": ["worn", "shop"], "badge": "Aan boord" },
+      { "id": "merino-shirts", "group": "Kleding (6 dagen + laagjes)", "name": "3× merinowol T-shirt + 1× longsleeve", "g": 640, "mode": "bag", "tags": ["bag", "duffel", "shop"], "badge": "Decathlon" },
+      { "id": "pants-extra", "group": "Kleding (6 dagen + laagjes)", "name": "1× extra wandelbroek + 1× korte broek", "g": 520, "mode": "bag", "tags": ["bag", "duffel"], "badge": "" },
+      { "id": "down-mt100", "group": "Kleding (6 dagen + laagjes)", "name": "Licht donsjasje (Forclaz MT100 — 4.630 m pas!)", "g": 290, "mode": "bag", "tags": ["bag", "duffel", "shop"], "badge": "Decathlon" },
+      { "id": "rainpants", "group": "Kleding (6 dagen + laagjes)", "name": "Lichtgewicht regenbroek (Salkantay januari)", "g": 250, "mode": "bag", "tags": ["bag", "duffel", "shop"], "badge": "Decathlon" },
+      { "id": "sleepset", "group": "Kleding (6 dagen + laagjes)", "name": "Droge slaapset in drybag (thermo boven/onder + dikke sokken)", "g": 480, "mode": "bag", "tags": ["bag", "duffel", "shop"], "badge": "Heilig droog!" },
+      { "id": "undies-socks", "group": "Kleding (6 dagen + laagjes)", "name": "6× ondergoed + 4× merino wandelsokken", "g": 420, "mode": "bag", "tags": ["bag", "duffel", "shop"], "badge": "" },
+      { "id": "cold-acc", "group": "Kleding (6 dagen + laagjes)", "name": "Muts, buff, waterafstotende handschoenen, pet", "g": 220, "mode": "bag", "tags": ["bag", "duffel"], "badge": "4.630 m pas" },
+      { "id": "swim-nye", "group": "Kleding (6 dagen + laagjes)", "name": "Zwemkleding (hot springs) + 1× netter NYE-shirt", "g": 280, "mode": "bag", "tags": ["bag"], "badge": "Oud & Nieuw" },
+      { "id": "sneakers", "group": "Schoenen in tas", "name": "Lichte sneakers / stadsschoenen (Lima/Arequipa/Cusco)", "g": 560, "mode": "bag", "tags": ["bag"], "badge": "" },
+      { "id": "flipflops", "group": "Schoenen in tas", "name": "Ultralichte slippers (kamp / douches / hot springs)", "g": 200, "mode": "bag", "tags": ["bag", "duffel"], "badge": "" },
+      { "id": "liner", "group": "Trek-gear & slapen", "name": "Lakenzak / sleeping bag liner (voor huurslaapzak)", "g": 200, "mode": "bag", "tags": ["bag", "duffel", "shop"], "badge": "Decathlon" },
+      { "id": "towel", "group": "Trek-gear & slapen", "name": "Sneldrogende microvezel handdoek", "g": 150, "mode": "bag", "tags": ["bag", "duffel", "shop"], "badge": "Decathlon" },
+      { "id": "headlamp", "group": "Trek-gear & slapen", "name": "Hoofdlampje (USB-oplaadbaar)", "g": 80, "mode": "bag", "tags": ["bag", "duffel", "shop"], "badge": "Decathlon" },
+      { "id": "bottle", "group": "Trek-gear & slapen", "name": "Opvouwbare waterfles / 2L drinkzak (leeg bij security)", "g": 150, "mode": "bag", "tags": ["bag"], "badge": "" },
+      { "id": "misc-sleep", "group": "Trek-gear & slapen", "name": "Zonnebril, slotje, oordopjes, slaapmasker", "g": 140, "mode": "bag", "tags": ["bag", "duffel"], "badge": "" },
+      { "id": "rent-cusco", "group": "Huren in Cusco (5 jan briefing)", "name": "Slaapzak ($10) + Wandelstokken ($10) — NIET in handbagage!", "g": 0, "mode": "local", "tags": ["duffel"], "badge": "Huren $20" },
+      { "id": "powerbank", "group": "Elektronica (altijd in handbagage!)", "name": "Powerbank 10.000–20.000 mAh", "g": 320, "mode": "bag", "tags": ["bag", "duffel", "shop"], "badge": "Coolblue" },
+      { "id": "charger", "group": "Elektronica (altijd in handbagage!)", "name": "Compacte multi-USB GaN-lader + kabels", "g": 200, "mode": "bag", "tags": ["bag", "shop"], "badge": "Coolblue" },
+      { "id": "adapter", "group": "Elektronica (altijd in handbagage!)", "name": "VS-reisadapter (type A, voor geaarde NL-stekkers)", "g": 80, "mode": "bag", "tags": ["bag", "shop"], "badge": "ANWB/Coolblue" },
+      { "id": "earbuds", "group": "Elektronica (altijd in handbagage!)", "name": "Oortjes + paspoort/passen/telefoon", "g": 100, "mode": "bag", "tags": ["bag"], "badge": "" },
+      { "id": "solid-soap", "group": "Toilet (<100 ml) & Reisapotheek", "name": "Shampoo bar + zeepbar + tandenborstel + mini-tandpasta", "g": 260, "mode": "bag", "tags": ["bag", "duffel", "shop"], "badge": "Geen vloeistof!" },
+      { "id": "liquids-1l", "group": "Toilet (<100 ml) & Reisapotheek", "name": "1L ziplock: mini-deo, lippenbalsem SPF, mini-SPF, desinfectie", "g": 220, "mode": "bag", "tags": ["bag", "shop"], "badge": "Kruidvat ≤100ml" },
+      { "id": "meds", "group": "Toilet (<100 ml) & Reisapotheek", "name": "Compeed, sporttape, ORS, loperamide, paracetamol/ibuprofen, vochtige doekjes", "g": 340, "mode": "bag", "tags": ["bag", "duffel", "shop"], "badge": "Kruidvat" },
+      { "id": "lima-buy", "group": "Kopen in Lima (ma 28 dec — Inkafarma)", "name": "Acetazolamida 250 mg + grote SPF 50 + DEET muggenspray", "g": 0, "mode": "local", "tags": ["lima"], "badge": "Lima 28 dec" }
+    ]
+  }
+}
