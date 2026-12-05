@@ -16,7 +16,7 @@
     ],
     "prep": [
       { "label": "Bagage-strategie", "val": "12 kg handbagage", "sub": "KLM + LATAM Light (0 ruimbagage)" },
-      { "label": "LIM → AQP (28 dec avond)", "val": "€165 (2 pers.)", "sub": "LATAM LA2326 • 19:15 → 20:45" },
+      { "label": "LIM → AQP (28 dec) ✅", "val": "16:55 → 18:25", "sub": "LATAM LA2115 • Geboekt!" },
       { "label": "AQP → CUZ (4 jan)", "val": "€121 – €130 (2p)", "sub": "LATAM 07:30 of 14:00 (1u direct)" },
       { "label": "Gear-week", "val": "7 – 14 december", "sub": "Decathlon & Bever + batterij" }
     ]
@@ -41,10 +41,10 @@
       "phase": "aankomst",
       "phaseLabel": "Aankomst & opstart",
       "tagline": "Relaxt landen, top eten in Miraflores/Barranco & Diamox scoren voor de bergen",
-      "altitudeTip": "<strong>Hoogte &amp; medisch:</strong> Haal op <strong>ma 28 dec</strong> overdag bij <strong>Inkafarma</strong> of <strong>Mifarma</strong> generieke <code>Acetazolamida 250 mg</code> (check de werkzame stof op het doosje — geen Sorojchi Pills) + grote SPF 50 &amp; DEET. Vlieg daarna <strong>ma 28 dec 's avonds</strong> (bijv. LATAM <code>LA2326</code> 19:15→20:45) in 1u30 naar Arequipa.",
+      "altitudeTip": "<strong>Hoogte &amp; medisch:</strong> Haal op <strong>ma 28 dec</strong> 's ochtends bij <strong>Inkafarma</strong> of <strong>Mifarma</strong> generieke <code>Acetazolamida 250 mg</code> (check de werkzame stof op het doosje — geen Sorojchi Pills) + grote SPF 50 &amp; DEET. Daarna om <strong>16:55</strong> direct naar Arequipa met <strong>LATAM <code>LA2115</code> (geboekt ✅)</strong>!",
       "days": [
         { "d": "zo 27 dec", "t": "Landing om 18:10 → transfer naar Miraflores/Barranco → avond chillen &amp; makkelijk diner (bijv. Tanta of Osaka)." },
-        { "d": "ma 28 dec", "t": "Dagje stad: wandelen langs de kliffen (Malecón), Barranco, ceviche-lunch bij La Mar (rond 12:00!) + Acetazolamida, SPF 50 &amp; DEET halen → rond 15:30–16:00 naar vliegveld voor avondvlucht LIM → AQP!" }
+        { "d": "ma 28 dec", "t": "Ochtend: Malecón-wandeling, Acetazolamida + SPF/DEET halen &amp; S/ 400 pinnen + snelle ceviche-lunch (12:00 La Mar / Punto Azul) → 13:30 naar vliegveld → <strong>LA2115 (16:55→18:25)</strong>!" }
       ],
       "activities": [
         { "name": "Malecón de Miraflores &amp; Parque del Amor", "tag": "Wandelen", "desc": "Luchtige klifwandeling boven de Stille Oceaan met paragliders en uitzicht op zee. Heerlijk om de vlucht uit de benen te lopen.", "tip": "Perfect begin van ma 28 dec met een koffie to-go." },
@@ -75,7 +75,7 @@
       "tagline": "De Witte Stad aan de voet van vulkaan El Misti — rustig wennen én Oud &amp; Nieuw vieren!",
       "altitudeTip": "<strong>Acclimatisatie-aanpak (2.300 m):</strong> Perfect eerste plateau! Drink 3L water/dag en doe de eerste dag rustig aan. Groot voordeel: op 2.300 m kun je met <strong>Oud &amp; Nieuw (31 dec)</strong> ontspannen feesten zonder hoogteziekte, en op 1 jan uitslapen vóór de sprong naar Colca. <em>Tip:</em> laat op 30/31 dec je was doen bij een lavandería (~S/ 5–8/kg) voor onze 12 kg-strategie!",
       "days": [
-        { "d": "ma 28 dec", "t": "Avondvlucht vanuit Lima (bijv. 19:15→20:45) → inchecken en rustig slapen op 2.300 m." },
+        { "d": "ma 28 dec", "t": "Vlucht LATAM LA2115 (16:55→18:25, geboekt ✅) → ~19:00 in het hotel, rustig eten &amp; op tijd slapen op 2.300 m." },
         { "d": "di 29 dec", "t": "Rustig wakker worden &amp; wennen: Plaza de Armas, San Lázaro, vroege lunch." },
         { "d": "wo 30 dec", "t": "Monasterio de Santa Catalina, Museo Santuarios Andinos (ijsmummie Juanita), was inleveren + uitgebreide lunch in een picantería." },
         { "d": "do 31 dec", "t": "Mirador de Yanahuara (+ queso helado) of halve dag Ruta del Sillar → 's avonds Oud &amp; Nieuw-diner + vuurwerk bij Plaza de Armas!" },
@@ -242,7 +242,7 @@
         "transportFromPrev": "start",
         "lat": -12.1211,
         "lng": -77.0297,
-        "notes": "zo 27 dec aankomst ~18:10, avond chillen (1 nacht Lima). ma 28 dec: Miraflores/Barranco + Acetazolamida 250 mg, SPF 50 & DEET halen bij Inkafarma/Mifarma → avondvlucht naar Arequipa (bijv. LATAM LA2326 19:15→20:45)."
+        "notes": "zo 27 dec aankomst ~18:10, avond chillen (1 nacht Lima). ma 28 dec: ochtend Miraflores + Acetazolamida 250 mg, SPF 50 & DEET halen + S/ 400 pinnen → 13:30 naar vliegveld voor LATAM LA2115 (16:55→18:25, geboekt!)."
       },
       {
         "id": "arequipa",
@@ -924,15 +924,9 @@
     }
   },
   "flights": {
-    "checkedDate": "4 dec 2026",
+    "checkedDate": "5 dec 2026",
     "limToAqp": [
-      { "when": "19:15 → 20:45", "flight": "LATAM LA2326", "badge": "🏆 Topkeuze", "badgeTone": "green", "highlight": true, "p1": "€83", "p2": "€165", "note": "Goedkoopst én beste tijd! Rond 15:30–16:00 naar vliegveld, rond 21:30 in Arequipa-hotel." },
-      { "when": "16:05 → 17:35", "flight": "LATAM LA2330", "p1": "€93", "p2": "€185", "note": "Krapper overdag (~12:45 al naar vliegveld in Lima)." },
-      { "when": "18:50 → 20:20", "flight": "JetSMART JA7009", "badge": "Excl. carry-on", "badgeTone": "red", "p1": "€70", "p2": "€190", "note": "2e stoel duurder + overhead bag kost extra (max 10 kg)." },
-      { "when": "16:55 → 18:25", "flight": "LATAM LA2115", "p1": "€100", "p2": "€200", "note": "Middagvertrek (~13:30 naar vliegveld)." },
-      { "when": "18:40 → 20:10", "flight": "LATAM LA2117", "p1": "€104", "p2": "€207", "note": "Prima tijd, €42 duurder dan LA2326." },
-      { "when": "19:50 → 21:20", "flight": "LATAM LA2319", "p1": "€111", "p2": "€222", "note": "Laatste LATAM-vlucht, €57 duurder." },
-      { "when": "19:15 → 20:55", "flight": "SKY Airline H25115", "p1": "—", "p2": "check site", "note": "Carry-on max 10 kg (vs. 12 kg bij LATAM/KLM) & excl. in Zero-tarief." }
+      { "when": "16:55 → 18:25", "flight": "LATAM LA2115", "badge": "✅ Geboekt!", "badgeTone": "green", "highlight": true, "p1": "€137", "p2": "€275", "note": "Geboekt! ~13:30 vertrekken uit Miraflores/Barranco → ~19:00 in het hotel in Arequipa, rustig eten & op tijd slapen op 2.300 m." }
     ],
     "aqpToCuz": [
       { "when": "ma 4 jan — 14:00 → 15:00", "flight": "LATAM LA2321", "badge": "🏆 Meest relaxt", "badgeTone": "green", "highlight": true, "p1": "€65", "p2": "€130", "note": "Zo 3 jan middag terug naar Arequipa (1 nacht) → ma 4 jan rustig ontbijten → 15:00 in Cusco (nog 1,5 dag vóór briefing di 5 jan 19:00)." },
