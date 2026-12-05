@@ -551,13 +551,15 @@
       "defaultCheckin": "2026-12-28",
       "checkout": "2027-01-02",
       "dateOptions": [
-        { "id": "aqp-5n", "label": "ma 28 dec – za 2 jan (5 nachten NYE)", "short": "28 dec – 2 jan", "checkin": "2026-12-28", "checkout": "2027-01-02", "googleDates": "December 28 2026 to January 2 2027" },
-        { "id": "aqp-1n", "label": "zo 3 – ma 4 jan (1 terugkom-nacht na Colca)", "short": "3–4 jan", "checkin": "2027-01-03", "checkout": "2027-01-04", "googleDates": "January 3 2027 to January 4 2027" }
+        { "id": "aqp-3n", "label": "ma 28 – do 31 dec (3 nachten vóór NYE)", "short": "28–31 dec", "checkin": "2026-12-28", "checkout": "2026-12-31", "googleDates": "December 28 2026 to December 31 2026" },
+        { "id": "aqp-1jan", "label": "vr 1 – za 2 jan (1 nacht bijkomen)", "short": "1–2 jan", "checkin": "2027-01-01", "checkout": "2027-01-02", "googleDates": "January 1 2027 to January 2 2027" },
+        { "id": "aqp-5n", "label": "ma 28 dec – za 2 jan (hele 5 nachten)", "short": "28 dec – 2 jan", "checkin": "2026-12-28", "checkout": "2027-01-02", "googleDates": "December 28 2026 to January 2 2027" },
+        { "id": "aqp-1n", "label": "zo 3 – ma 4 jan (terugkom-nacht na Colca)", "short": "3–4 jan", "checkin": "2027-01-03", "checkout": "2027-01-04", "googleDates": "January 3 2027 to January 4 2027" }
       ],
       "tips": [
+        "<strong>✅ Oud &amp; Nieuw-nacht (do 31 dec – vr 1 jan) geboekt!</strong> We slapen met NYE in <strong>Viajero Arequipa Hostel</strong> (Calle Jerusalén 317, 2 blokken van Plaza de Armas). Nog open: <strong>28–31 dec (3 nachten)</strong> en <strong>1–2 jan (1 nacht)</strong>!",
         "<strong>Geen 18% btw (IGV):</strong> als buitenlandse toerist (&lt;60 dagen in Peru) betaal je op vertoon van je paspoort géén 18% btw over hotelovernachtingen.",
-        "<strong>Data vast:</strong> we vliegen op <strong>ma 28 dec 's avonds</strong> naar Arequipa → standaard staan de links op <strong>28 dec – 2 jan (5 nachten)</strong>. Klik op de 2e knop voor de terugkom-nacht op <strong>zo 3 – ma 4 jan</strong>!",
-        "<strong>Check 31 december:</strong> let bij de grotere hotels even op of er een optioneel of verplicht Oud &amp; Nieuw-galadiner bij zit."
+        "<strong>Check 31 december:</strong> let bij eventueel omboeken op of er een verplicht Oud &amp; Nieuw-galadiner bij zit."
       ],
       "items": [
         {
