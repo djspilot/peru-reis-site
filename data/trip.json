@@ -441,9 +441,124 @@
     ]
   },
   "hotels": {
+    "lima": {
+      "tabLabel": "Lima (27–28 dec)",
+      "title": "🏨 Hotels in Lima (Miraflores & Barranco)",
+      "subtitle": "1 nacht na landing op zo 27 dec (18:10) — rustig slapen, overdag stad + Inkafarma (Acetazolamida, SPF, DEET) en 's avonds vliegen naar Arequipa.",
+      "bookingLocation": "Miraflores, Lima, Peru",
+      "googleBase": "hotels in Miraflores Barranco Lima",
+      "dateOptions": [
+        { "id": "lima-1", "label": "zo 27 – ma 28 dec (1 nacht)", "short": "27–28 dec", "checkin": "2026-12-27", "checkout": "2026-12-28", "googleDates": "December 27 2026 to December 28 2026" }
+      ],
+      "tips": [
+        "<strong>Geen 18% btw (IGV):</strong> op vertoon van je paspoort bij check-in vervalt de 18% Peruaanse btw.",
+        "<strong>Locatie-tip:</strong> Miraflores (vlak bij La Mar &amp; Inkafarma) of Barranco (bohemien &amp; Isolina) — allebei veilig, loopbaar en ~1–1,5 uur van het nieuwe Jorge Chávez Airport.",
+        "<strong>Bagage op ma 28 dec:</strong> na check-out kun je je 40L backpack gratis bij de receptie laten staan tot je rond 15:30–16:00 richting het vliegveld vertrekt!"
+      ],
+      "items": [
+        {
+          "name": "Casa Republica Barranco",
+          "badge": "⭐ Sfeer & prijs-kwaliteit",
+          "featured": true,
+          "location": "Barranco • Incl. ontbijt & fietsen",
+          "price": "~$130–250 / nacht",
+          "bestFor": "Bohemien sfeer & karakter",
+          "desc": "Prachtig gerestaureerd koloniaal boetiek-herenhuis in kunstzinnig Barranco met fijne binnentuin, gratis ontbijt en gratis fietsen.",
+          "pros": [
+            "Veel karakter zonder de hoofdprijs van Hotel B",
+            "Top ontbijt & gratis fietsen naar de Malecón",
+            "Op loopafstand van Isolina & Puente de los Suspiros"
+          ],
+          "cons": [
+            "Iets verder van La Mar (10–15 min Uber naar Miraflores)",
+            "Barranco kan richting vliegveld 10–15 min extra spits kosten"
+          ],
+          "topPro": "Authentiek Barranco-herenhuis met top prijs-kwaliteit",
+          "topCon": "10–15 min extra reistijd richting luchthaven",
+          "query": "Casa Republica Barranco Boutique Hotel Lima"
+        },
+        {
+          "name": "Tierra Viva Miraflores Larco",
+          "badge": "💸 Slim & zorgeloos",
+          "featured": true,
+          "location": "Av. Larco, Miraflores • Incl. buffet",
+          "price": "~$110–180 / nacht",
+          "bestFor": "Praktische 1e nacht & loopafstand",
+          "desc": "Hooggewaardeerd (~9.1) modern boetiekhotel pal aan Av. Larco: stille kamers, top bedden, uitgebreid ontbijt en Inkafarma om de hoek.",
+          "pros": [
+            "Superbetrouwbaar & stil na een lange KLM-vlucht",
+            "Inkafarma, Malecón & Larcomar direct om de hoek",
+            "Uitgebreid ontbijtbuffet inbegrepen"
+          ],
+          "cons": [
+            "Zakelijker/moderner dan een koloniaal Barranco-pand",
+            "Geen zwembad of groot dakterras"
+          ],
+          "topPro": "9.1 reviews, stil, ontbijt & alles direct om de hoek",
+          "topCon": "Minder romantisch/uniek dan Barranco-boutiques",
+          "query": "Tierra Viva Miraflores Larco Lima"
+        },
+        {
+          "name": "Souma Hotel, Vignette Collection by IHG",
+          "badge": "🌊 5★ Design & rooftop",
+          "featured": false,
+          "location": "Miraflores (aan Malecón-kliffen)",
+          "price": "~$140–300 / nacht",
+          "bestFor": "Modern comfort & oceaanuitzicht",
+          "desc": "Strak 5-sterren lifestyle-hotel aan de kliffen van Miraflores met rooftop pool, 27 Tapas-restaurant en frisse, moderne kamers.",
+          "pros": [
+            "Rooftop pool & uitzicht op de Stille Oceaan",
+            "Lopend naar La Mar en de klifwandeling",
+            "Heel modern, fris en duurzaam (plasticvrij)"
+          ],
+          "cons": [
+            "Kamers met zeezicht zitten aan de bovenkant van de prijsrange",
+            "Voor slechts 1 nacht benut je niet alle 5★-faciliteiten"
+          ],
+          "topPro": "Modern 5★ aan de kliffen met rooftop pool",
+          "topCon": "Prijziger voor een korte 1-nacht stop",
+          "query": "Souma Hotel Vignette Collection Miraflores Lima"
+        },
+        {
+          "name": "Villa Barranco by Ananay Hotels",
+          "badge": "✨ Intiem & romantisch",
+          "featured": false,
+          "location": "Barranco (rustige straat) • 8 kamers",
+          "price": "~$280–380 / nacht",
+          "bestFor": "Luxe, kleinschalige start",
+          "desc": "Schitterend gerestaureerde 1920s villa met slechts 8 kamers, een knusse bibliotheek en heerlijk ontbijt op het dakterras.",
+          "pros": [
+            "Extreem hoge reviews (~9.3) & superpersoonlijke service",
+            "Rustige straat maar lopend naar de kliffen en Barranco",
+            "Prachtig dakterras-ontbijt op je eerste ochtend"
+          ],
+          "cons": [
+            "Duurste optie in deze shortlist ($280–380/nacht)",
+            "Slechts 8 kamers → snel vol rond de feestdagen"
+          ],
+          "topPro": "9.3 reviews, intieme 1920s villa & dakterras-ontbijt",
+          "topCon": "Hoogste prijs & vaak snel vol",
+          "query": "Villa Barranco by Ananay Hotels Lima"
+        }
+      ]
+    },
     "arequipa": {
+      "tabLabel": "Arequipa (28 dec–2 jan)",
+      "title": "🏨 Hotels in Arequipa (Oud & Nieuw)",
+      "subtitle": "Onze 6 beste opties in het historisch centrum van Arequipa (2.300 m) — met foto, eerlijke voor- en nadelen per hotel en directe live beschikbaarheidscheck.",
+      "bookingLocation": "Arequipa, Peru",
+      "googleBase": "hotels in Arequipa",
       "defaultCheckin": "2026-12-28",
       "checkout": "2027-01-02",
+      "dateOptions": [
+        { "id": "aqp-5n", "label": "ma 28 dec – za 2 jan (5 nachten NYE)", "short": "28 dec – 2 jan", "checkin": "2026-12-28", "checkout": "2027-01-02", "googleDates": "December 28 2026 to January 2 2027" },
+        { "id": "aqp-1n", "label": "zo 3 – ma 4 jan (1 terugkom-nacht na Colca)", "short": "3–4 jan", "checkin": "2027-01-03", "checkout": "2027-01-04", "googleDates": "January 3 2027 to January 4 2027" }
+      ],
+      "tips": [
+        "<strong>Geen 18% btw (IGV):</strong> als buitenlandse toerist (&lt;60 dagen in Peru) betaal je op vertoon van je paspoort géén 18% btw over hotelovernachtingen.",
+        "<strong>Data vast:</strong> we vliegen op <strong>ma 28 dec 's avonds</strong> naar Arequipa → standaard staan de links op <strong>28 dec – 2 jan (5 nachten)</strong>. Klik op de 2e knop voor de terugkom-nacht op <strong>zo 3 – ma 4 jan</strong>!",
+        "<strong>Check 31 december:</strong> let bij de grotere hotels even op of er een optioneel of verplicht Oud &amp; Nieuw-galadiner bij zit."
+      ],
       "items": [
         {
           "name": "Katari Hotel at Plaza de Armas",
@@ -584,6 +699,228 @@
           "query": "Casa Andina Select Arequipa Plaza"
         }
       ]
+    },
+    "colca": {
+      "tabLabel": "Colca Canyon (2–3 jan)",
+      "title": "🏨 Lodges in Colca Canyon (Yanque & Coporaque)",
+      "subtitle": "1 nacht op za 2 – zo 3 jan (~3.420 m) — bewust in Yanque/Coporaque (ruim 200 m lager en veel sfeervoller dan Chivay!).",
+      "bookingLocation": "Yanque, Peru",
+      "googleBase": "hotels in Yanque Colca Canyon",
+      "dateOptions": [
+        { "id": "colca-1n", "label": "za 2 – zo 3 jan (1 nacht Colca)", "short": "2–3 jan", "checkin": "2027-01-02", "checkout": "2027-01-03", "googleDates": "January 2 2027 to January 3 2027" }
+      ],
+      "tips": [
+        "<strong>Regel je privé-vervoer via je lodge!</strong> Zowel <em>Colca Lodge</em> als <em>Killawasi</em> regelen makkelijk een 2-daagse privé-chauffeur vanuit Arequipa (~$250–350 totaal voor de auto) langs Patapampa &amp; Cruz del Cóndor — zie <a href='../voorbereiding/#vluchten' style='color:var(--primary);'>Inpakken &amp; Regelen → Vluchten &amp; Colca</a>.",
+        "<strong>Neem contant soles mee:</strong> Boleto Turístico del Colca kost <strong>S/ 70 p.p. cash</strong> (pinnen in Arequipa uiterlijk 31 dec i.v.m. 1 jan feestdag!).",
+        "<strong>Geen centrale verwarming op 3.420 m:</strong> 's avonds koelt het flink af — neem een warm laagje &amp; zwemkleding mee voor de warmwaterbronnen."
+      ],
+      "items": [
+        {
+          "name": "Colca Lodge Spa & Hot Springs",
+          "badge": "⭐ Eigen warmwaterbronnen",
+          "featured": true,
+          "location": "Aan de Colca-rivier (Coporaque/Yanque)",
+          "price": "~$140–250 / nacht",
+          "bestFor": "Thermale baden & natuurbeleving",
+          "desc": "Iconische eco-lodge direct aan de rivier met eigen natuurlijk verwarmde thermale baden in de rotsen, alpaca-ranch en een heerlijk restaurant.",
+          "pros": [
+            "Eigen privé-warmwaterbronnen direct bij je kamer inbegrepen!",
+            "Prachtige ligging in de natuur + goed eigen restaurant",
+            "Regelt naadloos privé-transfers vanuit Arequipa"
+          ],
+          "cons": [
+            "Ligt afgelegen buiten het dorp (openbare bus stopt er niet)",
+            "Kan bij check-in soms levendig zijn met kleine groepen"
+          ],
+          "topPro": "Eigen hete bronnen aan de rivier (onvergetelijk op 3.420 m!)",
+          "topCon": "Afgelegen — privétransfer of taxi vanuit Yanque nodig",
+          "query": "Colca Lodge Spa Hot Springs Yanque Peru"
+        },
+        {
+          "name": "Killawasi Lodge",
+          "badge": "⭐ 9.4+ • Prijs-kwaliteit",
+          "featured": true,
+          "location": "Yanque dorp • Bloementuin & vallei-zicht",
+          "price": "~$90–150 / nacht",
+          "bestFor": "Rust, gastvrijheid & warmte",
+          "desc": "Intieme, door een familie gerunde eco-lodge in Yanque met bloemrijke tuinen, superpersoonlijke service en suites met vloerverwarming.",
+          "pros": [
+            "Extreem hoge reviews (9.4+) & enorm warme gastvrijheid",
+            "Vloerverwarming in suites & heerlijk ontbijt",
+            "Regelt zelf privé-chauffeur Arequipa ↔ Colca + Cruz del Cóndor"
+          ],
+          "cons": [
+            "Geen eigen thermale baden (Chacapi-bronnen op 10 min rijden)",
+            "Kleinschalig — beperkt aantal kamers"
+          ],
+          "topPro": "9.4+ reviews, knus familiehotel & scherpe prijs",
+          "topCon": "Warmwaterbronnen liggen 10 min buiten de lodge",
+          "query": "Killawasi Lodge Yanque Colca Canyon"
+        },
+        {
+          "name": "Tradición Colca",
+          "badge": "🔭 Budget & sterrenwacht",
+          "featured": false,
+          "location": "Yanque / Coporaque",
+          "price": "~$70–130 / nacht",
+          "bestFor": "Budget-slim & sterrenkijken",
+          "desc": "Rustiek, gastvrij landhuis met eigen observatorium en telescoop voor avondlijke sterrenkijksessies in de heldere Andeslucht.",
+          "pros": [
+            "Scherpste prijs van de 4 lodges",
+            "Unieke sterrenwacht-sessies met gids en telescoop",
+            "Rustige, authentieke sfeer"
+          ],
+          "cons": [
+            "Kamers kunnen 's nachts koud zijn (verwarming beperkt)",
+            "Iets gedateerder dan Killawasi en Colca Lodge"
+          ],
+          "topPro": "Betaalbaar + eigen sterrenwacht met telescoop",
+          "topCon": "Koudere kamers 's nachts & eenvoudiger",
+          "query": "Tradicion Colca Yanque Peru"
+        },
+        {
+          "name": "Las Casitas, A Belmond Hotel",
+          "badge": "💎 Ultra-luxe",
+          "featured": false,
+          "location": "Yanque • 20 privé-casita's",
+          "price": "~$700+ / nacht",
+          "bestFor": "Bucketlist ultra-luxe",
+          "desc": "Exclusief 5-sterren toevluchtsoord met 20 losse casita's met eigen verwarmd dompelbad, open haard, alpaca's en biologische keuken.",
+          "pros": [
+            "Totale privacy, eigen dompelbad & open haard",
+            "Topgastronomie uit eigen biologische tuin"
+          ],
+          "cons": [
+            "Extreem hoog prijskaartje ($700–1.200/nacht)"
+          ],
+          "topPro": "Absolute wereldtop qua luxe & privacy",
+          "topCon": "Zeer stevige prijs",
+          "query": "Las Casitas Belmond Colca Canyon"
+        }
+      ]
+    },
+    "cusco": {
+      "tabLabel": "Cusco (4–6 & 10–12 jan)",
+      "title": "🏨 Hotels in Cusco (wijk San Blas)",
+      "subtitle": "2 nachten vóór de Salkantay-trek (4–6 jan) + min. 2 nachten ná Machu Picchu (vanaf zo 10 jan). Alle 5 bieden gratis, veilige bagage-opslag tijdens de trek!",
+      "bookingLocation": "San Blas, Cusco, Peru",
+      "googleBase": "hotels in San Blas Cusco",
+      "dateOptions": [
+        { "id": "cuz-pre", "label": "ma 4 – wo 6 jan (2 nachten vóór trek)", "short": "4–6 jan", "checkin": "2027-01-04", "checkout": "2027-01-06", "googleDates": "January 4 2027 to January 6 2027" },
+        { "id": "cuz-post", "label": "zo 10 – di 12 jan (2 nachten ná trek)", "short": "10–12 jan", "checkin": "2027-01-10", "checkout": "2027-01-12", "googleDates": "January 10 2027 to January 12 2027" }
+      ],
+      "tips": [
+        "<strong>Kies hetzelfde hotel voor 4–6 jan én vanaf 10 jan:</strong> dan blijft je overtollige tas gratis en veilig in hun bagageruimte staan tijdens de 5-daagse Salkantay-trek (6–10 jan)!",
+        "<strong>Hotelnaam doorgeven voor pick-up:</strong> zodra geboekt, stuur de hotelnaam door aan Machu Picchu Team voor de vroege pick-up op <strong>wo 6 jan (04:30–05:00)</strong>.",
+        "<strong>San Blas-tip op 3.400 m:</strong> San Blas ligt heuvelopwaarts van Plaza de Armas — neem vanaf Cusco Airport een taxi tot de deur zodat je niet met tassen hoeft te klimmen."
+      ],
+      "items": [
+        {
+          "name": "Antigua Casona San Blas",
+          "badge": "⭐ Topkeuze • Zuurstof",
+          "featured": true,
+          "location": "San Blas • Michelin Guide • Gratis bagage-opslag",
+          "price": "~$150–180 / nacht",
+          "bestFor": "Hoogtecomfort & topsfeer",
+          "desc": "Schitterend koloniaal herenhuis rond een binnenplaats met vuurkorf, fantastisch ontbijt én zuurstofverrijkte kamers tegen hoogteziekte.",
+          "pros": [
+            "Zuurstofverrijkte kamers = top slapen op 3.400 m!",
+            "Michelin-geprezen service, vuurkorf & top ontbijt",
+            "Zeer ervaren met gratis bagage-opslag voor trekkers"
+          ],
+          "cons": [
+            "Hoogste prijs in de Cusco-shortlist (~$150–180)",
+            "Snel volgeboekt — vroeg checken loont"
+          ],
+          "topPro": "Zuurstofkamers, vuurkorf & Michelin-niveau service",
+          "topCon": "Prijziger dan de mid-range opties",
+          "query": "Antigua Casona San Blas Cusco"
+        },
+        {
+          "name": "Tierra Viva Cusco San Blas",
+          "badge": "💸 Beste prijs-kwaliteit",
+          "featured": true,
+          "location": "Rand van San Blas (vlak bij plein) • Gratis opslag",
+          "price": "~$65–110 / nacht",
+          "bestFor": "Zorgeloos, schoon & makkelijk voor pick-up",
+          "desc": "Geliefde Peruaanse boetiekketen met moderne, brandschone kamers, 24-uurs gratis cocathee/koffie en ideale ligging voor de 04:30 pick-up.",
+          "pros": [
+            "Uitstekende prijs-kwaliteit (~$65–110) & brandschoon",
+            "24u gratis warme cocathee & stevig ontbijt",
+            "Makkelijk bereikbaar voor vroege trek-pick-up (04:30)"
+          ],
+          "cons": [
+            "Minder historische koloniale wow-factor dan Antigua Casona",
+            "Sommige kamers aan binnenzijde zijn compacter"
+          ],
+          "topPro": "Scherpe prijs, superbetrouwbaar & top voor 04:30 pick-up",
+          "topCon": "Minder uniek/romantisch dan koloniale casona's",
+          "query": "Tierra Viva Cusco San Blas"
+        },
+        {
+          "name": "Illa Hotel",
+          "badge": "🏛️ Originele Incamuren",
+          "featured": false,
+          "location": "Rustig straatje San Blas • Gratis opslag",
+          "price": "~$75–95 / nacht",
+          "bestFor": "Rust, authenticiteit & kleinschaligheid",
+          "desc": "Sfeervol kleinschalig familiehotel gebouwd met echte Incamuren, lokale kunst en een rustige binnentuin midden in San Blas.",
+          "pros": [
+            "Echte Incamuren & superrustig slapen",
+            "Heel scherp geprijsd (~$75–95) voor deze kwaliteit",
+            "Gratis & veilige bagage-opslag tijdens Salkantay"
+          ],
+          "cons": [
+            "Steile keienstraatjes omhoog (taxi bij aankomst nemen)",
+            "Kleinschalig — weinig kamers"
+          ],
+          "topPro": "Originele Incamuren & top prijs-kwaliteit",
+          "topCon": "Steile klim te voet vanuit het centrum",
+          "query": "Illa Hotel Cusco San Blas"
+        },
+        {
+          "name": "Casa San Blas Boutique Hotel",
+          "badge": "🧶 Warm & Andes-stijl",
+          "featured": false,
+          "location": "Hartje San Blas • 18 unieke kamers",
+          "price": "~$90–140 / nacht",
+          "bestFor": "Persoonlijke warmte & cultuur",
+          "desc": "Knus boetiekhotel met 18 individueel ingerichte kamers vol Andes-textiel, heerlijke warme douche en warme kruiken op koude avonden.",
+          "pros": [
+            "Warm, persoonlijk familiegevoel & prachtig Andes-textiel",
+            "Fijne douche & heerlijk na 5 dagen wandelen",
+            "Gratis bagage-opslag voor terugkerende gasten"
+          ],
+          "cons": [
+            "Geen lift & paar trappen op 3.400 m",
+            "Kleiner ontbijt dan grotere hotels"
+          ],
+          "topPro": "Warme, authentieke sfeer & persoonlijke service",
+          "topCon": "Geen lift & compacter ontbijt",
+          "query": "Casa San Blas Boutique Hotel Cusco"
+        },
+        {
+          "name": "El Retablo (by Tierra Viva)",
+          "badge": "🎨 Kunstzinnig & kleurrijk",
+          "featured": false,
+          "location": "Rand van San Blas • Incl. ontbijt",
+          "price": "~$130–160 / nacht",
+          "bestFor": "Uniek design & fotogeniek",
+          "desc": "Vrolijk, handbeschilderd boetiekhotel geïnspireerd op traditionele Cusco-kunstenaars (retablos), met goede bedden en gratis bagage-opslag.",
+          "pros": [
+            "Uniek, kleurrijk design & top ontbijt",
+            "Rustige maar centrale ligging aan rand van San Blas",
+            "Zekerheid van de Tierra Viva-service + gratis bagage-opslag"
+          ],
+          "cons": [
+            "Duurder dan zusterhotel Tierra Viva San Blas",
+            "Kleurrijke stijl moet je smaak zijn"
+          ],
+          "topPro": "Heel origineel boetiekdesign + Tierra Viva-kwaliteit",
+          "topCon": "Steviger geprijsd (~$130–160)",
+          "query": "El Retablo Cusco"
+        }
+      ]
     }
   },
   "flights": {
@@ -602,6 +939,11 @@
       { "when": "ma 4 jan — 07:30 → 08:30", "flight": "LATAM LA2324", "badge": "Goedkoopst", "badgeTone": "amber", "p1": "€61", "p2": "€121", "note": "Hele maandag in Cusco, maar vroeg op (~05:30 naar vliegveld Arequipa)." },
       { "when": "ma 4 jan — 18:10 → 19:10", "flight": "LATAM LA2329", "p1": "€86", "p2": "€172", "note": "Duurder en pas 's avonds aankomst in Cusco." },
       { "when": "Alt.: zo 3 jan — 18:10 → 19:10", "flight": "LATAM LA2329", "p1": "€65", "p2": "€130", "note": "Scheelt 1 nacht Arequipa, maar krap (vertrek Colca ~11:30 → ~15:30 AQP; weinig marge bij regen/file op de pas)." }
+    ],
+    "colcaTransfer": [
+      { "option": "Privé-chauffeur via Yanque-lodge (Colca Lodge / Killawasi)", "badge": "🏆 Beste keus", "badgeTone": "green", "highlight": true, "cost": "~$250–350 totaal (auto 2p)", "returnTime": "Zelf te bepalen (~14:30–16:00)", "note": "Deur-tot-deur vanuit Arequipa langs Patapampa (4.910 m) & vroeg bij Cruz del Cóndor vóór de drukke bussen. Direct via je Yanque-lodge te boeken!" },
+      { "option": "Standaard 2D/1N groepstour (minibus)", "cost": "~$160–300 totaal ($80–150 p.p.)", "returnTime": "~17:00 – 17:30", "note": "Incl. gids & simpel hotel, maar meestal in Chivay (3.635 m) i.p.v. Yanque en vaste groepsstops." },
+      { "option": "Lokale bus (Andalucía / Trasandino)", "cost": "~€30–40 totaal + taxi's", "returnTime": "Volgens dienstregeling", "note": "Goedkoopste optie vanaf Terminal Terrestre naar Chivay/Yanque; zelf taxi's regelen naar Colca Lodge & Cruz del Cóndor." }
     ]
   },
   "packing": {

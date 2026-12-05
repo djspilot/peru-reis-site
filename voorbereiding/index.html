@@ -614,7 +614,7 @@
       </a>
       <nav class="nav">
         <a href="../">✨ Reisgids &amp; Tijdlijn</a>
-        <a href="../hotels/">🏨 Hotels Arequipa</a>
+        <a href="../hotels/">🏨 Hotels Deel 1</a>
         <a href="./" class="active">🎒 Inpakken &amp; Regelen</a>
         <a href="../kaart/">🗺️ Interactieve Kaart</a>
         <button id="themeBtn" type="button">☀️ Licht</button>
@@ -822,6 +822,29 @@
           <a class="btn-link primary" href="https://www.google.com/travel/flights?q=Flights+to+CUZ+from+AQP+on+2027-01-04+oneway+2+adults&curr=EUR" target="_blank" rel="noopener">🔎 Google Flights (4 jan, 2p)</a>
           <a class="btn-link" href="https://www.latamairlines.com" target="_blank" rel="noopener">✈️ LATAM Peru</a>
         </div>
+      </div>
+
+      <div class="box">
+        <h2 class="sec-title">🚐 Colca Canyon 2-daagse (za 2 – zo 3 jan) — Arequipa ↔ Yanque</h2>
+        <p class="lead">
+          Omdat we in <strong>Yanque (~3.420 m)</strong> willen slapen (bijv. <em>Colca Lodge</em> of <em>Killawasi</em>) en op <strong>ma 4 jan</strong> naar Cusco vliegen, werkt een <strong>privé-chauffeur via je lodge</strong> veel fijner dan een standaard groepstour naar Chivay:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Optie</th>
+                <th>Richtprijs (2 pers.)</th>
+                <th>Terug in AQP (zo 3 jan)</th>
+                <th>Voor- &amp; nadelen</th>
+              </tr>
+            </thead>
+            <tbody id="colcaTransferBody"></tbody>
+          </table>
+        </div>
+        <p class="lead" style="margin: 10px 0 0;">
+          <strong>Cash meenemen (voor elke optie):</strong> <strong>Boleto Turístico del Colca = S/ 70 p.p. contant</strong> + evt. warmwaterbronnen ~S/ 15 p.p. (gratis bij Colca Lodge). Pin uiterlijk 31 dec in Arequipa i.v.m. 1 jan feestdag!
+        </p>
       </div>
 
       <div class="callout">
@@ -1121,6 +1144,14 @@
         }
         renderFlightRows("limAqpBody", data.flights?.limToAqp);
         renderFlightRows("aqpCuzBody", data.flights?.aqpToCuz);
+        document.getElementById("colcaTransferBody").innerHTML = (data.flights?.colcaTransfer || []).map((c) => `
+          <tr class="${c.highlight ? "highlight-row" : ""}">
+            <td>${c.highlight ? `<strong>${c.option}</strong>` : c.option} ${c.badge ? `<span class="badge ${c.badgeTone || "green"}">${c.badge}</span>` : ""}</td>
+            <td>${c.cost}</td>
+            <td>${c.returnTime}</td>
+            <td>${c.note}</td>
+          </tr>
+        `).join("");
         LIMIT_GRAMS = data.packing?.limitGrams || 12000;
         PACK_ITEMS = data.packing?.items || [];
         renderPack();

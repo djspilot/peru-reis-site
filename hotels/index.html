@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arequipa Hotels (Oud &amp; Nieuw) — Peru Reisgids</title>
+  <title>Hotels Deel 1 (Lima, Arequipa, Colca &amp; Cusco) — Peru Reisgids</title>
   <style>
     :root {
       --bg: #131312;
@@ -268,6 +268,66 @@
       backdrop-filter: blur(6px);
     }
 
+    .card-top-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px 0;
+    }
+
+    .strip-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--sec);
+      border: 1px solid var(--border);
+      color: var(--fg);
+    }
+
+    .strip-badge.star {
+      background: color-mix(in srgb, var(--primary) 18%, transparent);
+      border-color: color-mix(in srgb, var(--primary) 50%, transparent);
+      color: var(--primary);
+    }
+
+    .strip-price {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--fg);
+    }
+
+    .city-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .city-tab {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--sec);
+      color: var(--fg);
+      cursor: pointer;
+    }
+
+    .city-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .city-tab:hover:not(.active) {
+      border-color: var(--primary);
+    }
+
     .hotel-body {
       padding: 15px 16px 16px;
       display: flex;
@@ -421,7 +481,7 @@
       </a>
       <nav class="nav">
         <a href="../">✨ Reisgids &amp; Tijdlijn</a>
-        <a href="./" class="active">🏨 Hotels Arequipa</a>
+        <a href="./" class="active">🏨 Hotels Deel 1</a>
         <a href="../voorbereiding/">🎒 Inpakken &amp; Regelen</a>
         <a href="../kaart/">🗺️ Interactieve Kaart</a>
         <button id="themeBtn" type="button">☀️ Licht</button>
@@ -431,16 +491,12 @@
 
   <main class="container">
     <section class="box">
-      <h1 class="hero-title">🏨 Hotels in Arequipa (Oud &amp; Nieuw)</h1>
-      <p class="hero-sub">
-        Onze 6 beste opties in het historisch centrum van Arequipa (2.300 m) — met foto, eerlijke voor- en nadelen per hotel en directe live beschikbaarheidscheck.
-      </p>
+      <div class="city-tabs" id="cityTabs"></div>
+      <h1 class="hero-title" id="heroTitle">🏨 Hotels Deel 1</h1>
+      <p class="hero-sub" id="heroSub">Laden vanuit data/trip.json...</p>
 
       <div class="date-toggle-bar">
-        <div class="toggle-group">
-          <button class="toggle-btn active" id="btn28" type="button">ma 28 dec – za 2 jan (5 nachten)</button>
-          <button class="toggle-btn" id="btn29" type="button">di 29 dec – za 2 jan (4 nachten)</button>
-        </div>
+        <div class="toggle-group" id="dateToggleGroup"></div>
         <div class="search-links">
           <a id="allBooking" class="ext-btn primary" target="_blank" rel="noopener">🔍 Alle opties Booking.com ↗</a>
           <a id="allGoogle" class="ext-btn" target="_blank" rel="noopener">Google Hotels ↗</a>
@@ -470,47 +526,87 @@
 
     <section class="box">
       <div class="callout">
-        <strong>💡 Slimme boekingstips voor Arequipa rond Oud &amp; Nieuw:</strong>
-        <ul>
-          <li><strong>Geen 18% btw (IGV):</strong> als buitenlandse toerist (&lt;60 dagen in Peru) betaal je op vertoon van je paspoort géén 18% btw over hotelovernachtingen.</li>
-          <li><strong>Data vast:</strong> we vliegen op <strong>ma 28 dec 's avonds</strong> naar Arequipa, dus standaard staan de links op <strong>28 dec – 2 jan (5 nachten)</strong>.</li>
-          <li><strong>Check 31 december:</strong> let bij de grotere hotels even op of er een optioneel of verplicht Oud &amp; Nieuw-galadiner bij zit.</li>
-        </ul>
+        <strong id="tipsTitle">💡 Slimme boekingstips:</strong>
+        <ul id="tipsList"></ul>
       </div>
     </section>
   </main>
 
   <script>
-    let HOTELS = [];
-    let checkin = "2026-12-28";
-    let checkout = "2027-01-02";
+    const CITY_ORDER = ["lima", "arequipa", "colca", "cusco"];
+    let ALL_HOTELS = {};
+    let activeCity = "arequipa";
+    let activeDateIdx = 0;
 
-    function bookingUrl(query) {
-      return `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(query)}&checkin=${checkin}&checkout=${checkout}&group_adults=2&no_rooms=1`;
+    function currentCityObj() {
+      return ALL_HOTELS[activeCity] || ALL_HOTELS.arequipa || null;
     }
 
-    function googleHotelsUrl(query) {
-      const dateStr = checkin === "2026-12-28" ? "December 28 2026 to January 2 2027" : "December 29 2026 to January 2 2027";
-      return `https://www.google.com/travel/hotels?q=${encodeURIComponent(query + " " + dateStr)}`;
+    function currentDateOpt(city) {
+      const opts = city.dateOptions || [];
+      return opts[activeDateIdx] || opts[0];
+    }
+
+    function bookingUrl(query, d) {
+      return `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(query)}&checkin=${d.checkin}&checkout=${d.checkout}&group_adults=2&no_rooms=1`;
+    }
+
+    function googleHotelsUrl(query, d) {
+      return `https://www.google.com/travel/hotels?q=${encodeURIComponent(query + " " + d.googleDates)}`;
     }
 
     function render() {
-      document.getElementById("btn28").classList.toggle("active", checkin === "2026-12-28");
-      document.getElementById("btn29").classList.toggle("active", checkin === "2026-12-29");
+      const city = currentCityObj();
+      if (!city) return;
+      const d = currentDateOpt(city);
+
+      document.getElementById("cityTabs").innerHTML = CITY_ORDER
+        .filter((k) => ALL_HOTELS[k])
+        .map((k) => `<button class="city-tab ${k === activeCity ? "active" : ""}" data-city="${k}" type="button">${ALL_HOTELS[k].tabLabel || k}</button>`)
+        .join("");
+
+      document.querySelectorAll(".city-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCity = btn.dataset.city;
+          activeDateIdx = 0;
+          try { history.replaceState(null, "", "#" + activeCity); } catch (_) {}
+          render();
+        });
+      });
+
+      document.getElementById("heroTitle").textContent = city.title;
+      document.getElementById("heroSub").textContent = city.subtitle;
+
+      document.getElementById("dateToggleGroup").innerHTML = (city.dateOptions || []).map((opt, idx) => `
+        <button class="toggle-btn ${idx === activeDateIdx ? "active" : ""}" data-didx="${idx}" type="button">${opt.label}</button>
+      `).join("");
+
+      document.querySelectorAll("[data-didx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeDateIdx = Number(btn.dataset.didx);
+          render();
+        });
+      });
 
       document.getElementById("allBooking").href =
-        `https://www.booking.com/searchresults.html?ss=Arequipa%2C+Peru&checkin=${checkin}&checkout=${checkout}&group_adults=2&no_rooms=1&nflt=review_score%3D80`;
-      document.getElementById("allGoogle").href = googleHotelsUrl("hotels in Arequipa");
+        `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(city.bookingLocation)}&checkin=${d.checkin}&checkout=${d.checkout}&group_adults=2&no_rooms=1&nflt=review_score%3D80`;
+      document.getElementById("allGoogle").href = googleHotelsUrl(city.googleBase, d);
 
-      const nightsLabel = checkin === "2026-12-28" ? "28 dec – 2 jan" : "29 dec – 2 jan";
-
-      document.getElementById("hotelGrid").innerHTML = HOTELS.map((h) => `
+      const items = city.items || [];
+      document.getElementById("hotelGrid").innerHTML = items.map((h) => `
         <article class="hotel-card ${h.featured ? "featured" : ""}">
-          <div class="photo-wrap">
-            <img src="${h.img}" alt="${h.name}" loading="lazy" />
-            <span class="photo-badge-top ${h.featured ? "star" : ""}">${h.badge}</span>
-            <span class="photo-price">${h.price}</span>
-          </div>
+          ${h.img ? `
+            <div class="photo-wrap">
+              <img src="${h.img}" alt="${h.name}" loading="lazy" />
+              <span class="photo-badge-top ${h.featured ? "star" : ""}">${h.badge}</span>
+              <span class="photo-price">${h.price}</span>
+            </div>
+          ` : `
+            <div class="card-top-strip">
+              <span class="strip-badge ${h.featured ? "star" : ""}">${h.badge}</span>
+              <span class="strip-price">${h.price}</span>
+            </div>
+          `}
           <div class="hotel-body">
             <div>
               <div class="hotel-name">${h.name}</div>
@@ -528,14 +624,14 @@
               </div>
             </div>
             <div class="hotel-actions">
-              <a class="ext-btn primary" href="${bookingUrl(h.query)}" target="_blank" rel="noopener">Check Booking (${nightsLabel}) ↗</a>
-              <a class="ext-btn" href="${googleHotelsUrl(h.query)}" target="_blank" rel="noopener">Google Hotels ↗</a>
+              <a class="ext-btn primary" href="${bookingUrl(h.query, d)}" target="_blank" rel="noopener">Check Booking (${d.short}) ↗</a>
+              <a class="ext-btn" href="${googleHotelsUrl(h.query, d)}" target="_blank" rel="noopener">Google Hotels ↗</a>
             </div>
           </div>
         </article>
       `).join("");
 
-      document.getElementById("matrixBody").innerHTML = HOTELS.map((h) => `
+      document.getElementById("matrixBody").innerHTML = items.map((h) => `
         <tr>
           <td><strong>${h.name}</strong></td>
           <td class="mono">${h.price}</td>
@@ -544,10 +640,10 @@
           <td><span class="con-dot">−</span> ${h.topCon}</td>
         </tr>
       `).join("");
-    }
 
-    document.getElementById("btn28").addEventListener("click", () => { checkin = "2026-12-28"; render(); });
-    document.getElementById("btn29").addEventListener("click", () => { checkin = "2026-12-29"; render(); });
+      document.getElementById("tipsTitle").textContent = `💡 Slimme boekingstips voor ${city.tabLabel}:`;
+      document.getElementById("tipsList").innerHTML = (city.tips || []).map((t) => `<li>${t}</li>`).join("");
+    }
 
     const themeBtn = document.getElementById("themeBtn");
     function applyTheme(t) {
@@ -564,10 +660,9 @@
         const res = await fetch("../data/trip.json", { cache: "no-cache" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
-        const aq = data.hotels?.arequipa || {};
-        HOTELS = aq.items || [];
-        checkin = aq.defaultCheckin || "2026-12-28";
-        checkout = aq.checkout || "2027-01-02";
+        ALL_HOTELS = data.hotels || {};
+        const h = location.hash.replace("#", "");
+        if (CITY_ORDER.includes(h) && ALL_HOTELS[h]) activeCity = h;
         render();
       } catch (err) {
         document.getElementById("hotelGrid").innerHTML = `<div class="box">Kon <code>../data/trip.json</code> niet laden (${err.message}).</div>`;
