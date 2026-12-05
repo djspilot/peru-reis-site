@@ -17,7 +17,7 @@
     "prep": [
       { "label": "Bagage-strategie", "val": "12 kg handbagage", "sub": "KLM + LATAM Light (0 ruimbagage)" },
       { "label": "LIM → AQP (28 dec) ✅", "val": "16:55 → 18:25", "sub": "LATAM LA2115 • Geboekt!" },
-      { "label": "AQP → CUZ (4 jan)", "val": "€121 – €130 (2p)", "sub": "LATAM 07:30 of 14:00 (1u direct)" },
+      { "label": "AQP → CUZ (3→4 jan)", "val": "🌙 Luxe nachtbus", "sub": "Cruz del Sur VIP / Excluciva (~20:00)" },
       { "label": "Gear-week", "val": "7 – 14 december", "sub": "Decathlon & Bever + batterij" }
     ]
   },
@@ -102,16 +102,16 @@
     {
       "id": "colca",
       "shortDate": "2–3 jan",
-      "fullDate": "za 2 jan – zo 3 jan (1 nacht Colca + 1 nacht AQP)",
+      "fullDate": "za 2 jan – zo 3 jan (1 nacht Colca → nachtbus Cusco)",
       "name": "Colca Canyon",
       "altitude": "3.450 m",
       "phase": "acclimatiseren",
       "phaseLabel": "Hoogte-tussenstap",
       "tagline": "Condors, diepe canyon, warmwaterbronnen & perfecte generale repetitie voor Cusco",
-      "altitudeTip": "<strong>Hoogte &amp; doorreis:</strong> Onderweg rijd je kort over de <strong>Patapampa-pas (~4.910 m)</strong> — stap even rustig uit voor het vulkaanuitzicht maar doe geen sprintjes! Slaap in <strong>Yanque (~3.420 m)</strong> i.p.v. Chivay (3.635 m). Zo 3 jan middag terug naar Arequipa → <strong>ma 4 jan directe vlucht AQP → CUZ (1u)</strong>!",
+      "altitudeTip": "<strong>Hoogte &amp; doorreis:</strong> Onderweg rijd je kort over de <strong>Patapampa-pas (~4.910 m)</strong> — stap even rustig uit maar doe geen sprintjes! Slaap in <strong>Yanque (~3.420 m)</strong>. Zo 3 jan middag (~17:00) terug in Arequipa → rustig eten → <strong>luxe nachtbus (~20:00–20:45)</strong> naar Cusco!",
       "days": [
         { "d": "za 2 jan", "t": "Ochtend vertrek vanuit Arequipa → fotostop Salinas/vicuña's &amp; Patapampa-pas (4.910 m) → aankomst Yanque (3.420 m) → relaxen in de warmwaterbronnen." },
-        { "d": "zo 3 jan", "t": "Vroeg naar Cruz del Cóndor (grootste kans op zwevende condors!) + lichte wandeling langs de rand van de kloof → middag terug naar Arequipa (1 nacht vóór vlucht 4 jan)." }
+        { "d": "zo 3 jan", "t": "Vroeg naar Cruz del Cóndor (zwevende condors!) + lichte wandeling → middag terug naar Arequipa (~17:00) → <strong>luxe nachtbus ~20:00–20:45</strong> naar Cusco (scheelt 1 hotelnacht!)." }
       ],
       "activities": [
         { "name": "Mirador Cruz del Cóndor", "tag": "Highlight", "desc": "Uitzichtpunt boven een van de diepste kloven ter wereld waar 's ochtends vroeg enorme Andescondors op de thermiek voorbijzweven.", "tip": "Tussen 07:30 en 09:30 is de meeste kans op condors." },
@@ -139,7 +139,7 @@
       "tagline": "Inca-hoofdstad, steegjes van San Blas, laatste acclimatisatie &amp; Salkantay-briefing",
       "altitudeTip": "<strong>Laatste check voor Salkantay:</strong> Na Arequipa + Colca voelt Cusco (3.400 m) veel makkelijker! Loop op <strong>di 5 jan</strong> rustig omhoog naar <strong>Sacsayhuamán (~3.700 m)</strong> ('climb high, sleep low'). Om <strong>19:00</strong> is de verplichte briefing bij Plaza Regocijo: duffel (max 7 kg) ophalen + slaapzak ($10) &amp; wandelstokken ($10) huren!",
       "days": [
-        { "d": "ma 4 jan", "t": "Directe LATAM-vlucht AQP → CUZ (1u, bijv. 14:00→15:00 of 07:30→08:30) → inchecken in San Blas → rustig dwalen langs Inca-muren &amp; Plaza de Armas." },
+        { "d": "ma 4 jan", "t": "Vroege aankomst met nachtbus (~06:30) → taxi naar hotel in San Blas (tas droppen &amp; ontbijten) → rustig bijkomen &amp; dwalen langs Plaza de Armas." },
         { "d": "di 5 jan", "t": "Ochtend: korte acclimatisatiewandeling naar Sacsayhuamán (3.700 m) + Mercado San Pedro. 19:00: verplichte Salkantay-briefing (Plaza Regocijo), slaapzak &amp; stokken huren, 7 kg duffel pakken!" }
       ],
       "activities": [
@@ -292,10 +292,10 @@
         "dateEnd": "2027-01-05",
         "altitude": 3400,
         "phase": "reserve",
-        "transportFromPrev": "vlucht",
+        "transportFromPrev": "overland",
         "lat": -13.5167,
         "lng": -71.9788,
-        "notes": "ma 4 jan: directe LATAM-vlucht AQP → CUZ (1u, bijv. 14:00→15:00). Laatste acclimatisatie (Sacsayhuamán ~3.700 m op 5 jan). di 5 jan 19:00: verplichte Salkantay-briefing (Plaza Regocijo), slaapzak & stokken huren, grote tas in hotel laten."
+        "notes": "zo 3 → ma 4 jan: luxe nachtbus Arequipa → Cusco (~20:00–20:45 → ~06:30, Cruz del Sur VIP / Excluciva). Laatste acclimatisatie (Sacsayhuamán ~3.700 m op 5 jan) + di 5 jan 19:00 verplichte Salkantay-briefing (Plaza Regocijo)."
       },
       {
         "id": "salkantay-d1",
@@ -931,10 +931,9 @@
       { "when": "16:55 → 18:25", "flight": "LATAM LA2115", "badge": "✅ Geboekt!", "badgeTone": "green", "highlight": true, "p1": "€137", "p2": "€275", "note": "Geboekt! ~13:30 vertrekken uit Miraflores/Barranco → ~19:00 in het hotel in Arequipa, rustig eten & op tijd slapen op 2.300 m." }
     ],
     "aqpToCuz": [
-      { "when": "ma 4 jan — 14:00 → 15:00", "flight": "LATAM LA2321", "badge": "🏆 Meest relaxt", "badgeTone": "green", "highlight": true, "p1": "€65", "p2": "€130", "note": "Zo 3 jan middag terug naar Arequipa (1 nacht) → ma 4 jan rustig ontbijten → 15:00 in Cusco (nog 1,5 dag vóór briefing di 5 jan 19:00)." },
-      { "when": "ma 4 jan — 07:30 → 08:30", "flight": "LATAM LA2324", "badge": "Goedkoopst", "badgeTone": "amber", "p1": "€61", "p2": "€121", "note": "Hele maandag in Cusco, maar vroeg op (~05:30 naar vliegveld Arequipa)." },
-      { "when": "ma 4 jan — 18:10 → 19:10", "flight": "LATAM LA2329", "p1": "€86", "p2": "€172", "note": "Duurder en pas 's avonds aankomst in Cusco." },
-      { "when": "Alt.: zo 3 jan — 18:10 → 19:10", "flight": "LATAM LA2329", "p1": "€65", "p2": "€130", "note": "Scheelt 1 nacht Arequipa, maar krap (vertrek Colca ~11:30 → ~15:30 AQP; weinig marge bij regen/file op de pas)." }
+      { "when": "zo 3 jan ~20:00 → ma 4 jan ~06:30", "flight": "🌙 Civa Excluciva (180°)", "badge": "🏆 Gekozen (nachtbus)", "badgeTone": "green", "highlight": true, "p1": "~€30–40", "p2": "~€60–80", "note": "180° full-flat bedstoelen! Boek via redBus.pe (accepteert NL-creditcards). Ruime marge na terugkomst Colca (~17:00) en scheelt 1 hotelnacht in AQP." },
+      { "when": "zo 3 jan ~20:00–20:45 → ma 4 jan ~06:30", "flight": "🌙 Cruz del Sur VIP (160°)", "badge": "Veiligheidstopper", "badgeTone": "amber", "p1": "~€35–50", "p2": "~€70–100", "note": "Kies Piso 1 (beneden-dek) voor minder geschommel + eigen afgesloten terminal en strengste veiligheid." },
+      { "when": "Backup: ma 4 jan 14:00 → 15:00", "flight": "LATAM LA2321 (vlucht)", "p1": "€65", "p2": "€130+", "note": "1u direct (+ cabin bags), mocht je toch niet met de nachtbus willen." }
     ],
     "colcaTransfer": [
       { "option": "Privé-chauffeur via Yanque-lodge (Colca Lodge / Killawasi)", "badge": "🏆 Beste keus", "badgeTone": "green", "highlight": true, "cost": "~$250–350 totaal (auto 2p)", "returnTime": "Zelf te bepalen (~14:30–16:00)", "note": "Deur-tot-deur vanuit Arequipa langs Patapampa (4.910 m) & vroeg bij Cruz del Cóndor vóór de drukke bussen. Direct via je Yanque-lodge te boeken!" },
