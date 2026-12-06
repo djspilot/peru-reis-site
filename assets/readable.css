@@ -405,58 +405,459 @@ h3.sub-title {
   color: var(--fg) !important;
 }
 
-/* Interactive todo checklist inside Weekplanning */
-.todo-head-bar {
+/* Visual Countdown & Interactive Roadmap Timeline (#planning) */
+.plan-hero {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20px;
+  align-items: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+
+.plan-countdown-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--primary) 12%, var(--card));
+  color: var(--primary);
+  border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border));
+  margin-bottom: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-progress-card {
+  min-width: 240px;
+  background: var(--sec);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.plan-progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.plan-progress-pct {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-progress-count {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-bar-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.plan-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--primary);
+  transition: width 0.25s ease;
+}
+
+.done-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.done-strip-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted-fg);
+  margin-right: 4px;
+}
+
+.done-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary) 10%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--primary) 26%, var(--border));
+  color: var(--fg);
+}
+
+.done-chip-check {
+  color: var(--primary);
+  font-weight: 800;
+}
+
+/* Horizontal 6-milestone visual roadmap */
+.roadmap-wrap {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.roadmap-step {
+  position: relative;
+  font-family: inherit;
+  text-align: left;
+  background: var(--sec);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 12px 13px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--fg);
+  transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+}
+
+.roadmap-step:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  background: var(--card);
+}
+
+.roadmap-step.complete {
+  background: color-mix(in srgb, var(--primary) 9%, var(--card));
+  border-color: color-mix(in srgb, var(--primary) 42%, var(--border));
+}
+
+.rm-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.rm-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--primary);
+}
+
+.rm-dot.urgent { background: var(--c-con); }
+.rm-dot.deadline { background: #d97706; }
+.rm-dot.shop { background: var(--c-amber); }
+.rm-dot.mid { background: var(--c-purple); }
+.rm-dot.final { background: var(--primary); }
+
+.rm-count {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.roadmap-step.complete .rm-count {
+  color: var(--primary);
+}
+
+.rm-when {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--muted-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.rm-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--fg);
+}
+
+/* Filter bar */
+.plan-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 16px;
+  margin-bottom: 22px;
 }
 
-.todo-list {
-  list-style: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
+.plan-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+/* Vertical milestone timeline */
+.v-timeline {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 10px !important;
-  max-width: 78ch;
+  gap: 24px;
+  padding-left: 26px;
 }
 
-.todo-item {
+.v-timeline::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 14px;
+  bottom: 14px;
+  width: 2px;
+  background: var(--border);
+  border-radius: 2px;
+}
+
+.milestone {
+  position: relative;
+  scroll-margin-top: 84px;
+}
+
+.milestone-node {
+  position: absolute;
+  left: -25px;
+  top: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 3px solid var(--card);
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.milestone[data-tone="urgent"] .milestone-node { background: var(--c-con); }
+.milestone[data-tone="deadline"] .milestone-node { background: #d97706; }
+.milestone[data-tone="shop"] .milestone-node { background: var(--c-amber); }
+.milestone[data-tone="mid"] .milestone-node { background: var(--c-purple); }
+.milestone[data-tone="final"] .milestone-node { background: var(--primary); }
+.milestone[data-tone="depart"] .milestone-node { background: var(--primary); }
+
+.milestone-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.milestone-head-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.milestone-date-tag {
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, var(--primary) 12%, var(--card));
+  color: var(--primary);
+  border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border));
+}
+
+.milestone[data-tone="urgent"] .milestone-date-tag {
+  background: color-mix(in srgb, var(--c-con) 11%, var(--card));
+  color: var(--c-con);
+  border-color: color-mix(in srgb, var(--c-con) 30%, var(--border));
+}
+
+.milestone[data-tone="deadline"] .milestone-date-tag {
+  background: color-mix(in srgb, #d97706 12%, var(--card));
+  color: #b45309;
+  border-color: color-mix(in srgb, #d97706 32%, var(--border));
+}
+
+[data-theme="dark"] .milestone[data-tone="deadline"] .milestone-date-tag {
+  color: #fbbf24;
+}
+
+.milestone[data-tone="shop"] .milestone-date-tag {
+  background: color-mix(in srgb, var(--c-amber) 12%, var(--card));
+  color: var(--c-amber);
+  border-color: color-mix(in srgb, var(--c-amber) 32%, var(--border));
+}
+
+.milestone[data-tone="mid"] .milestone-date-tag {
+  background: color-mix(in srgb, var(--c-purple) 12%, var(--card));
+  color: var(--c-purple);
+  border-color: color-mix(in srgb, var(--c-purple) 30%, var(--border));
+}
+
+.milestone-title {
+  margin: 0;
+  font-size: 17.5px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--fg);
+}
+
+.milestone-status {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.task-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task-card {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 8px 10px;
-  border-radius: 9px;
+  gap: 14px;
+  padding: 15px 18px;
+  border-radius: 12px;
+  background: var(--sec);
+  border: 1px solid var(--border);
   cursor: pointer;
-  transition: background 0.15s ease;
+  transition: border-color 0.15s ease, background 0.15s ease, opacity 0.15s ease;
 }
 
-.todo-item:hover {
-  background: color-mix(in srgb, var(--fg) 4%, transparent);
+.task-card:hover {
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+  background: var(--card);
 }
 
-.todo-item input[type="checkbox"] {
-  width: 19px;
-  height: 19px;
-  margin-top: 3px;
+.task-card input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
   flex-shrink: 0;
   accent-color: var(--primary);
   cursor: pointer;
 }
 
-.todo-item.done .todo-text {
-  text-decoration: line-through;
-  opacity: 0.58;
+.task-body {
+  flex: 1;
+  min-width: 0;
 }
 
-.todo-text {
+.task-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.task-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--fg);
+}
+
+.task-chip {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--muted-fg);
+  white-space: nowrap;
+}
+
+.task-chip.hot {
+  background: color-mix(in srgb, var(--c-con) 10%, var(--card));
+  border-color: color-mix(in srgb, var(--c-con) 28%, var(--border));
+  color: var(--c-con);
+}
+
+.task-desc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--muted-fg);
+  max-width: 68ch;
+}
+
+.task-desc a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.task-card.done {
+  opacity: 0.56;
+  background: var(--card);
+}
+
+.task-card.done .task-title {
+  text-decoration: line-through;
+}
+
+.task-card.hidden-by-filter {
+  display: none;
+}
+
+.milestone.empty-after-filter {
+  display: none;
+}
+
+.plan-empty-state {
+  display: none;
+  padding: 24px;
+  text-align: center;
+  border-radius: 12px;
+  background: var(--sec);
+  border: 1px solid var(--border);
   font-size: 15px;
-  line-height: 1.6;
-  color: color-mix(in srgb, var(--fg) 90%, var(--muted-fg));
+  color: var(--muted-fg);
+}
+
+@media (max-width: 900px) {
+  .roadmap-wrap {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .plan-hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .roadmap-wrap {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .v-timeline {
+    padding-left: 20px;
+  }
+  .milestone-node {
+    left: -19px;
+  }
+  .task-card {
+    padding: 13px 14px;
+    gap: 11px;
+  }
 }
 
 /* Subcards & grids — 2 columns max for comfortable reading measure */

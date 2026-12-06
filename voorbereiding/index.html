@@ -636,14 +636,14 @@
     </section>
 
     <div class="tab-bar" role="tablist">
-      <button class="tab-btn active" data-tab="paklijst" type="button">🎒 12 kg Paklijst &amp; Hacks</button>
-      <button class="tab-btn" data-tab="vluchten" type="button">✈️ Binnenlandse Vluchten</button>
+      <button class="tab-btn active" data-tab="planning" type="button">📅 Tijdlijn &amp; Acties</button>
+      <button class="tab-btn" data-tab="paklijst" type="button">🎒 12 kg Paklijst &amp; Vinted</button>
+      <button class="tab-btn" data-tab="vluchten" type="button">✈️ Vluchten &amp; Nachtbus</button>
       <button class="tab-btn" data-tab="orv" type="button">🛡️ Levensverzekering (ORV)</button>
-      <button class="tab-btn" data-tab="planning" type="button">📅 Weekplanning (4–26 dec)</button>
     </div>
 
     <!-- TAB 1: 12 KG PAKLIJST -->
-    <section class="tab-panel active" id="tab-paklijst">
+    <section class="tab-panel" id="tab-paklijst">
       <div class="box">
         <h2 class="sec-title">⚖️ Interactieve 12 kg Handbagage-calculator &amp; Paklijst</h2>
         <p class="lead">
@@ -1028,57 +1028,380 @@
     </section>
 
     <!-- TAB 4: WEEKPLANNING -->
-    <section class="tab-panel" id="tab-planning">
+    <section class="tab-panel active" id="tab-planning">
       <div class="box">
-        <div class="todo-head-bar">
+        <div class="plan-hero">
           <div>
-            <h2 class="sec-title" style="margin-bottom: 4px !important;">📅 Onze afvink-planning naar vertrek (zo 27 december)</h2>
+            <div class="plan-countdown-pill" id="countdownPill">✈️ Aftellen naar zo 27 dec • 11:40 Schiphol</div>
+            <h2 class="sec-title" style="margin-bottom: 6px !important;">Tijdlijn &amp; Acties tot vertrek</h2>
             <p class="lead" style="margin: 0 !important;">
-              Vink direct af wat geregeld is (wordt automatisch bewaard op dit apparaat). Doel: alle spullen &amp; Vinted-pakketjes binnen in <strong>7–14 dec</strong>, laatste week rustig!
+              Klik op een fase om er direct heen te springen en vink af wat klaar is. Alles wordt automatisch bewaard op je telefoon of laptop.
             </p>
           </div>
-          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-            <span class="badge green" id="planProgressBadge">Afgevinkt: 0 / 0</span>
-            <button class="btn-ghost" id="resetPlanBtn" type="button">Reset afvinken</button>
+          <div class="plan-progress-card">
+            <div class="plan-progress-top">
+              <span class="plan-progress-pct" id="planProgressPct">0%</span>
+              <span class="plan-progress-count" id="planProgressBadge">0 / 0 klaar</span>
+            </div>
+            <div class="plan-bar-track">
+              <div class="plan-bar-fill" id="planProgressBar"></div>
+            </div>
           </div>
         </div>
 
-        <div style="display: flex; flex-direction: column; gap: 16px;">
-          <div class="timeline-block urgent">
-            <h3>🔴 Nu / dit weekend (5 – 6 december) — Laatste urgente boekingen &amp; checks</h3>
-            <ul class="todo-list">
-              <li><label class="todo-item"><input type="checkbox" data-todo="latam-light" /><span class="todo-text"><strong>LATAM <code>LA2115</code> (ma 28 dec 16:55 → 18:25) checken:</strong> vlucht is geboekt ✅ — controleer in de bevestigingsmail of het tarief <strong>Light</strong> (12 kg handbagage-backpack) is en <em>niet</em> Basic!</span></label></li>
-              <li><label class="todo-item"><input type="checkbox" data-todo="arequipa-rest" /><span class="todo-text"><strong>Overige 4 nachten Arequipa boeken + NYE-diner:</strong> Oud &amp; Nieuw (31 dec – 1 jan) staat vast bij <strong>Viajero Arequipa Hostel</strong> ✅. Nog boeken: <strong>28–31 dec (3n)</strong> &amp; <strong>1–2 jan (1n)</strong> via de <a href="../hotels/" style="color: var(--primary);">hotels-shortlist</a> (liefst op loopafstand i.v.m. 11:00 check-out op 1 jan!) + NYE-diner 31 dec reserveren.</span></label></li>
-              <li><label class="todo-item"><input type="checkbox" data-todo="nachtbus-3jan" /><span class="todo-text"><strong>🌙 Nachtbus Arequipa → Cusco (zo 3 jan ~20:00) snel boeken:</strong> via <strong>redBus.pe</strong> — <strong>Civa <em>Excluciva</em> 180°</strong> (Terminal Terrestre) of <strong>Cruz del Sur <em>VIP</em> 160° Piso 1</strong> (eigen privéterminal). Zo 3 jan is einde Nieuwjaarsvakantie in Peru, dus topstoelen raken snel vol!</span></label></li>
-              <li><label class="todo-item"><input type="checkbox" data-todo="mpt-circuit2" /><span class="todo-text"><strong>Machu Picchu Team (6–10 jan bevestigd ✅):</strong> voorkeur <strong>Circuit 2</strong> doorgeven voor zodra de overheid jan 2027 vrijgeeft (verwachting: midden dec) + paspoortfoto's &amp; vegetarisch dieet herbevestigen.</span></label></li>
-              <li><label class="todo-item"><input type="checkbox" data-todo="orv-egv" /><span class="todo-text"><strong>ORV gezondheidsverklaringen afronden + reisverzekering (ma 7 dec):</strong> ORV's zijn aangevraagd ✅ — allebei direct de <strong>digitale gezondheidsverklaring</strong> in de mail invullen! Op <strong>ma 7 dec</strong> beide <strong>reisverzekeringen</strong> checken/aanpassen op werelddekking &amp; bergsport tot <strong>4.630 m</strong>.</span></label></li>
-            </ul>
+        <div class="done-strip">
+          <span class="done-strip-label">Al geregeld:</span>
+          <span class="done-chip"><span class="done-chip-check">✓</span> KLM AMS ↔ LIM</span>
+          <span class="done-chip"><span class="done-chip-check">✓</span> LATAM LA2115 (28 dec)</span>
+          <span class="done-chip"><span class="done-chip-check">✓</span> Oud &amp; Nieuw Arequipa</span>
+          <span class="done-chip"><span class="done-chip-check">✓</span> 5d Salkantay geboekt</span>
+          <span class="done-chip"><span class="done-chip-check">✓</span> ORV aangevraagd</span>
+          <span class="done-chip"><span class="done-chip-check">✓</span> 12 kg handbagage-plan</span>
+        </div>
+
+        <div class="roadmap-wrap" aria-label="Tijdlijn naar vertrek">
+          <button class="roadmap-step" type="button" data-jump="ms-now">
+            <div class="rm-top"><span class="rm-dot urgent"></span><span class="rm-count" data-ms-count="ms-now">0/5</span></div>
+            <div class="rm-when">6 – 7 dec</div>
+            <div class="rm-title">Nu &amp; Maandag</div>
+          </button>
+          <button class="roadmap-step" type="button" data-jump="ms-deadline">
+            <div class="rm-top"><span class="rm-dot deadline"></span><span class="rm-count" data-ms-count="ms-deadline">0/2</span></div>
+            <div class="rm-when">≤ 10 – 11 dec</div>
+            <div class="rm-title">Bestel-deadline</div>
+          </button>
+          <button class="roadmap-step" type="button" data-jump="ms-shop">
+            <div class="rm-top"><span class="rm-dot shop"></span><span class="rm-count" data-ms-count="ms-shop">0/3</span></div>
+            <div class="rm-when">7 – 14 dec</div>
+            <div class="rm-title">Shoppen &amp; Passen</div>
+          </button>
+          <button class="roadmap-step" type="button" data-jump="ms-mid">
+            <div class="rm-top"><span class="rm-dot mid"></span><span class="rm-count" data-ms-count="ms-mid">0/4</span></div>
+            <div class="rm-when">14 – 20 dec</div>
+            <div class="rm-title">Inlopen &amp; Hotels</div>
+          </button>
+          <button class="roadmap-step" type="button" data-jump="ms-final">
+            <div class="rm-top"><span class="rm-dot final"></span><span class="rm-count" data-ms-count="ms-final">0/4</span></div>
+            <div class="rm-when">20 – 25 dec</div>
+            <div class="rm-title">Digitaal &amp; Huis</div>
+          </button>
+          <button class="roadmap-step" type="button" data-jump="ms-depart">
+            <div class="rm-top"><span class="rm-dot final"></span><span class="rm-count" data-ms-count="ms-depart">0/2</span></div>
+            <div class="rm-when">26 – 27 dec</div>
+            <div class="rm-title">Check-in &amp; ✈️</div>
+          </button>
+        </div>
+
+        <div class="plan-controls">
+          <div class="plan-filter-group" role="group" aria-label="Filter acties">
+            <button class="pill active" type="button" data-plan-filter="all">Alle acties</button>
+            <button class="pill" type="button" data-plan-filter="open">Nog te doen</button>
+            <button class="pill" type="button" data-plan-filter="done">Afgevinkt</button>
+          </div>
+          <button class="btn-ghost" id="resetPlanBtn" type="button">Reset afvinken</button>
+        </div>
+
+        <div class="v-timeline">
+          <!-- MIJLPAAL 1 -->
+          <div class="milestone" id="ms-now" data-tone="urgent">
+            <span class="milestone-node"></span>
+            <div class="milestone-head">
+              <div class="milestone-head-left">
+                <span class="milestone-date-tag">Nu • zo 6 &amp; ma 7 dec</span>
+                <h3 class="milestone-title">Urgente acties &amp; maandag-belletjes</h3>
+              </div>
+              <span class="milestone-status" data-ms-status="ms-now"></span>
+            </div>
+            <div class="task-stack">
+              <label class="task-card">
+                <input type="checkbox" data-todo="orv-egv" />
+                <div class="task-body">
+                  <div class="task-top">
+                    <span class="task-title">ORV gezondheidsverklaringen invullen (beiden)</span>
+                    <span class="task-chip hot">Direct</span>
+                  </div>
+                  <p class="task-desc">Vul allebei de digitale gezondheidsverklaring uit de mail in zodat de voorlopige dekking direct loopt en de definitieve polissen ruim vóór 27 dec binnen zijn.</p>
+                </div>
+              </label>
+
+              <label class="task-card">
+                <input type="checkbox" data-todo="travel-ins" />
+                <div class="task-body">
+                  <div class="task-top">
+                    <span class="task-title">Reisverzekeringen checken op 4.630 m hoogte</span>
+                    <span class="task-chip hot">Ma 7 dec</span>
+                  </div>
+                  <p class="task-desc">Zet <em>Wintersport &amp; bijzondere sporten</em> aan voor de Salkantay-pas (4.630 m) en check of <strong>beide reizigers</strong> werelddekking + medische kosten hebben.</p>
+                </div>
+              </label>
+
+              <label class="task-card">
+                <input type="checkbox" data-todo="nachtbus-3jan" />
+                <div class="task-body">
+                  <div class="task-top">
+                    <span class="task-title">Nachtbus Arequipa → Cusco (zo 3 jan ~20:00) boeken</span>
+                    <span class="task-chip hot">Snel boeken</span>
+                  </div>
+                  <p class="task-desc">Via <strong>redBus.pe</strong>: <strong>Civa Excluciva 180°</strong> (Terminal Terrestre) of <strong>Cruz del Sur VIP 160° Piso 1</strong> (eigen terminal). Zo 3 jan is einde Nieuwjaarsvakantie in Peru!</p>
+                </div>
+              </label>
+
+              <label class="task-card">
+                <input type="checkbox" data-todo="latam-light" />
+                <div class="task-body">
+                  <div class="task-top">
+                    <span class="task-title">Bagagetarief LATAM LA2115 (28 dec) controleren</span>
+                    <span class="task-chip">Mailcheck</span>
+                  </div>
+                  <p class="task-desc">Check in de bevestigingsmail of <strong>Light</strong> (12 kg cabine-backpack inbegrepen) is geboekt en niet <em>Basic</em> (alleen kleine tas onder stoel).</p>
+                </div>
+              </label>
+
+              <label class="task-card">
+                <input type="checkbox" data-todo="arequipa-rest" />
+                <div class="task-body">
+                  <div class="task-top">
+                    <span class="task-title">Overige 4 nachten Arequipa + NYE-diner 31 dec</span>
+                    <span class="task-chip">Arequipa</span>
+                  </div>
+                  <p class="task-desc">Boek <strong>28–31 dec (3n)</strong> &amp; <strong>1–2 jan (1n)</strong> uit de <a href="../hotels/">hotels-shortlist</a> (liefst vlak bij Viajero i.v.m. 11:00 check-out op 1 jan) en reserveer een feestdiner voor 31 dec.</p>
+                </div>
+              </label>
+            </div>
           </div>
 
-          <div class="timeline-block amber">
-            <h3>🟡 Week van ma 7 – zo 14 december — Vinted, Bever/Decathlon, passen &amp; batterij</h3>
-            <ul class="todo-list">
-              <li><label class="todo-item"><input type="checkbox" data-todo="cards-physical" /><span class="todo-text"><strong>💳 Revolut &amp; Wise + FYSIEKE PASSEN vóór wo 10 dec bestellen:</strong> één persoon heeft beide al ✅, tweede rondt dit ma 7 dec af. Bestel op tijd de <strong>fysieke plastic pas</strong> (5–10 werkdagen levertijd) — virtuele kaarten werken niet bij Peruaanse ATM's!</span></label></li>
-              <li><label class="todo-item"><input type="checkbox" data-todo="vinted-hunt" /><span class="todo-text"><strong>♻️ Vinted.nl gear checken &amp; uiterlijk do 10–vr 11 dec bestellen</strong> <em>(filter NL/BE i.v.m. kerstdrukte!)</em>: check <strong>Patagonia Torrentshell 3L</strong> (echt 3L, niet oude 2.5L + foto binnenkant nek/capuchon!), <strong>fleece</strong>, <strong>Forclaz MT100 donsjasje</strong>, <strong>regenbroek met enkelrits</strong>, <strong>merino shirts</strong> (check mottengaatjes) &amp; <strong>40L backpack</strong> — directe zoekknoppen staan op de <a href="#paklijst" onclick="activateTab('paklijst')" style="color: var(--primary);">Paklijst-tab</a>!</span></label></li>
-              <li><label class="todo-item"><input type="checkbox" data-todo="bever-fit" /><span class="todo-text"><strong>👟 Bever Alexandrium (Watermanweg 311):</strong> <strong>Patagonia Torrentshell 3L</strong> passen <em>(over fleece + donsjasje!)</em> én <strong>Salomon X Ultra 4 Mid GTX</strong> testen op de hellingbaan met dikke merinosokken <em>(géén gewone lifestyle XT-6 zonder GTX in januari-modder!)</em>. Op Vinted alléén <em>Nieuw / 1–2× gedragen</em> in je exacte Bever-maat + zoolfoto, anders direct nieuw bij Bever kopen!</span></label></li>
-              <li><label class="todo-item"><input type="checkbox" data-todo="boots-breakin" /><span class="todo-text"><strong>🥾 Wandelschoenen 2 weken inlopen:</strong> loop vanaf week 7–14 dec flink op je nieuwe Salomons zodat je blaren op de 70+ km Salkantay-trek voorkomt!</span></label></li>
-              <li><label class="todo-item"><input type="checkbox" data-todo="decathlon-rest" /><span class="todo-text"><strong>🛒 Decathlon Alexandrium (Watermanweg 323) + Coolblue + Kruidvat:</strong> overige spullen halen — 40L backpack, MT100 donsjasje, <strong>nieuwe merino wandelsokken</strong>, thermokleding, regenbroek met enkelrits, <strong>2–3× drybags</strong> (heilig droge slaapset!), regenhoes, lakenzak, hoofdlampje, VS-adapter type A, powerbank &amp; Compeed/ORS <em>(géén vloeistoffen &gt;100 ml uit NL — DEET &amp; SPF 50 halen we ma 28 dec in Lima!)</em>.</span></label></li>
-              <li><label class="todo-item"><input type="checkbox" data-todo="phone-battery" /><span class="todo-text"><strong>🔋 Telefoonbatterij laten vervangen</strong> (nu doen vóór de kerstdrukte — accu's lopen in de kou op 3.900 m dubbel zo snel leeg!).</span></label></li>
-              <li><label class="todo-item"><input type="checkbox" data-todo="hotels-deel1" /><span class="todo-text"><strong>🏨 Overige hotels Deel 1 afronden:</strong> Lima (27–28 dec + <strong>officiële airport-transfer vanaf de nieuwe terminal</strong> i.v.m. landing 18:10 in het donker!), Colca/Yanque (2–3 jan + 2-daagse privéchauffeur via lodge), Cusco (4–6 jan &amp; vanaf 10 jan — zelfde hotel voor gratis bagageopslag, naam doorgeven voor 04:30 pick-up!).</span></label></li>
-              <li><label class="todo-item"><input type="checkbox" data-todo="passports-klm" /><span class="todo-text"><strong>🛂 Paspoorten &amp; Gele Boekje checken:</strong> geldig t/m minstens <strong>27 juni 2027</strong> &amp; onbeschadigd, invullen in KLM Mijn Reis <em>(en <strong>origineel paspoort</strong> mee op de trek — verplicht voor Machu Picchu &amp; trein!)</em> + Gele Boekje klaarleggen voor evt. Amazone/Bolivia in Deel 2.</span></label></li>
-            </ul>
+          <!-- MIJLPAAL 2 -->
+          <div class="milestone" id="ms-deadline" data-tone="deadline">
+            <span class="milestone-node"></span>
+            <div class="milestone-head">
+              <div class="milestone-head-left">
+                <span class="milestone-date-tag">Deadline • uiterlijk wo 10 – vr 11 dec</span>
+                <h3 class="milestone-title">Alles met post-levertijd vóór de kerstdrukte</h3>
+              </div>
+              <span class="milestone-status" data-ms-status="ms-deadline"></span>
+            </div>
+            <div class="task-stack">
+              <label class="task-card">
+                <input type="checkbox" data-todo="cards-physical" />
+                <div class="task-body">
+                  <div class="task-top">
+                    <span class="task-title">Wise afronden &amp; beide fysieke plastic passen bestellen</span>
+                    <span class="task-chip hot">Uiterlijk 10 dec</span>
+                  </div>
+                  <p class="task-desc">Tweede persoon rondt Wise op ma 7 dec af. Levertijd fysieke pas is 5–10 werkdagen — virtuele passen werken <strong>niet</strong> bij Peruaanse ATM's (MultiRed).</p>
+                </div>
+              </label>
+
+              <label class="task-card">
+                <input type="checkbox" data-todo="vinted-hunt" />
+                <div class="task-body">
+                  <div class="task-top">
+                    <span class="task-title">Vinted.nl gear scoren (filter op NL / BE!)</span>
+                    <span class="task-chip hot">Uiterlijk 11 dec</span>
+                  </div>
+                  <p class="task-desc">Check <strong>Patagonia Torrentshell 3L</strong> (echt 3L + foto binnenkant nek!), fleece, Forclaz MT100 donsjasje, regenbroek met enkelrits &amp; 40L backpack — directe zoekknoppen op de <a href="#paklijst" onclick="activateTab('paklijst')">Paklijst-tab</a>.</p>
+                </div>
+              </label>
+            </div>
           </div>
 
-          <div class="timeline-block">
-            <h3>🟢 Laatste week (zo 20 – za 26 december) — Digitaal, apps, cash-backup &amp; thuisfront</h3>
-            <ul class="todo-list">
-              <li><label class="todo-item"><input type="checkbox" data-todo="money-prep" /><span class="todo-text"><strong>💳 Kaarten, werelddekking &amp; EUR-backup:</strong> virtuele kaarten in Apple/Google Pay + budget laden op een werkdag, NL-passen op werelddekking zetten, beide <strong>fysieke passen</strong> mee + <strong>€100–€150 aan splinternieuwe, onbeschadigde EUR-biljetten</strong> als nood-backup.</span></label></li>
-              <li><label class="todo-item"><input type="checkbox" data-todo="apps-esim" /><span class="todo-text"><strong>📶 Airalo eSIM + 📱 alle Peru-apps inloggen &amp; SMS-verifiëren in NL:</strong> check <code>*#06#</code> (<code>EID</code> zichtbaar), installeer Airalo vóór vertrek (pas aanzetten in Lima: <em>dataroaming AAN op Airalo, UIT op NL-sim</em>, NL-sim aan voor 2FA-SMS!) + log alle apps hieronder alvast in op beide telefoons.</span></label></li>
-              <li><label class="todo-item"><input type="checkbox" data-todo="offline-maps" /><span class="todo-text"><strong>🗺️ Offline kaarten &amp; regenseizoen-regel:</strong> Google Maps, Organic Maps (heel Peru!), Spaans offline in Google Translate, en offline kopieën van alle tickets/paspoorten op beide telefoons. <em>Regel Deel 2:</em> uiterlijk <strong>vr 22 jan</strong> terug in Lima i.v.m. regenseizoen-vertragingen!</span></label></li>
-              <li><label class="todo-item"><input type="checkbox" data-todo="home-schiphol" /><span class="todo-text"><strong>🏠 Thuisfront &amp; Schiphol (zo 27 dec):</strong> CV op vorststand (~14–15 °C), ventilatieroosters/ramen dicht i.v.m. 31 dec vuurwerk, post/planten/sleutelbeheer, eventuele vaste medicatie (4+ weken, handbagage), en NS/vervoer naar Schiphol checken (~08:30 op Schiphol zijn). <strong>Za 26 dec 05:40:</strong> online inchecken!</span></label></li>
-            </ul>
+          <!-- MIJLPAAL 3 -->
+          <div class="milestone" id="ms-shop" data-tone="shop">
+            <span class="milestone-node"></span>
+            <div class="milestone-head">
+              <div class="milestone-head-left">
+                <span class="milestone-date-tag">Week 7 – 14 dec</span>
+                <h3 class="milestone-title">Shoprondje Rotterdam &amp; telefoonbatterij</h3>
+              </div>
+              <span class="milestone-status" data-ms-status="ms-shop"></span>
+            </div>
+            <div class="task-stack">
+              <label class="task-card">
+                <input type="checkbox" data-todo="bever-fit" />
+                <div class="task-body">
+                  <div class="task-top">
+                    <span class="task-title">Bever Alexandrium: Torrentshell 3L &amp; Salomon Mid GTX passen</span>
+                    <span class="task-chip">Bever</span>
+                  </div>
+                  <p class="task-desc">Pas de <strong>Torrentshell 3L</strong> over fleece + donsjasje en test <strong>Salomon X Ultra 4 Mid GTX</strong> op de hellingbaan met dikke merinosokken (géén gewone XT-6 zonder GTX in januari-modder!).</p>
+                </div>
+              </label>
+
+              <label class="task-card">
+                <input type="checkbox" data-todo="decathlon-rest" />
+                <div class="task-body">
+                  <div class="task-top">
+                    <span class="task-title">Decathlon, Coolblue &amp; Kruidvat: rest van 12 kg paklijst</span>
+                    <span class="task-chip">Alexandrium</span>
+                  </div>
+                  <p class="task-desc">40L backpack, MT100 donsjasje, nieuwe merinosokken, 2–3× drybags (droge slaapset!), lakenzak, hoofdlampje, VS-adapter type A, powerbank &amp; Compeed/ORS. Géén flessen &gt;100 ml uit NL!</p>
+                </div>
+              </label>
+
+              <label class="task-card">
+                <input type="checkbox" data-todo="phone-battery" />
+                <div class="task-body">
+                  <div class="task-top">
+                    <span class="task-title">Telefoonbatterij laten vervangen</span>
+                    <span class="task-chip">Vóór Kerst</span>
+                  </div>
+                  <p class="task-desc">Nu regelen vóór de kerstdrukte — in de kou op 3.900–4.630 m lopen telefoonaccu's dubbel zo snel leeg.</p>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- MIJLPAAL 4 -->
+          <div class="milestone" id="ms-mid" data-tone="mid">
+            <span class="milestone-node"></span>
+            <div class="milestone-head">
+              <div class="milestone-head-left">
+                <span class="milestone-date-tag">Week 14 – 20 dec</span>
+                <h3 class="milestone-title">Schoenen inlopen, hotels Deel 1 &amp; Machu Picchu ticket</h3>
+              </div>
+              <span class="milestone-status" data-ms-status="ms-mid"></span>
+            </div>
+            <div class="task-stack">
+              <label class="task-card">
+                <input type="checkbox" data-todo="boots-breakin" />
+                <div class="task-body">
+                  <div class="task-top">
+                    <span class="task-title">Wandelschoenen 2 weken goed inlopen</span>
+                    <span class="task-chip">Blarenvrij</span>
+                  </div>
+                  <p class="task-desc">Maak meerdere wandelingen met je merino wandelsokken zodat de Salomons volledig naar je voet staan vóór 70+ km Salkantay.</p>
+                </div>
+              </label>
+
+              <label class="task-card">
+                <input type="checkbox" data-todo="hotels-deel1" />
+                <div class="task-body">
+                  <div class="task-top">
+                    <span class="task-title">Hotels Lima, Colca (Yanque) &amp; Cusco boeken</span>
+                    <span class="task-chip">Deel 1</span>
+                  </div>
+                  <p class="task-desc">Lima 27–28 dec (+ officiële airport-pickup vanaf nieuwe terminal), Colca/Yanque 2–3 jan (+ 2d privéchauffeur via lodge), Cusco 4–6 &amp; 10–12 jan (zelfde hotel voor gratis bagageopslag). Zie <a href="../hotels/">Hotels Deel 1</a>.</p>
+                </div>
+              </label>
+
+              <label class="task-card">
+                <input type="checkbox" data-todo="mpt-circuit2" />
+                <div class="task-body">
+                  <div class="task-top">
+                    <span class="task-title">Machu Picchu ticket (zo 10 jan) + Cusco-hotel doorgeven</span>
+                    <span class="task-chip">Midden dec</span>
+                  </div>
+                  <p class="task-desc">Zodra Peru jan 2027 opent: check <strong>Circuit 2</strong> + tijdslot, antwoord <em>"Everything is correct"</em>, stuur paspoortfoto's, bevestig vegetarisch &amp; geef Cusco-hotel door voor 04:30 pick-up.</p>
+                </div>
+              </label>
+
+              <label class="task-card">
+                <input type="checkbox" data-todo="passports-klm" />
+                <div class="task-body">
+                  <div class="task-top">
+                    <span class="task-title">Paspoorten checken, invullen in KLM &amp; Gele Boekje klaar</span>
+                    <span class="task-chip">Documenten</span>
+                  </div>
+                  <p class="task-desc">Geldig t/m minstens <strong>27 juni 2027</strong> en onbeschadigd. Origineel paspoort moet mee op de trek (verplicht voor Machu Picchu &amp; trein). Gele Boekje mee voor evt. Amazone/Bolivia.</p>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- MIJLPAAL 5 -->
+          <div class="milestone" id="ms-final" data-tone="final">
+            <span class="milestone-node"></span>
+            <div class="milestone-head">
+              <div class="milestone-head-left">
+                <span class="milestone-date-tag">Week 20 – 25 dec</span>
+                <h3 class="milestone-title">Digitaal, apps, geld &amp; huis winterklaar</h3>
+              </div>
+              <span class="milestone-status" data-ms-status="ms-final"></span>
+            </div>
+            <div class="task-stack">
+              <label class="task-card">
+                <input type="checkbox" data-todo="money-prep" />
+                <div class="task-body">
+                  <div class="task-top">
+                    <span class="task-title">Kaarten opladen, werelddekking &amp; €100–150 schone EUR</span>
+                    <span class="task-chip">Geld</span>
+                  </div>
+                  <p class="task-desc">Budget op Wise/Revolut zetten (wissel op werkdag!), NL-bankpassen op werelddekking, beide fysieke passen mee + splinternieuwe onbeschadigde EUR-biljetten als nood-backup.</p>
+                </div>
+              </label>
+
+              <label class="task-card">
+                <input type="checkbox" data-todo="apps-esim" />
+                <div class="task-body">
+                  <div class="task-top">
+                    <span class="task-title">Airalo eSIM installeren + alle Peru-apps inloggen in NL</span>
+                    <span class="task-chip">Mobiel</span>
+                  </div>
+                  <p class="task-desc">Check <code>*#06#</code> (<code>EID</code>), installeer Airalo (pas aanzetten in Lima, NL-sim aan voor 2FA-SMS!) en verifieer Uber, Cabify, inDrive, redBus, KLM &amp; LATAM (zie app-lijst hieronder).</p>
+                </div>
+              </label>
+
+              <label class="task-card">
+                <input type="checkbox" data-todo="offline-maps" />
+                <div class="task-body">
+                  <div class="task-top">
+                    <span class="task-title">Offline kaarten, Spaans &amp; PDF-kopieën op beide telefoons</span>
+                    <span class="task-chip">Offline</span>
+                  </div>
+                  <p class="task-desc">Download Google Maps (Lima/Arequipa/Colca/Cusco), Organic Maps (heel Peru), Google Translate Spaans offline &amp; zet tickets/paspoorten offline beschikbaar.</p>
+                </div>
+              </label>
+
+              <label class="task-card">
+                <input type="checkbox" data-todo="home-winter" />
+                <div class="task-body">
+                  <div class="task-top">
+                    <span class="task-title">Huis 4 weken winter- &amp; oudjaarsproof achterlaten</span>
+                    <span class="task-chip">Thuisfront</span>
+                  </div>
+                  <p class="task-desc">CV op vorststand (~14–15 °C), ventilatieroosters &amp; ramen dicht i.v.m. 31 dec vuurwerk, sleutel/post/planten geregeld &amp; eventuele vaste medicatie (4+ weken) in handbagage.</p>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- MIJLPAAL 6 -->
+          <div class="milestone" id="ms-depart" data-tone="depart">
+            <span class="milestone-node"></span>
+            <div class="milestone-head">
+              <div class="milestone-head-left">
+                <span class="milestone-date-tag">Za 26 &amp; zo 27 dec ✈️</span>
+                <h3 class="milestone-title">Check-in, 12 kg wegen &amp; vliegen naar Lima!</h3>
+              </div>
+              <span class="milestone-status" data-ms-status="ms-depart"></span>
+            </div>
+            <div class="task-stack">
+              <label class="task-card">
+                <input type="checkbox" data-todo="klm-checkin" />
+                <div class="task-body">
+                  <div class="task-top">
+                    <span class="task-title">Online inchecken KLM KL0743 + tassen wegen (≤ 12 kg)</span>
+                    <span class="task-chip hot">Za 26 dec 05:40</span>
+                  </div>
+                  <p class="task-desc">Check 30 uur voor vertrek in via de KLM-app, weeg beide tassen samen (max 12 kg) en check dat alle vloeistoffen ≤ 100 ml in 1 liter-zak zitten.</p>
+                </div>
+              </label>
+
+              <label class="task-card">
+                <input type="checkbox" data-todo="schiphol-go" />
+                <div class="task-body">
+                  <div class="task-top">
+                    <span class="task-title">08:30 op Schiphol → 11:40 vertrek naar Lima (18:10 landing)</span>
+                    <span class="task-chip">Zo 27 dec ✈️</span>
+                  </div>
+                  <p class="task-desc">Check NS-dienstregeling (zondag na Kerst), trek wandelschoenen + fleece + Torrentshell aan boord aan — en geniet van 4 weken Peru! <em>(Tip terugreis: uiterlijk vr 22 jan in Lima zijn.)</em></p>
+                </div>
+              </label>
+            </div>
           </div>
         </div>
+
+        <div class="plan-empty-state" id="planEmptyState">Geen acties in dit filter — lekker bezig! 🎉</div>
       </div>
 
       <div class="box">
@@ -1358,21 +1681,77 @@
       renderPack();
     });
 
-    // Interactive checklist for #planning (persisted in localStorage)
+    // Interactive visual timeline & checklist for #planning (persisted in localStorage)
     let planDone = {};
+    let planFilter = "all";
     try { planDone = JSON.parse(localStorage.getItem("peru-plan-v1") || "{}"); } catch (_) { planDone = {}; }
     const planBoxes = Array.from(document.querySelectorAll('input[data-todo]'));
+    const milestones = Array.from(document.querySelectorAll('.milestone'));
+
+    function updateCountdown() {
+      const pill = document.getElementById("countdownPill");
+      if (!pill) return;
+      const depart = new Date("2026-12-27T11:40:00+01:00");
+      const now = new Date();
+      const diffDays = Math.ceil((depart.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
+      if (diffDays > 1) {
+        pill.textContent = `✈️ Nog ${diffDays} dagen tot vertrek • zo 27 dec 11:40`;
+      } else if (diffDays === 1) {
+        pill.textContent = `✈️ Morgen vliegen! • zo 27 dec 11:40 Schiphol`;
+      } else if (diffDays === 0) {
+        pill.textContent = `✈️ Vandaag vliegen naar Lima! • 11:40 KL0743`;
+      } else {
+        pill.textContent = `🇵🇪 Peru-reis is gestart! • 27 dec – 23 jan`;
+      }
+    }
+
     function syncPlanUI() {
       let doneCount = 0;
+      let visibleTotal = 0;
+
       planBoxes.forEach((cb) => {
         const isDone = Boolean(planDone[cb.dataset.todo]);
         cb.checked = isDone;
-        cb.closest(".todo-item")?.classList.toggle("done", isDone);
+        const card = cb.closest(".task-card");
+        if (card) {
+          card.classList.toggle("done", isDone);
+          const hide = (planFilter === "open" && isDone) || (planFilter === "done" && !isDone);
+          card.classList.toggle("hidden-by-filter", hide);
+          if (!hide) visibleTotal++;
+        }
         if (isDone) doneCount++;
       });
-      const badge = document.getElementById("planProgressBadge");
-      if (badge) badge.textContent = `Afgevinkt: ${doneCount} / ${planBoxes.length}`;
+
+      milestones.forEach((ms) => {
+        const boxes = Array.from(ms.querySelectorAll('input[data-todo]'));
+        const msDone = boxes.filter((b) => Boolean(planDone[b.dataset.todo])).length;
+        const msTotal = boxes.length;
+        const visibleCards = ms.querySelectorAll('.task-card:not(.hidden-by-filter)').length;
+        ms.classList.toggle("empty-after-filter", visibleCards === 0);
+
+        const statusEl = document.querySelector(`[data-ms-status="${ms.id}"]`);
+        if (statusEl) {
+          statusEl.textContent = msDone === msTotal ? "✓ Alles klaar!" : `${msDone} / ${msTotal} klaar`;
+        }
+        const rmCount = document.querySelector(`[data-ms-count="${ms.id}"]`);
+        if (rmCount) {
+          rmCount.textContent = msDone === msTotal ? "✓ Klaar" : `${msDone}/${msTotal}`;
+        }
+        const rmBtn = document.querySelector(`.roadmap-step[data-jump="${ms.id}"]`);
+        if (rmBtn) rmBtn.classList.toggle("complete", msDone === msTotal);
+      });
+
+      const pct = planBoxes.length ? Math.round((doneCount / planBoxes.length) * 100) : 0;
+      const pctEl = document.getElementById("planProgressPct");
+      const badgeEl = document.getElementById("planProgressBadge");
+      const barEl = document.getElementById("planProgressBar");
+      const emptyEl = document.getElementById("planEmptyState");
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (badgeEl) badgeEl.textContent = `${doneCount} / ${planBoxes.length} klaar`;
+      if (barEl) barEl.style.width = `${pct}%`;
+      if (emptyEl) emptyEl.style.display = visibleTotal === 0 ? "block" : "none";
     }
+
     planBoxes.forEach((cb) => {
       cb.addEventListener("change", () => {
         planDone[cb.dataset.todo] = cb.checked;
@@ -1380,6 +1759,22 @@
         syncPlanUI();
       });
     });
+
+    document.querySelectorAll('[data-plan-filter]').forEach((btn) => {
+      btn.addEventListener("click", () => {
+        planFilter = btn.dataset.planFilter;
+        document.querySelectorAll('[data-plan-filter]').forEach((b) => b.classList.toggle("active", b === btn));
+        syncPlanUI();
+      });
+    });
+
+    document.querySelectorAll('.roadmap-step[data-jump]').forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(btn.dataset.jump);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
     const resetPlanBtn = document.getElementById("resetPlanBtn");
     if (resetPlanBtn) {
       resetPlanBtn.addEventListener("click", () => {
@@ -1388,6 +1783,7 @@
         syncPlanUI();
       });
     }
+    updateCountdown();
     syncPlanUI();
 
     function activateTab(tabId) {
