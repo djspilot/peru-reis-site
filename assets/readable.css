@@ -405,6 +405,60 @@ h3.sub-title {
   color: var(--fg) !important;
 }
 
+/* Interactive todo checklist inside Weekplanning */
+.todo-head-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.todo-list {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 10px !important;
+  max-width: 78ch;
+}
+
+.todo-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.todo-item:hover {
+  background: color-mix(in srgb, var(--fg) 4%, transparent);
+}
+
+.todo-item input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  margin-top: 3px;
+  flex-shrink: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.todo-item.done .todo-text {
+  text-decoration: line-through;
+  opacity: 0.58;
+}
+
+.todo-text {
+  font-size: 15px;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--fg) 90%, var(--muted-fg));
+}
+
 /* Subcards & grids — 2 columns max for comfortable reading measure */
 .grid-2,
 .grid-3 {

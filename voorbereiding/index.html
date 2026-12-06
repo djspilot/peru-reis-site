@@ -1030,43 +1030,52 @@
     <!-- TAB 4: WEEKPLANNING -->
     <section class="tab-panel" id="tab-planning">
       <div class="box">
-        <h2 class="sec-title">📅 Onze aftelplanning naar vertrek (zo 27 december)</h2>
-        <p class="lead">
-          Overzicht per weekblok — zodat alle spullen al in <strong>7–14 december</strong> binnen zijn en de laatste week rustig blijft voor Revolut, Airalo en de mobiel-check.
-        </p>
+        <div class="todo-head-bar">
+          <div>
+            <h2 class="sec-title" style="margin-bottom: 4px !important;">📅 Onze afvink-planning naar vertrek (zo 27 december)</h2>
+            <p class="lead" style="margin: 0 !important;">
+              Vink direct af wat geregeld is (wordt automatisch bewaard op dit apparaat). Doel: alle spullen &amp; Vinted-pakketjes binnen in <strong>7–14 dec</strong>, laatste week rustig!
+            </p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <span class="badge green" id="planProgressBadge">Afgevinkt: 0 / 0</span>
+            <button class="btn-ghost" id="resetPlanBtn" type="button">Reset afvinken</button>
+          </div>
+        </div>
 
-        <div style="display: flex; flex-direction: column; gap: 12px;">
+        <div style="display: flex; flex-direction: column; gap: 16px;">
           <div class="timeline-block urgent">
             <h3>🔴 Nu / dit weekend (5 – 6 december) — Laatste urgente boekingen &amp; checks</h3>
-            <ul>
-              <li><strong>✅ Vlucht LIM → AQP (ma 28 dec) geboekt:</strong> <strong>LATAM <code>LA2115</code> (16:55 → 18:25)</strong> — <em>check nog even in de bevestigingsmail of het tarief <strong>Light</strong> (12 kg handbagage-backpack) is en niet Basic!</em></li>
-              <li><strong>✅ Oud &amp; Nieuw Arequipa (do 31 dec – vr 1 jan) geboekt:</strong> <strong>Viajero Arequipa Hostel</strong> — nog te boeken: <strong>28–31 dec (3n)</strong> &amp; <strong>1–2 jan (1n)</strong> uit de <a href="../hotels/" style="color: var(--primary);">hotels-shortlist</a> (liefst op loopafstand i.v.m. 11:00 check-out op 1 jan!) + NYE-diner 31 dec reserveren.</li>
-              <li><strong>🌙 Nachtbus Arequipa → Cusco (zo 3 jan ~20:00) snel boeken:</strong> via <strong>redBus.pe</strong> — <strong>Civa <em>Excluciva</em> 180°</strong> (Terminal Terrestre) of <strong>Cruz del Sur <em>VIP</em> 160° Piso 1</strong> (eigen privéterminal). Zo 3 jan is einde Nieuwjaarsvakantie in Peru, dus topstoelen raken snel vol!</li>
-              <li><strong>Machu Picchu Team afronden:</strong> mailadres doorgeven op WhatsApp zodat het <strong>Machu Picchu-toegangsticket voor zo 10 jan</strong> (circuit + tijdslot) gecheckt kan worden + paspoortfoto's klaarzetten.</li>
-              <li><strong>✅ Levensverzekering (ORV) aangevraagd:</strong> allebei direct de <strong>digitale gezondheidsverklaring</strong> in de mail afronden! Daarnaast op <strong>ma 7 dec</strong> beide <strong>reisverzekeringen</strong> checken/aanpassen op werelddekking &amp; bergsport tot <strong>4.630 m</strong>.</li>
+            <ul class="todo-list">
+              <li><label class="todo-item"><input type="checkbox" data-todo="latam-light" /><span class="todo-text"><strong>LATAM <code>LA2115</code> (ma 28 dec 16:55 → 18:25) checken:</strong> vlucht is geboekt ✅ — controleer in de bevestigingsmail of het tarief <strong>Light</strong> (12 kg handbagage-backpack) is en <em>niet</em> Basic!</span></label></li>
+              <li><label class="todo-item"><input type="checkbox" data-todo="arequipa-rest" /><span class="todo-text"><strong>Overige 4 nachten Arequipa boeken + NYE-diner:</strong> Oud &amp; Nieuw (31 dec – 1 jan) staat vast bij <strong>Viajero Arequipa Hostel</strong> ✅. Nog boeken: <strong>28–31 dec (3n)</strong> &amp; <strong>1–2 jan (1n)</strong> via de <a href="../hotels/" style="color: var(--primary);">hotels-shortlist</a> (liefst op loopafstand i.v.m. 11:00 check-out op 1 jan!) + NYE-diner 31 dec reserveren.</span></label></li>
+              <li><label class="todo-item"><input type="checkbox" data-todo="nachtbus-3jan" /><span class="todo-text"><strong>🌙 Nachtbus Arequipa → Cusco (zo 3 jan ~20:00) snel boeken:</strong> via <strong>redBus.pe</strong> — <strong>Civa <em>Excluciva</em> 180°</strong> (Terminal Terrestre) of <strong>Cruz del Sur <em>VIP</em> 160° Piso 1</strong> (eigen privéterminal). Zo 3 jan is einde Nieuwjaarsvakantie in Peru, dus topstoelen raken snel vol!</span></label></li>
+              <li><label class="todo-item"><input type="checkbox" data-todo="mpt-circuit2" /><span class="todo-text"><strong>Machu Picchu Team (6–10 jan bevestigd ✅):</strong> voorkeur <strong>Circuit 2</strong> doorgeven voor zodra de overheid jan 2027 vrijgeeft (verwachting: midden dec) + paspoortfoto's &amp; vegetarisch dieet herbevestigen.</span></label></li>
+              <li><label class="todo-item"><input type="checkbox" data-todo="orv-egv" /><span class="todo-text"><strong>ORV gezondheidsverklaringen afronden + reisverzekering (ma 7 dec):</strong> ORV's zijn aangevraagd ✅ — allebei direct de <strong>digitale gezondheidsverklaring</strong> in de mail invullen! Op <strong>ma 7 dec</strong> beide <strong>reisverzekeringen</strong> checken/aanpassen op werelddekking &amp; bergsport tot <strong>4.630 m</strong>.</span></label></li>
             </ul>
           </div>
 
           <div class="timeline-block amber">
-            <h3>🟡 Week van ma 7 – zo 14 december — Spullen halen, passen &amp; batterij</h3>
-            <ul>
-              <li><strong>💳 Revolut &amp; Wise + FYSIEKE PASSEN vóór wo 10 dec bestellen:</strong> één persoon heeft beide kaarten al ✅, tweede persoon rondt dit ma 7 dec af. <em>Let op:</em> bestel op tijd de <strong>fysieke pas</strong> (5–10 werkdagen levertijd) — virtuele kaarten werken niet bij Peruaanse ATM's!</li>
-              <li><strong>🛒 Gear-rondje Rotterdam:</strong> Decathlon &amp; Bever Alexandrium + Kruidvat + Coolblue/ANWB — 12 kg paklijst in huis halen &amp; waterdichte wandelschoenen direct inlopen <em>(géén vloeistoffen &gt;100 ml uit NL — DEET &amp; SPF 50 halen we ma 28 dec in Lima!)</em>.</li>
-              <li><strong>🔋 Telefoonbatterij laten vervangen</strong> (vóór de kerstdrukte — accu's lopen in de kou op 3.900 m dubbel zo snel leeg!).</li>
-              <li><strong>Overige hotels Deel 1 afronden:</strong> Lima (27–28 dec + <strong>officiële airport-transfer vanaf de nieuwe terminal</strong> i.v.m. landing 18:10 in het donker!), Colca/Yanque (2–3 jan + 2-daagse privéchauffeur via lodge), Cusco (4–6 jan &amp; vanaf 10 jan — zelfde hotel voor gratis bagageopslag, naam doorgeven voor 04:30 pick-up!).</li>
-              <li><strong>Paspoorten &amp; Gele Boekje checken:</strong> geldig t/m minstens <strong>27 juni 2027</strong> &amp; onbeschadigd, invullen in KLM Mijn Reis <em>(en <strong>origineel paspoort</strong> mee op de trek — verplicht voor Machu Picchu &amp; trein!)</em> + Gele Boekje klaarleggen voor evt. Amazone/Bolivia in Deel 2.</li>
+            <h3>🟡 Week van ma 7 – zo 14 december — Vinted, Bever/Decathlon, passen &amp; batterij</h3>
+            <ul class="todo-list">
+              <li><label class="todo-item"><input type="checkbox" data-todo="cards-physical" /><span class="todo-text"><strong>💳 Revolut &amp; Wise + FYSIEKE PASSEN vóór wo 10 dec bestellen:</strong> één persoon heeft beide al ✅, tweede rondt dit ma 7 dec af. Bestel op tijd de <strong>fysieke plastic pas</strong> (5–10 werkdagen levertijd) — virtuele kaarten werken niet bij Peruaanse ATM's!</span></label></li>
+              <li><label class="todo-item"><input type="checkbox" data-todo="vinted-hunt" /><span class="todo-text"><strong>♻️ Vinted.nl gear checken &amp; uiterlijk do 10–vr 11 dec bestellen</strong> <em>(filter NL/BE i.v.m. kerstdrukte!)</em>: check <strong>Patagonia Torrentshell 3L</strong> (echt 3L, niet oude 2.5L + foto binnenkant nek/capuchon!), <strong>fleece</strong>, <strong>Forclaz MT100 donsjasje</strong>, <strong>regenbroek met enkelrits</strong>, <strong>merino shirts</strong> (check mottengaatjes) &amp; <strong>40L backpack</strong> — directe zoekknoppen staan op de <a href="#paklijst" onclick="activateTab('paklijst')" style="color: var(--primary);">Paklijst-tab</a>!</span></label></li>
+              <li><label class="todo-item"><input type="checkbox" data-todo="bever-fit" /><span class="todo-text"><strong>👟 Bever Alexandrium (Watermanweg 311):</strong> <strong>Patagonia Torrentshell 3L</strong> passen <em>(over fleece + donsjasje!)</em> én <strong>Salomon X Ultra 4 Mid GTX</strong> testen op de hellingbaan met dikke merinosokken <em>(géén gewone lifestyle XT-6 zonder GTX in januari-modder!)</em>. Op Vinted alléén <em>Nieuw / 1–2× gedragen</em> in je exacte Bever-maat + zoolfoto, anders direct nieuw bij Bever kopen!</span></label></li>
+              <li><label class="todo-item"><input type="checkbox" data-todo="boots-breakin" /><span class="todo-text"><strong>🥾 Wandelschoenen 2 weken inlopen:</strong> loop vanaf week 7–14 dec flink op je nieuwe Salomons zodat je blaren op de 70+ km Salkantay-trek voorkomt!</span></label></li>
+              <li><label class="todo-item"><input type="checkbox" data-todo="decathlon-rest" /><span class="todo-text"><strong>🛒 Decathlon Alexandrium (Watermanweg 323) + Coolblue + Kruidvat:</strong> overige spullen halen — 40L backpack, MT100 donsjasje, <strong>nieuwe merino wandelsokken</strong>, thermokleding, regenbroek met enkelrits, <strong>2–3× drybags</strong> (heilig droge slaapset!), regenhoes, lakenzak, hoofdlampje, VS-adapter type A, powerbank &amp; Compeed/ORS <em>(géén vloeistoffen &gt;100 ml uit NL — DEET &amp; SPF 50 halen we ma 28 dec in Lima!)</em>.</span></label></li>
+              <li><label class="todo-item"><input type="checkbox" data-todo="phone-battery" /><span class="todo-text"><strong>🔋 Telefoonbatterij laten vervangen</strong> (nu doen vóór de kerstdrukte — accu's lopen in de kou op 3.900 m dubbel zo snel leeg!).</span></label></li>
+              <li><label class="todo-item"><input type="checkbox" data-todo="hotels-deel1" /><span class="todo-text"><strong>🏨 Overige hotels Deel 1 afronden:</strong> Lima (27–28 dec + <strong>officiële airport-transfer vanaf de nieuwe terminal</strong> i.v.m. landing 18:10 in het donker!), Colca/Yanque (2–3 jan + 2-daagse privéchauffeur via lodge), Cusco (4–6 jan &amp; vanaf 10 jan — zelfde hotel voor gratis bagageopslag, naam doorgeven voor 04:30 pick-up!).</span></label></li>
+              <li><label class="todo-item"><input type="checkbox" data-todo="passports-klm" /><span class="todo-text"><strong>🛂 Paspoorten &amp; Gele Boekje checken:</strong> geldig t/m minstens <strong>27 juni 2027</strong> &amp; onbeschadigd, invullen in KLM Mijn Reis <em>(en <strong>origineel paspoort</strong> mee op de trek — verplicht voor Machu Picchu &amp; trein!)</em> + Gele Boekje klaarleggen voor evt. Amazone/Bolivia in Deel 2.</span></label></li>
             </ul>
           </div>
 
           <div class="timeline-block">
-            <h3>🟢 Laatste week (zo 20 – za 26 december) — Digitaal, cash-backup &amp; thuisfront</h3>
-            <ul>
-              <li><strong>💳 Kaarten, werelddekking &amp; EUR-backup:</strong> virtuele kaarten in Apple/Google Pay + budget laden op een werkdag, NL-passen op werelddekking zetten, beide <strong>fysieke passen</strong> mee + <strong>€100–€150 aan splinternieuwe, onbeschadigde EUR-biljetten</strong> als nood-backup.</li>
-              <li><strong>📶 Airalo eSIM (Peru) + 📱 volledige mobiel-check:</strong>
-                check eSIM-compatibiliteit &amp; simlockvrij (<code>*#06#</code> → <code>EID</code> zichtbaar), test nieuwe batterij, installeer Airalo vóór vertrek (pas aanzetten in Lima: <em>dataroaming AAN op Airalo, UIT op NL-sim</em>, maar laat NL-sim aan voor 2FA-SMS!).
-              </li>
-              <li><strong>Offline &amp; regenseizoen-regel:</strong> Google Maps, AllTrails/Maps.me (Salkantay), Spaans offline in Google Translate, en offline kopieën van alle tickets/paspoorten op beide telefoons. <em>Tip Deel 2:</em> zorg dat je <strong>uiterlijk vr 22 jan</strong> terug in Lima bent i.v.m. regenseizoen-vertragingen vóór de terugvlucht op za 23 jan!</li>
-              <li><strong>🏠 Thuisfront &amp; Schiphol (zo 27 dec):</strong> CV op vorststand (~14–15 °C), ventilatieroosters/ramen dicht i.v.m. 31 dec vuurwerk, post/planten/sleutelbeheer, eventuele vaste medicatie (4+ weken, handbagage), en NS/vervoer naar Schiphol checken (~08:30 op Schiphol zijn). <strong>Za 26 dec 05:40:</strong> online inchecken!</li>
+            <h3>🟢 Laatste week (zo 20 – za 26 december) — Digitaal, apps, cash-backup &amp; thuisfront</h3>
+            <ul class="todo-list">
+              <li><label class="todo-item"><input type="checkbox" data-todo="money-prep" /><span class="todo-text"><strong>💳 Kaarten, werelddekking &amp; EUR-backup:</strong> virtuele kaarten in Apple/Google Pay + budget laden op een werkdag, NL-passen op werelddekking zetten, beide <strong>fysieke passen</strong> mee + <strong>€100–€150 aan splinternieuwe, onbeschadigde EUR-biljetten</strong> als nood-backup.</span></label></li>
+              <li><label class="todo-item"><input type="checkbox" data-todo="apps-esim" /><span class="todo-text"><strong>📶 Airalo eSIM + 📱 alle Peru-apps inloggen &amp; SMS-verifiëren in NL:</strong> check <code>*#06#</code> (<code>EID</code> zichtbaar), installeer Airalo vóór vertrek (pas aanzetten in Lima: <em>dataroaming AAN op Airalo, UIT op NL-sim</em>, NL-sim aan voor 2FA-SMS!) + log alle apps hieronder alvast in op beide telefoons.</span></label></li>
+              <li><label class="todo-item"><input type="checkbox" data-todo="offline-maps" /><span class="todo-text"><strong>🗺️ Offline kaarten &amp; regenseizoen-regel:</strong> Google Maps, Organic Maps (heel Peru!), Spaans offline in Google Translate, en offline kopieën van alle tickets/paspoorten op beide telefoons. <em>Regel Deel 2:</em> uiterlijk <strong>vr 22 jan</strong> terug in Lima i.v.m. regenseizoen-vertragingen!</span></label></li>
+              <li><label class="todo-item"><input type="checkbox" data-todo="home-schiphol" /><span class="todo-text"><strong>🏠 Thuisfront &amp; Schiphol (zo 27 dec):</strong> CV op vorststand (~14–15 °C), ventilatieroosters/ramen dicht i.v.m. 31 dec vuurwerk, post/planten/sleutelbeheer, eventuele vaste medicatie (4+ weken, handbagage), en NS/vervoer naar Schiphol checken (~08:30 op Schiphol zijn). <strong>Za 26 dec 05:40:</strong> online inchecken!</span></label></li>
             </ul>
           </div>
         </div>
@@ -1348,6 +1357,38 @@
       saveChecked();
       renderPack();
     });
+
+    // Interactive checklist for #planning (persisted in localStorage)
+    let planDone = {};
+    try { planDone = JSON.parse(localStorage.getItem("peru-plan-v1") || "{}"); } catch (_) { planDone = {}; }
+    const planBoxes = Array.from(document.querySelectorAll('input[data-todo]'));
+    function syncPlanUI() {
+      let doneCount = 0;
+      planBoxes.forEach((cb) => {
+        const isDone = Boolean(planDone[cb.dataset.todo]);
+        cb.checked = isDone;
+        cb.closest(".todo-item")?.classList.toggle("done", isDone);
+        if (isDone) doneCount++;
+      });
+      const badge = document.getElementById("planProgressBadge");
+      if (badge) badge.textContent = `Afgevinkt: ${doneCount} / ${planBoxes.length}`;
+    }
+    planBoxes.forEach((cb) => {
+      cb.addEventListener("change", () => {
+        planDone[cb.dataset.todo] = cb.checked;
+        try { localStorage.setItem("peru-plan-v1", JSON.stringify(planDone)); } catch (_) {}
+        syncPlanUI();
+      });
+    });
+    const resetPlanBtn = document.getElementById("resetPlanBtn");
+    if (resetPlanBtn) {
+      resetPlanBtn.addEventListener("click", () => {
+        planDone = {};
+        try { localStorage.setItem("peru-plan-v1", "{}"); } catch (_) {}
+        syncPlanUI();
+      });
+    }
+    syncPlanUI();
 
     function activateTab(tabId) {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
