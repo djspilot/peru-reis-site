@@ -442,18 +442,18 @@
   },
   "hotels": {
     "lima": {
-      "tabLabel": "Lima (27–28 dec)",
-      "title": "🏨 Hotels in Lima (Miraflores & Barranco)",
-      "subtitle": "1 nacht na landing op zo 27 dec (18:10) — rustig slapen, overdag stad + Inkafarma (Acetazolamida, SPF, DEET) en 's avonds vliegen naar Arequipa.",
+      "tabLabel": "Lima (27–28 dec ✅)",
+      "title": "🏨 Hotels in Lima (Casa Porta geboekt ✅)",
+      "subtitle": "✅ Geboekt: Casa Porta (Miraflores, 27–28 dec, gratis annuleren)! Hieronder staan ook onze alternatieven in Miraflores & Barranco mocht je ooit willen switchen.",
       "bookingLocation": "Miraflores, Lima, Peru",
       "googleBase": "hotels in Miraflores Barranco Lima",
       "dateOptions": [
-        { "id": "lima-1", "label": "zo 27 – ma 28 dec (1 nacht)", "short": "27–28 dec", "checkin": "2026-12-27", "checkout": "2026-12-28", "googleDates": "December 27 2026 to December 28 2026" }
+        { "id": "lima-1", "label": "zo 27 – ma 28 dec (1 nacht — Casa Porta ✅)", "short": "27–28 dec", "checkin": "2026-12-27", "checkout": "2026-12-28", "googleDates": "December 27 2026 to December 28 2026" }
       ],
       "tips": [
+        "<strong>✅ Geboekt: Casa Porta (Miraflores, 27–28 dec, gratis annuleren)!</strong> Regel nog wel een officiële airport-pickup vanaf de nieuwe terminal i.v.m. landing om 18:10 in het donker.",
         "<strong>Geen 18% btw (IGV):</strong> op vertoon van je paspoort bij check-in vervalt de 18% Peruaanse btw.",
-        "<strong>Locatie-tip:</strong> Miraflores (vlak bij La Mar &amp; Inkafarma) of Barranco (bohemien &amp; Isolina) — allebei veilig, loopbaar en ~1–1,5 uur van het nieuwe Jorge Chávez Airport.",
-        "<strong>Bagage op ma 28 dec:</strong> na check-out kun je je 40L backpack gratis bij de receptie laten staan tot je rond 15:30–16:00 richting het vliegveld vertrekt!"
+        "<strong>Bagage op ma 28 dec:</strong> na check-out kun je je 40L backpack bij de receptie laten staan tot je rond 13:30 richting het vliegveld vertrekt voor LA2115 (16:55)!"
       ],
       "items": [
         {
@@ -543,23 +543,22 @@
       ]
     },
     "arequipa": {
-      "tabLabel": "Arequipa (28 dec–2 jan)",
-      "title": "🏨 Hotels in Arequipa (Oud & Nieuw)",
-      "subtitle": "Onze 6 beste opties in het historisch centrum van Arequipa (2.300 m) — met foto, eerlijke voor- en nadelen per hotel en directe live beschikbaarheidscheck.",
+      "tabLabel": "Arequipa (4/5 nachten ✅)",
+      "title": "🏨 Hotels in Arequipa (nog 1 nacht open: 1–2 jan!)",
+      "subtitle": "✅ Geboekt: Las Torres de Ugarte (28–31 dec, gratis annuleren) & Viajero Arequipa Hostel (31 dec – 1 jan, Oud & Nieuw)! Alleen vr 1 – za 2 jan (1 nacht bijkomen) staat nog open.",
       "bookingLocation": "Arequipa, Peru",
       "googleBase": "hotels in Arequipa",
-      "defaultCheckin": "2026-12-28",
+      "defaultCheckin": "2027-01-01",
       "checkout": "2027-01-02",
       "dateOptions": [
-        { "id": "aqp-3n", "label": "ma 28 – do 31 dec (3 nachten vóór NYE)", "short": "28–31 dec", "checkin": "2026-12-28", "checkout": "2026-12-31", "googleDates": "December 28 2026 to December 31 2026" },
-        { "id": "aqp-1jan", "label": "vr 1 – za 2 jan (1 nacht bijkomen)", "short": "1–2 jan", "checkin": "2027-01-01", "checkout": "2027-01-02", "googleDates": "January 1 2027 to January 2 2027" },
-        { "id": "aqp-5n", "label": "ma 28 dec – za 2 jan (hele 5 nachten)", "short": "28 dec – 2 jan", "checkin": "2026-12-28", "checkout": "2027-01-02", "googleDates": "December 28 2026 to January 2 2027" },
-        { "id": "aqp-1n", "label": "zo 3 – ma 4 jan (terugkom-nacht na Colca)", "short": "3–4 jan", "checkin": "2027-01-03", "checkout": "2027-01-04", "googleDates": "January 3 2027 to January 4 2027" }
+        { "id": "aqp-1jan", "label": "vr 1 – za 2 jan (1 nacht nog open!)", "short": "1–2 jan", "checkin": "2027-01-01", "checkout": "2027-01-02", "googleDates": "January 1 2027 to January 2 2027" },
+        { "id": "aqp-3n", "label": "ma 28 – do 31 dec (Las Torres de Ugarte ✅)", "short": "28–31 dec", "checkin": "2026-12-28", "checkout": "2026-12-31", "googleDates": "December 28 2026 to December 31 2026" },
+        { "id": "aqp-5n", "label": "ma 28 dec – za 2 jan (hele 5 nachten)", "short": "28 dec – 2 jan", "checkin": "2026-12-28", "checkout": "2027-01-02", "googleDates": "December 28 2026 to January 2 2027" }
       ],
       "tips": [
-        "<strong>✅ Oud &amp; Nieuw-nacht (do 31 dec – vr 1 jan) geboekt!</strong> We slapen met NYE in <strong>Viajero Arequipa Hostel</strong> (Calle Jerusalén 317, 2 blokken van Plaza de Armas). Nog open: <strong>28–31 dec (3 nachten)</strong> en <strong>1–2 jan (1 nacht)</strong>!",
-        "<strong>Geen 18% btw (IGV):</strong> als buitenlandse toerist (&lt;60 dagen in Peru) betaal je op vertoon van je paspoort géén 18% btw over hotelovernachtingen.",
-        "<strong>Check 31 december:</strong> let bij eventueel omboeken op of er een verplicht Oud &amp; Nieuw-galadiner bij zit."
+        "<strong>✅ 4 van 5 nachten geboekt!</strong> <strong>Las Torres de Ugarte</strong> (ma 28 – do 31 dec, gratis annuleren) &amp; <strong>Viajero Arequipa Hostel</strong> (do 31 dec – vr 1 jan, Oud &amp; Nieuw) liggen op loopafstand van elkaar!",
+        "<strong>Nog 1 losse nacht open (vr 1 – za 2 jan):</strong> check of <em>Las Torres de Ugarte</em> of <em>Viajero</em> nog 1 nacht vrij heeft, of kies een hotel uit de shortlist hierboven.",
+        "<strong>Geen 18% btw (IGV):</strong> als buitenlandse toerist (&lt;60 dagen in Peru) betaal je op vertoon van je paspoort géén 18% btw over hotelovernachtingen."
       ],
       "items": [
         {
