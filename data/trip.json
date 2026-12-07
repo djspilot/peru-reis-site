@@ -930,7 +930,7 @@
       { "when": "16:55 → 18:25", "flight": "LATAM LA2115", "badge": "✅ Geboekt!", "badgeTone": "green", "highlight": true, "p1": "€137", "p2": "€275", "note": "Geboekt! ~13:30 vertrekken uit Miraflores/Barranco → ~19:00 in het hotel in Arequipa, rustig eten & op tijd slapen op 2.300 m." }
     ],
     "aqpToCuz": [
-      { "when": "zo 3 jan 21:00 → ma 4 jan 08:00", "flight": "🌙 Tauro Bus Perú (BUS CAMA)", "badge": "✅ GEBOEKT!", "badgeTone": "green", "highlight": true, "p1": "S/ 104", "p2": "S/ 208 (~€53)", "note": "Geboekt via redBus! Vertrek Terminal Terrestre Arequipa (uiterlijk 20:15 aanwezig + origineel paspoort & paar soles cash voor terminal-fee) → aankomst 08:00 Terminal Terrestre Cusco." },
+      { "when": "zo 3 jan 21:00 → ma 4 jan 08:00", "flight": "🌙 Tauro Bus Perú (BUS CAMA)", "badge": "✅ GEBOEKT!", "badgeTone": "green", "highlight": true, "p1": "S/ 104", "p2": "S/ 208 (~€53)", "note": "Geboekt via redBus! Vertrek Terminal Terrestre Arequipa Balie B-13 (60 min vooraf = 20:00 aanwezig met geprinte + digitale voucher, origineel paspoort & paar soles cash voor terminal-fee) → aankomst 08:00 Terminal Wanchaq Cusco (Counter A-2)." },
       { "when": "Alternatief: ma 4 jan 14:00 → 15:00", "flight": "LATAM LA2321 (vlucht)", "p1": "€65", "p2": "€130+", "note": "Overgeslagen — de nachtbus scheelt €80+ én een extra hotelnacht in Arequipa!" }
     ],
     "colcaTransfer": [
@@ -969,7 +969,7 @@
       { "id": "powerbank", "group": "Elektronica (altijd in handbagage!)", "name": "Powerbank 10.000–20.000 mAh", "g": 320, "mode": "bag", "tags": ["bag", "duffel", "shop"], "badge": "Coolblue" },
       { "id": "charger", "group": "Elektronica (altijd in handbagage!)", "name": "Compacte multi-USB GaN-lader + kabels", "g": 200, "mode": "bag", "tags": ["bag", "shop"], "badge": "Coolblue" },
       { "id": "adapter", "group": "Elektronica (altijd in handbagage!)", "name": "VS-reisadapter (type A, voor geaarde NL-stekkers)", "g": 80, "mode": "bag", "tags": ["bag", "shop"], "badge": "ANWB/Coolblue" },
-      { "id": "earbuds", "group": "Elektronica (altijd in handbagage!)", "name": "Oortjes + paspoort/passen/telefoon", "g": 100, "mode": "bag", "tags": ["bag"], "badge": "" },
+      { "id": "earbuds", "group": "Elektronica (altijd in handbagage!)", "name": "Oortjes + paspoort/passen + geprint mapje (redBus-voucher & nood-A4)", "g": 120, "mode": "bag", "tags": ["bag"], "badge": "Printen!" },
       { "id": "solid-soap", "group": "Toilet (<100 ml) & Reisapotheek", "name": "Shampoo bar + zeepbar + tandenborstel + mini-tandpasta", "g": 260, "mode": "bag", "tags": ["bag", "duffel", "shop"], "badge": "Geen vloeistof!" },
       { "id": "liquids-1l", "group": "Toilet (<100 ml) & Reisapotheek", "name": "1L ziplock: mini-deo, lippenbalsem SPF, mini-SPF, desinfectie", "g": 220, "mode": "bag", "tags": ["bag", "shop"], "badge": "Kruidvat ≤100ml" },
       { "id": "meds", "group": "Toilet (<100 ml) & Reisapotheek", "name": "Compeed, sporttape, ORS, loperamide, paracetamol/ibuprofen, vochtige doekjes", "g": 340, "mode": "bag", "tags": ["bag", "duffel", "shop"], "badge": "Kruidvat" },
