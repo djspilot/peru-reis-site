@@ -6,28 +6,20 @@
   <title>Inpakken, Vluchten &amp; Regelen — Peru Reisgids</title>
   <style>
     :root {
-      --bg: #131312;
-      --fg: #f4f3ef;
-      --card: #1c1c1a;
-      --sec: #252522;
-      --muted-fg: #a3a199;
-      --border: #31312c;
-      --radius: 12px;
-      --primary: #2f9e79;
-      --primary-fg: #ffffff;
-      --c-amber: #d49428;
-      --c-pro: #2f9e79;
-      --c-con: #d96348;
-      --c-purple: #8b6bc6;
-    }
-
-    [data-theme="light"] {
-      --bg: #f6f4ef;
-      --fg: #1b1b18;
+      color-scheme: light;
+      --bg: #faf8f4;
+      --fg: #1b1a17;
       --card: #ffffff;
-      --sec: #f0ede6;
-      --muted-fg: #5e5d56;
-      --border: #dedad0;
+      --sec: #f4f1ea;
+      --muted-fg: #4e4c45;
+      --border: #e5e0d5;
+      --radius: 14px;
+      --primary: #1f7a5c;
+      --primary-fg: #ffffff;
+      --c-amber: #a16207;
+      --c-pro: #1f7a5c;
+      --c-con: #c2412c;
+      --c-purple: #6d4ec4;
     }
 
     * { box-sizing: border-box; }
@@ -618,7 +610,6 @@
         <a href="../hotels/">🏨 Hotels Deel 1</a>
         <a href="./" class="active">🎒 Inpakken &amp; Regelen</a>
         <a href="../kaart/">🗺️ Interactieve Kaart</a>
-        <button id="themeBtn" type="button">🌙 Donker</button>
       </nav>
     </div>
   </header>
@@ -1802,16 +1793,6 @@
     if (["paklijst", "vluchten", "orv", "planning"].includes(initialHash)) {
       activateTab(initialHash);
     }
-
-    const themeBtn = document.getElementById("themeBtn");
-    function applyTheme(t) {
-      document.documentElement.setAttribute("data-theme", t);
-      themeBtn.textContent = t === "light" ? "🌙 Donker" : "☀️ Licht";
-      try { localStorage.setItem("peru-site-theme-v2", t); } catch (_) {}
-    }
-    const savedTheme = (() => { try { return localStorage.getItem("peru-site-theme-v2"); } catch (_) { return null; } })();
-    applyTheme(savedTheme || "light");
-    themeBtn.addEventListener("click", () => applyTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light"));
 
     async function init() {
       try {

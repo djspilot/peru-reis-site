@@ -6,27 +6,19 @@
   <title>Hotels Deel 1 (Lima, Arequipa, Colca &amp; Cusco) — Peru Reisgids</title>
   <style>
     :root {
-      --bg: #131312;
-      --fg: #f4f3ef;
-      --card: #1c1c1a;
-      --sec: #252522;
-      --muted-fg: #a3a199;
-      --border: #31312c;
-      --radius: 12px;
-      --primary: #2f9e79;
-      --primary-fg: #ffffff;
-      --c-amber: #d49428;
-      --c-pro: #2f9e79;
-      --c-con: #d96348;
-    }
-
-    [data-theme="light"] {
-      --bg: #f6f4ef;
-      --fg: #1b1b18;
+      color-scheme: light;
+      --bg: #faf8f4;
+      --fg: #1b1a17;
       --card: #ffffff;
-      --sec: #f0ede6;
-      --muted-fg: #5e5d56;
-      --border: #dedad0;
+      --sec: #f4f1ea;
+      --muted-fg: #4e4c45;
+      --border: #e5e0d5;
+      --radius: 14px;
+      --primary: #1f7a5c;
+      --primary-fg: #ffffff;
+      --c-amber: #a16207;
+      --c-pro: #1f7a5c;
+      --c-con: #c2412c;
     }
 
     * { box-sizing: border-box; }
@@ -485,7 +477,6 @@
         <a href="./" class="active">🏨 Hotels Deel 1</a>
         <a href="../voorbereiding/">🎒 Inpakken &amp; Regelen</a>
         <a href="../kaart/">🗺️ Interactieve Kaart</a>
-        <button id="themeBtn" type="button">🌙 Donker</button>
       </nav>
     </div>
   </header>
@@ -645,16 +636,6 @@
       document.getElementById("tipsTitle").textContent = `💡 Slimme boekingstips voor ${city.tabLabel}:`;
       document.getElementById("tipsList").innerHTML = (city.tips || []).map((t) => `<li>${t}</li>`).join("");
     }
-
-    const themeBtn = document.getElementById("themeBtn");
-    function applyTheme(t) {
-      document.documentElement.setAttribute("data-theme", t);
-      themeBtn.textContent = t === "light" ? "🌙 Donker" : "☀️ Licht";
-      try { localStorage.setItem("peru-site-theme-v2", t); } catch (_) {}
-    }
-    const saved = (() => { try { return localStorage.getItem("peru-site-theme-v2"); } catch (_) { return null; } })();
-    applyTheme(saved || "light");
-    themeBtn.addEventListener("click", () => applyTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light"));
 
     async function init() {
       try {

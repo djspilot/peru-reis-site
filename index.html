@@ -6,29 +6,21 @@
   <title>Peru Reisgids (27 dec – 23 jan)</title>
   <style>
     :root {
-      --bg: #131312;
-      --fg: #f4f3ef;
-      --card: #1c1c1a;
-      --sec: #252522;
-      --muted-fg: #a3a199;
-      --border: #31312c;
-      --radius: 12px;
-      --primary: #2f9e79;
-      --primary-fg: #ffffff;
-      --c-gray: #7f7e78;
-      --c-green: #2f9e79;
-      --c-trek: #d96348;
-      --c-purple: #8b6bc6;
-      --c-amber: #d49428;
-    }
-
-    [data-theme="light"] {
-      --bg: #f6f4ef;
-      --fg: #1b1b18;
+      color-scheme: light;
+      --bg: #faf8f4;
+      --fg: #1b1a17;
       --card: #ffffff;
-      --sec: #f0ede6;
-      --muted-fg: #5e5d56;
-      --border: #dedad0;
+      --sec: #f4f1ea;
+      --muted-fg: #4e4c45;
+      --border: #e5e0d5;
+      --radius: 14px;
+      --primary: #1f7a5c;
+      --primary-fg: #ffffff;
+      --c-gray: #6b685f;
+      --c-green: #1f7a5c;
+      --c-trek: #c2412c;
+      --c-purple: #6d4ec4;
+      --c-amber: #a16207;
     }
 
     * { box-sizing: border-box; }
@@ -476,7 +468,6 @@
         <a href="./hotels/">🏨 Hotels Deel 1</a>
         <a href="./voorbereiding/">🎒 Inpakken &amp; Regelen</a>
         <a href="./kaart/">🗺️ Interactieve Kaart</a>
-        <button id="themeBtn" type="button" title="Wissel licht/donker thema">🌙 Donker</button>
       </nav>
     </div>
   </header>
@@ -508,6 +499,167 @@
     </section>
 
     <section class="box" id="placeDetail"></section>
+
+    <section class="box" id="deel2">
+      <div class="section-head">
+        <div>
+          <h2 class="sec-title" style="margin-bottom:4px !important;">🧭 Deel 2 Vergelijker — ma 11 t/m za 23 januari (12 open dagen)</h2>
+          <span class="section-hint">Na Machu Picchu kiezen jullie op gevoel. Klik op een route of tijdlijn voor timing &amp; voorbereiding.</span>
+        </div>
+      </div>
+
+      <div class="d2-cards">
+        <div class="d2-card active" data-d2="1" role="button" tabindex="0">
+          <div class="d2-card-top">
+            <span class="d2-name">1. Jungle + Zon</span>
+            <span class="d2-pill">Meeste contrast</span>
+          </div>
+          <div class="d2-route">Cusco → Amazone (Tambopata) → Paracas/Huacachina → Lima</div>
+          <div class="d2-metrics">
+            <div class="d2-m-row">
+              <div class="d2-m-top"><span class="d2-m-lbl">Budget (2p, 12d)</span><span class="d2-m-val">~€1.700–2.300</span></div>
+              <div class="d2-bar"><div class="d2-fill" style="width:68%;background:var(--c-blue);"></div></div>
+            </div>
+            <div class="d2-m-row">
+              <div class="d2-m-top"><span class="d2-m-lbl">Reisdruk</span><span class="d2-m-val">Gemiddeld</span></div>
+              <div class="d2-bar"><div class="d2-fill" style="width:55%;background:var(--primary);"></div></div>
+            </div>
+            <div class="d2-m-row">
+              <div class="d2-m-top"><span class="d2-m-lbl">Januari-weer</span><span class="d2-m-val">8 / 10</span></div>
+              <div class="d2-bar"><div class="d2-fill" style="width:80%;background:var(--c-amber);"></div></div>
+            </div>
+          </div>
+          <ul class="d2-pros">
+            <li><strong>Plus:</strong> 3 totaal verschillende werelden (Andes, regenwoud, zon 28 °C)</li>
+            <li><strong>Let op:</strong> Mooiste jungle-lodges best 1–2 wk vooraf boeken</li>
+          </ul>
+        </div>
+
+        <div class="d2-card" data-d2="2" role="button" tabindex="0">
+          <div class="d2-card-top">
+            <span class="d2-name">2. Bolivia &amp; Uyuni</span>
+            <span class="d2-pill">Meest episch</span>
+          </div>
+          <div class="d2-route">Cusco → Titicaca → La Paz → Salar de Uyuni → vlucht Lima</div>
+          <div class="d2-metrics">
+            <div class="d2-m-row">
+              <div class="d2-m-top"><span class="d2-m-lbl">Budget (2p, 12d)</span><span class="d2-m-val">~€1.900–2.600</span></div>
+              <div class="d2-bar"><div class="d2-fill" style="width:82%;background:var(--c-purple);"></div></div>
+            </div>
+            <div class="d2-m-row">
+              <div class="d2-m-top"><span class="d2-m-lbl">Reisdruk</span><span class="d2-m-val">Hoog</span></div>
+              <div class="d2-bar"><div class="d2-fill" style="width:88%;background:var(--c-con);"></div></div>
+            </div>
+            <div class="d2-m-row">
+              <div class="d2-m-top"><span class="d2-m-lbl">Januari-weer</span><span class="d2-m-val">7.5 / 10*</span></div>
+              <div class="d2-bar"><div class="d2-fill" style="width:75%;background:var(--c-amber);"></div></div>
+            </div>
+          </div>
+          <ul class="d2-pros">
+            <li><strong>Plus:</strong> Januari = hét <strong>spiegeleffect</strong> op Salar de Uyuni</li>
+            <li><strong>Let op:</strong> Extra vluchten/grens, 3.700 m kou, Gele Boekje + USD</li>
+          </ul>
+        </div>
+
+        <div class="d2-card" data-d2="3" role="button" tabindex="0">
+          <div class="d2-card-top">
+            <span class="d2-name">3. Vallei &amp; Kust</span>
+            <span class="d2-pill">Meest relaxt</span>
+          </div>
+          <div class="d2-route">Heilige Vallei (spa) → Paracas &amp; Huacachina → culinair Lima</div>
+          <div class="d2-metrics">
+            <div class="d2-m-row">
+              <div class="d2-m-top"><span class="d2-m-lbl">Budget (2p, 12d)</span><span class="d2-m-val">~€1.200–1.700</span></div>
+              <div class="d2-bar"><div class="d2-fill" style="width:45%;background:var(--c-amber);"></div></div>
+            </div>
+            <div class="d2-m-row">
+              <div class="d2-m-top"><span class="d2-m-lbl">Reisdruk</span><span class="d2-m-val">Laag (chill)</span></div>
+              <div class="d2-bar"><div class="d2-fill" style="width:28%;background:var(--primary);"></div></div>
+            </div>
+            <div class="d2-m-row">
+              <div class="d2-m-top"><span class="d2-m-lbl">Januari-weer</span><span class="d2-m-val">9 / 10</span></div>
+              <div class="d2-bar"><div class="d2-fill" style="width:90%;background:var(--primary);"></div></div>
+            </div>
+          </div>
+          <ul class="d2-pros">
+            <li><strong>Plus:</strong> Zonnig zomerweer (28 °C), weinig reizen, top eten &amp; bijkomen</li>
+            <li><strong>Let op:</strong> 100% last-minute te boeken, nul voorbereidingsdruk</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="d2-gantt">
+        <div class="d2-gantt-head">
+          <span class="d2-gantt-title">Dag-voor-dag indeling (ma 11 – vr 22 jan, za 23 = vlucht 20:10)</span>
+          <span class="d2-gantt-note">Altijd uiterlijk vr 22 jan in Lima!</span>
+        </div>
+        <div class="d2-days-axis">
+          <div></div>
+          <div class="d2-days-grid">
+            <span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span>
+          </div>
+        </div>
+        <div class="d2-tl-rows">
+          <div class="d2-tl-row active" data-d2="1" role="button" tabindex="0">
+            <span class="d2-tl-lbl">1. Jungle + Zon</span>
+            <div class="d2-tl-track">
+              <div class="d2-seg" style="grid-column:span 2;background:var(--primary);">Cusco/Vallei</div>
+              <div class="d2-seg" style="grid-column:span 4;background:var(--c-blue);">Amazone (Tambopata)</div>
+              <div class="d2-seg" style="grid-column:span 3;background:var(--c-amber);">Paracas/Ica</div>
+              <div class="d2-seg" style="grid-column:span 3;background:var(--c-rose);">Lima</div>
+            </div>
+          </div>
+          <div class="d2-tl-row" data-d2="2" role="button" tabindex="0">
+            <span class="d2-tl-lbl">2. Bolivia/Uyuni</span>
+            <div class="d2-tl-track">
+              <div class="d2-seg" style="grid-column:span 1;background:var(--primary);">CUZ</div>
+              <div class="d2-seg" style="grid-column:span 2;background:var(--c-purple);">Titicaca</div>
+              <div class="d2-seg" style="grid-column:span 2;background:#5b8c2a;">La Paz</div>
+              <div class="d2-seg" style="grid-column:span 4;background:var(--c-blue);">Salar de Uyuni</div>
+              <div class="d2-seg" style="grid-column:span 1;background:#5b8c2a;">LPB</div>
+              <div class="d2-seg" style="grid-column:span 2;background:var(--c-rose);">Lima</div>
+            </div>
+          </div>
+          <div class="d2-tl-row" data-d2="3" role="button" tabindex="0">
+            <span class="d2-tl-lbl">3. Vallei &amp; Kust</span>
+            <div class="d2-tl-track">
+              <div class="d2-seg" style="grid-column:span 3;background:var(--primary);">Heilige Vallei</div>
+              <div class="d2-seg" style="grid-column:span 5;background:var(--c-amber);">Paracas, Huacachina &amp; Ica</div>
+              <div class="d2-seg" style="grid-column:span 4;background:var(--c-rose);">Lima (culinair &amp; strand)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d2-tabs">
+        <button class="d2-tab active" data-d2="1" type="button">1. Jungle + Zon</button>
+        <button class="d2-tab" data-d2="2" type="button">2. Bolivia &amp; Uyuni</button>
+        <button class="d2-tab" data-d2="3" type="button">3. Vallei &amp; Kust</button>
+      </div>
+      <div class="d2-detail" id="d2Detail"></div>
+
+      <div class="d2-questions">
+        <h3 class="sub-title" style="margin-top:0 !important;">🤔 4 vragen om samen scherp te krijgen</h3>
+        <div class="d2-q-grid">
+          <div class="d2-q-card">
+            <div class="d2-q-title">1. Warmte of nog meer hoogte?</div>
+            <p class="d2-q-body">Na 5 dagen Salkantay-kou &amp; regen: snak je naar 28 °C zon aan de kust (of warm regenwoud), of heb je zin in nog een week 3.700 m kou in Bolivia?</p>
+          </div>
+          <div class="d2-q-card">
+            <div class="d2-q-title">2. Hoeveel reisdagen voelen nog leuk?</div>
+            <p class="d2-q-body">Deel 1 is al vol (Lima → Arequipa → Colca → nachtbus → Cusco → 5d trek). Wil je 2× extra vliegen + grens (Bolivia), of liever langer op één plek?</p>
+          </div>
+          <div class="d2-q-card">
+            <div class="d2-q-title">3. Welk budget voelt lekker voor 12 dagen?</div>
+            <p class="d2-q-body">Reken samen op ~€1.200–1.700 (Vallei &amp; Kust), ~€1.700–2.300 (Jungle + Zon all-in lodge) of ~€1.900–2.600 (Bolivia incl. extra vluchten).</p>
+          </div>
+          <div class="d2-q-card">
+            <div class="d2-q-title">4. Wat nu checken vs. in Cusco kiezen?</div>
+            <p class="d2-q-body">Alleen bij <strong>Bolivia</strong> (vluchten + Gele Boekje/USD), top-<strong>Tambopata lodge</strong> of <strong>Maido/Central</strong> in Lima is vooruit checken slim. De rest kan 10–11 jan in Cusco!</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <div class="footer">
       Publieke reisgids zonder persoonlijke boekingsgegevens • Gevoed uit <code>data/trip.json</code> • <a href="./voorbereiding/" style="color: var(--primary);">12 kg Paklijst &amp; Vluchten →</a>
@@ -677,19 +829,42 @@
       renderDetail();
     };
 
-    // Light / Dark theme toggle (default: crisp sunlit light mode)
-    const themeBtn = document.getElementById("themeBtn");
-    function applyTheme(t) {
-      document.documentElement.setAttribute("data-theme", t);
-      themeBtn.textContent = t === "light" ? "🌙 Donker" : "☀️ Licht";
-      try { localStorage.setItem("peru-site-theme-v2", t); } catch (_) {}
+    // Deel 2 interactive comparator
+    const D2_DETAILS = {
+      "1": {
+        main: "<strong>1. Jungle + Zon:</strong> Directe 1u-vlucht Cusco → Puerto Maldonado (Tambopata-lodge incl. maaltijden, boot &amp; gids), daarna doorvliegen naar Lima en 3–4 dagen zon pakken bij Paracas/Huacachina.",
+        sub: "Wanneer beslissen? Kan prima nog in Cusco (10–11 jan), al zijn de mooiste kleinschalige Tambopata-lodges (Refugio Amazonas / Posada Amazonas) fijner als je ~1–2 weken vooraf kijkt."
+      },
+      "2": {
+        main: "<strong>2. Bolivia &amp; Salar de Uyuni:</strong> Alleen kiezen als jullie na de Salkantay-trek nog barsten van de energie én nog een week op ~3.700 m hoogte willen blijven. Het spiegeleffect op de zoutvlakte in januari is uniek in de wereld!",
+        sub: "Let op: vlucht La Paz → Lima + BoA La Paz → Uyuni lopen snel op als je laat boekt — als Bolivia serieus kans maakt, nu vast vluchtprijzen checken en Gele Boekje + schone USD-briefjes meenemen."
+      },
+      "3": {
+        main: "<strong>3. Heilige Vallei &amp; Warme Kust:</strong> Geen stress, slechts 1 binnenlandse vlucht (Cusco → Lima), zonnig zomerweer van 28 °C en ruim de tijd voor toprestaurants in Lima (Maido, Mérito, Isolina, Rafael).",
+        sub: "Wanneer beslissen? 100% ter plekke in Cusco te regelen! Alleen als jullie bij Maido of Central willen eten op 21–22 jan, is nu vast een tafel checken slim."
+      }
+    };
+
+    function selectDeel2(k) {
+      document.querySelectorAll("[data-d2]").forEach((el) => {
+        el.classList.toggle("active", el.dataset.d2 === k);
+      });
+      const box = document.getElementById("d2Detail");
+      if (box && D2_DETAILS[k]) {
+        box.innerHTML = `<div>${D2_DETAILS[k].main}</div><div class="d2-detail-sub">${D2_DETAILS[k].sub}</div>`;
+      }
     }
-    const savedTheme = (() => { try { return localStorage.getItem("peru-site-theme-v2"); } catch (_) { return null; } })();
-    applyTheme(savedTheme || "light");
-    themeBtn.addEventListener("click", () => {
-      const cur = document.documentElement.getAttribute("data-theme");
-      applyTheme(cur === "light" ? "dark" : "light");
+
+    document.querySelectorAll("[data-d2]").forEach((el) => {
+      el.addEventListener("click", () => selectDeel2(el.dataset.d2));
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          selectDeel2(el.dataset.d2);
+        }
+      });
     });
+    selectDeel2("1");
 
     async function init() {
       try {

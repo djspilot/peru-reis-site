@@ -7,30 +7,22 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <style>
     :root {
-      --bg: #131312;
-      --fg: #f4f3ef;
-      --card: #1c1c1a;
-      --sec: #252522;
-      --muted-fg: #a3a199;
-      --border: #31312c;
-      --radius: 12px;
-      --primary: #2f9e79;
-      --primary-fg: #ffffff;
-      --phase-aankomst: #7c7b75;
-      --phase-acclimatiseren: #2f9e79;
-      --phase-reserve: #6b7280;
-      --phase-trek: #d96348;
-      --phase-beslissen: #8b6bc6;
-      --phase-idea: #d99b26;
-    }
-
-    [data-theme="light"] {
-      --bg: #f6f4ef;
-      --fg: #1b1b18;
+      color-scheme: light;
+      --bg: #faf8f4;
+      --fg: #1b1a17;
       --card: #ffffff;
-      --sec: #f0ede6;
-      --muted-fg: #5e5d56;
-      --border: #dedad0;
+      --sec: #f4f1ea;
+      --muted-fg: #4e4c45;
+      --border: #e5e0d5;
+      --radius: 14px;
+      --primary: #1f7a5c;
+      --primary-fg: #ffffff;
+      --phase-aankomst: #6b685f;
+      --phase-acclimatiseren: #1f7a5c;
+      --phase-reserve: #57606a;
+      --phase-trek: #c2412c;
+      --phase-beslissen: #6d4ec4;
+      --phase-idea: #b47409;
     }
 
     * { box-sizing: border-box; }
@@ -332,7 +324,6 @@
         <a href="../hotels/">🏨 Hotels Deel 1</a>
         <a href="../voorbereiding/">🎒 Inpakken &amp; Regelen</a>
         <a href="./" class="active">🗺️ Interactieve Kaart</a>
-        <button id="themeBtn" type="button" title="Wissel licht/donker thema">🌙 Donker</button>
       </nav>
     </div>
   </header>
@@ -731,17 +722,6 @@
       renderMap(true);
       showToast("Route hersteld.", true);
     });
-
-    // Shared light/dark theme toggle (default: crisp sunlit light mode)
-    const themeBtn = document.getElementById("themeBtn");
-    function applyTheme(t) {
-      document.documentElement.setAttribute("data-theme", t);
-      themeBtn.textContent = t === "light" ? "🌙 Donker" : "☀️ Licht";
-      try { localStorage.setItem("peru-site-theme-v2", t); } catch (_) {}
-    }
-    const savedTheme = (() => { try { return localStorage.getItem("peru-site-theme-v2"); } catch (_) { return null; } })();
-    applyTheme(savedTheme || "light");
-    themeBtn.addEventListener("click", () => applyTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light"));
 
     async function init() {
       try {
