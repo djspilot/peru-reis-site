@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#faf8f4" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Peru Reis" />
   <title>Inpakken, Vluchten &amp; Regelen — Peru Reisgids</title>
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
   <style>
     :root {
       color-scheme: light;
@@ -601,10 +609,18 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="../">
-        <span>🇵🇪 Peru Reisgids</span>
-        <span class="brand-sub">27 dec 2026 – 23 jan 2027</span>
-      </a>
+      <div class="brand-group">
+        <a class="brand" href="../">
+          <span>🇵🇪 Peru Reisgids</span>
+        </a>
+        <div class="brand-meta">
+          <span class="brand-sub">27 dec 2026 – 23 jan 2027</span>
+          <button type="button" class="pwa-pill" id="pwaStatusBtn" aria-live="polite" aria-expanded="false" hidden>
+            <span class="pwa-dot" aria-hidden="true"></span>
+            <span id="pwaStatusLabel">Offline opslaan…</span>
+          </button>
+        </div>
+      </div>
       <nav class="nav">
         <a href="../">✨ Reisgids &amp; Tijdlijn</a>
         <a href="../hotels/">🏨 Hotels Deel 1</a>
@@ -1560,6 +1576,10 @@
         </div>
       </div>
     </section>
+
+    <div class="footer">
+      Afvinklijstjes worden automatisch lokaal op dit toestel bewaard • <span id="pwaFooterNote">Offline gereed</span> • <a href="../kaart/">Interactieve Kaart &amp; GPS →</a>
+    </div>
   </main>
 
   <script>
@@ -1795,33 +1815,43 @@
     }
 
     async function init() {
+      let data = null;
       try {
         const res = await fetch("../data/trip.json", { cache: "no-cache" });
         if (!res.ok) throw new Error("HTTP " + res.status);
-        const data = await res.json();
-        renderKpis(data.kpis?.prep);
-        if (data.flights?.checkedDate) {
-          document.getElementById("flightCheckedDate2").textContent = data.flights.checkedDate;
-        }
-        renderFlightRows("limAqpBody", data.flights?.limToAqp);
-        renderFlightRows("aqpCuzBody", data.flights?.aqpToCuz);
-        document.getElementById("colcaTransferBody").innerHTML = (data.flights?.colcaTransfer || []).map((c) => `
-          <tr class="${c.highlight ? "highlight-row" : ""}">
-            <td>${c.highlight ? `<strong>${c.option}</strong>` : c.option} ${c.badge ? `<span class="badge ${c.badgeTone || "green"}">${c.badge}</span>` : ""}</td>
-            <td>${c.cost}</td>
-            <td>${c.returnTime}</td>
-            <td>${c.note}</td>
-          </tr>
-        `).join("");
-        LIMIT_GRAMS = data.packing?.limitGrams || 12000;
-        PACK_ITEMS = data.packing?.items || [];
-        renderPack();
+        data = await res.json();
+        try { localStorage.setItem("peru-trip-data-v1", JSON.stringify(data)); } catch (_) {}
       } catch (err) {
-        document.getElementById("packGroups").innerHTML = `<div class="callout">Kon <code>../data/trip.json</code> niet laden (${err.message}).</div>`;
+        try {
+          const cached = localStorage.getItem("peru-trip-data-v1");
+          if (cached) data = JSON.parse(cached);
+        } catch (_) {}
+        if (!data) {
+          document.getElementById("packGroups").innerHTML = `<div class="callout">Kon <code>../data/trip.json</code> niet laden (${err.message}).</div>`;
+          return;
+        }
       }
+      renderKpis(data.kpis?.prep);
+      if (data.flights?.checkedDate) {
+        document.getElementById("flightCheckedDate2").textContent = data.flights.checkedDate;
+      }
+      renderFlightRows("limAqpBody", data.flights?.limToAqp);
+      renderFlightRows("aqpCuzBody", data.flights?.aqpToCuz);
+      document.getElementById("colcaTransferBody").innerHTML = (data.flights?.colcaTransfer || []).map((c) => `
+        <tr class="${c.highlight ? "highlight-row" : ""}">
+          <td>${c.highlight ? `<strong>${c.option}</strong>` : c.option} ${c.badge ? `<span class="badge ${c.badgeTone || "green"}">${c.badge}</span>` : ""}</td>
+          <td>${c.cost}</td>
+          <td>${c.returnTime}</td>
+          <td>${c.note}</td>
+        </tr>
+      `).join("");
+      LIMIT_GRAMS = data.packing?.limitGrams || 12000;
+      PACK_ITEMS = data.packing?.items || [];
+      renderPack();
     }
 
     init();
   </script>
+  <script src="../assets/offline-pwa.js" data-sw="../sw.js" defer></script>
 </body>
 </html>

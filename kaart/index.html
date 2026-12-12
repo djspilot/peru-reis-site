@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#faf8f4" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Peru Reis" />
   <title>Peru Interactieve Kaart (27 dec – 23 jan)</title>
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <style>
     :root {
@@ -184,6 +192,70 @@
       border-top: 1px solid var(--border);
     }
 
+    .active-gps-bar {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .gps-coord-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--sec);
+      border: 1px solid var(--border);
+      color: var(--fg);
+    }
+
+    .gps-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    a.gps-btn,
+    button.gps-btn {
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px !important;
+      font-weight: 600 !important;
+      padding: 5px 10px !important;
+      min-height: 30px !important;
+      border-radius: 8px !important;
+      border: 1px solid var(--border) !important;
+      background: var(--sec) !important;
+      color: var(--fg) !important;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    a.gps-btn:hover,
+    button.gps-btn:hover {
+      border-color: var(--primary) !important;
+      background: var(--card) !important;
+    }
+
+    button.gps-btn.primary,
+    a.gps-btn.primary {
+      background: color-mix(in srgb, var(--primary) 10%, var(--card)) !important;
+      border-color: color-mix(in srgb, var(--primary) 34%, var(--border)) !important;
+      color: var(--primary) !important;
+    }
+
     .map-shell {
       position: relative;
       border-radius: var(--radius);
@@ -192,7 +264,51 @@
       background: var(--card);
     }
 
-    #map { width: 100%; height: 470px; z-index: 1; }
+    #map {
+      width: 100%;
+      height: 470px;
+      z-index: 1;
+      background: #efeae0;
+    }
+
+    .leaflet-container {
+      background: #efeae0 !important;
+    }
+
+    .map-offline-banner {
+      display: none;
+      padding: 11px 16px;
+      background: color-mix(in srgb, var(--c-amber, #a16207) 10%, var(--card));
+      border-bottom: 1px solid color-mix(in srgb, var(--c-amber, #a16207) 30%, var(--border));
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--fg);
+    }
+
+    .map-offline-banner.visible {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .offline-svg-wrap {
+      display: none;
+      width: 100%;
+      background: linear-gradient(180deg, #f6f2e8 0%, #ece5d5 100%);
+      padding: 14px 16px 8px;
+    }
+
+    .offline-svg-wrap.visible {
+      display: block;
+    }
+
+    .offline-svg-wrap svg {
+      width: 100%;
+      height: 330px;
+      display: block;
+    }
 
     .map-pick-banner {
       display: none;
@@ -245,6 +361,66 @@
     }
     .stop-marker.is-idea { border-style: dashed; font-size: 12px; }
 
+    /* Offline Etappes & GPS Overview Table */
+    .gps-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .gps-panel-sub {
+      font-size: 13.5px;
+      color: var(--muted-fg);
+      margin: 0 0 12px;
+      line-height: 1.55;
+    }
+
+    .gps-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .gps-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 640px;
+    }
+
+    .gps-table th,
+    .gps-table td {
+      padding: 10px 12px !important;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .gps-table th {
+      background: var(--sec);
+      font-size: 11.5px !important;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted-fg);
+      font-weight: 700;
+    }
+
+    .gps-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .gps-table tr.is-active-row {
+      background: color-mix(in srgb, var(--primary) 8%, transparent);
+    }
+
+    .alt-high {
+      color: var(--phase-trek);
+      font-weight: 700;
+    }
+
     .stops-header {
       display: flex;
       flex-wrap: wrap;
@@ -257,7 +433,7 @@
 
     .stops-list {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
       gap: 8px;
     }
 
@@ -279,8 +455,20 @@
     .stop-alt { font-size: 11px; font-family: ui-monospace, monospace; color: var(--muted-fg); }
     .stop-name { font-size: 13.5px; font-weight: 700; }
     .stop-sub { font-size: 12px; color: var(--muted-fg); }
-    .stop-actions { display: flex; gap: 4px; margin-top: 4px; }
-    .stop-actions button { font-size: 11px; padding: 2px 7px; }
+    .stop-coords { font-size: 11.5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted-fg); font-variant-numeric: tabular-nums; }
+    .stop-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+    .stop-actions button, .stop-actions a {
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      text-decoration: none;
+    }
+    .stop-actions button:hover, .stop-actions a:hover { border-color: var(--primary); }
 
     .editor { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
     .editor.open { display: block; }
@@ -307,6 +495,7 @@
 
     @media (max-width: 600px) {
       #map { height: 370px; }
+      .offline-svg-wrap svg { height: 270px; }
       .stops-list { grid-template-columns: 1fr; }
     }
   </style>
@@ -315,10 +504,18 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="../">
-        <span>🇵🇪 Peru Reisgids</span>
-        <span class="brand-sub">27 dec 2026 – 23 jan 2027</span>
-      </a>
+      <div class="brand-group">
+        <a class="brand" href="../">
+          <span>🇵🇪 Peru Reisgids</span>
+        </a>
+        <div class="brand-meta">
+          <span class="brand-sub">27 dec 2026 – 23 jan 2027</span>
+          <button type="button" class="pwa-pill" id="pwaStatusBtn" aria-live="polite" aria-expanded="false" hidden>
+            <span class="pwa-dot" aria-hidden="true"></span>
+            <span id="pwaStatusLabel">Offline opslaan…</span>
+          </button>
+        </div>
+      </div>
       <nav class="nav">
         <a href="../">✨ Reisgids &amp; Tijdlijn</a>
         <a href="../hotels/">🏨 Hotels Deel 1</a>
@@ -340,6 +537,7 @@
           <button id="btnFitAll" class="active" type="button">Hele route</button>
           <button id="btnZoomSalkantay" class="btn-accent" type="button">Salkantay-trek</button>
           <button id="btnToggleIdeas" class="active" type="button">Ideeën 10–23 jan</button>
+          <button id="btnToggleGpsPanel" type="button">📍 Offline GPS-lijst</button>
         </div>
       </div>
 
@@ -350,11 +548,19 @@
       </div>
 
       <div class="active-notes" id="activeNotes"></div>
+      <div class="active-gps-bar" id="activeGpsBar" hidden></div>
     </section>
 
     <section class="map-shell">
+      <div class="map-offline-banner" id="mapOfflineBanner" role="status" aria-live="polite">
+        <span id="mapOfflineText">Offline kaartmodus — gebruik het GPS-overzicht hieronder voor Organic Maps, Apple Maps of Google Maps.</span>
+        <span class="toast" id="gpsCopyToast"></span>
+      </div>
       <div class="map-pick-banner" id="pickBanner">Klik op de kaart om een nieuwe locatie te kiezen…</div>
       <div id="map"></div>
+      <div class="offline-svg-wrap" id="offlineSvgWrap">
+        <svg id="offlineRouteSvg" viewBox="0 0 760 340" role="img" aria-label="Offline schematische routekaart van alle Peru-etappes"></svg>
+      </div>
       <div class="legend">
         <span class="legend-item"><span class="dot-swatch" style="background: var(--phase-aankomst)"></span> Aankomst / terug</span>
         <span class="legend-item"><span class="dot-swatch" style="background: var(--phase-acclimatiseren)"></span> Acclimatiseren</span>
@@ -364,6 +570,30 @@
         <span class="legend-item"><span class="line-swatch" style="border-color: #3b82f6; border-top-style: dashed;"></span> Vlucht</span>
         <span class="legend-item"><span class="line-swatch" style="border-color: #2f9e79;"></span> Overland</span>
         <span class="legend-item"><span class="line-swatch" style="border-color: #d96348;"></span> Trek</span>
+      </div>
+    </section>
+
+    <section class="panel" id="offlineGpsPanel" hidden>
+      <div class="gps-panel-head">
+        <span class="stops-title">🧭 Offline Etappe-, Hoogte- &amp; GPS-overzicht</span>
+        <span class="toast" id="gpsPanelToast"></span>
+      </div>
+      <p class="gps-panel-sub">
+        Werkt 100% zonder mobiel bereik in de Andes, Colca Canyon en op de Salkantay-pas (4.630 m). Open een coördinaat direct in <strong>Organic Maps</strong> (via <code>geo:</code>), <strong>Apple Maps</strong> of gedownloade <strong>Google Maps</strong>, of kopieer de exacte GPS-positie met één tik.
+      </p>
+      <div class="gps-table-wrap">
+        <table class="gps-table">
+          <thead>
+            <tr>
+              <th>Etappe &amp; datum</th>
+              <th>Bestemming</th>
+              <th>Hoogte</th>
+              <th>GPS (lat, lng)</th>
+              <th>Open in kaart-app / Kopieer</th>
+            </tr>
+          </thead>
+          <tbody id="offlineGpsTbody"></tbody>
+        </table>
       </div>
     </section>
 
@@ -421,10 +651,16 @@
         </div>
       </div>
     </section>
+
+    <div class="footer">
+      Alle etappes &amp; GPS-coördinaten uit <code>data/trip.json</code> werken ook zonder mobiel bereik • <span id="pwaFooterNote">Offline gereed</span>
+    </div>
   </main>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
+    const HAS_LEAFLET = typeof window.L !== "undefined";
+
     const FALLBACK_DATA = {
       trip: { startDate: "2026-12-27", endDate: "2027-01-23" },
       stops: [],
@@ -447,9 +683,76 @@
     let editingStopId = null;
     let pickingMapCoords = false;
     let showIdeas = true;
+    let gpsPanelOpen = !HAS_LEAFLET || navigator.onLine === false;
+    let tileLoadCount = 0;
+    let tileErrorCount = 0;
+    let tilesUnavailable = false;
+    let salkantayFocusOnly = false;
 
     const NL_DAYS = ["zo", "ma", "di", "wo", "do", "vr", "za"];
     const NL_MONTHS = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
+
+    function escHtml(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function fmtCoord(n) {
+      const num = Number(n);
+      return Number.isFinite(num) ? num.toFixed(4) : "0.0000";
+    }
+
+    function coordPair(lat, lng) {
+      return `${fmtCoord(lat)}, ${fmtCoord(lng)}`;
+    }
+
+    function buildMapLinks(lat, lng, label) {
+      const latS = fmtCoord(lat);
+      const lngS = fmtCoord(lng);
+      const cleanLabel = encodeURIComponent(label || "Peru stop");
+      return {
+        pair: `${latS}, ${lngS}`,
+        geo: `geo:${latS},${lngS}?q=${latS},${lngS}(${cleanLabel})`,
+        apple: `https://maps.apple.com/?ll=${latS},${lngS}&q=${cleanLabel}`,
+        google: `https://www.google.com/maps/search/?api=1&query=${latS},${lngS}`
+      };
+    }
+
+    async function copyCoordsText(pairText) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(pairText);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = pairText;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        showGpsToast(`✓ GPS gekopieerd (${pairText})`);
+      } catch (_) {
+        window.prompt("Kopieer GPS-coördinaten:", pairText);
+      }
+    }
+
+    function showGpsToast(msg) {
+      ["gpsPanelToast", "gpsCopyToast", "headerToast"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = msg;
+        if (msg) {
+          setTimeout(() => {
+            if (el.textContent === msg) el.textContent = "";
+          }, 2600);
+        }
+      });
+    }
 
     function parseIso(iso) {
       const [y, m, d] = iso.split("-").map(Number);
@@ -473,17 +776,96 @@
       return `${s.getUTCDate()} ${NL_MONTHS[s.getUTCMonth()]} – ${e.getUTCDate()} ${NL_MONTHS[e.getUTCMonth()]}`;
     }
 
-    const map = L.map("map", { zoomControl: true }).setView([-14.2, -73.8], 6);
-    const osmStandard = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap contributors", maxZoom: 19 });
-    const esriTopo = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", { attribution: "Tiles &copy; Esri — World Topo Map", maxZoom: 18 });
-    const esriSat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { attribution: "Tiles &copy; Esri — World Imagery", maxZoom: 18 });
-    osmStandard.addTo(map);
-    L.control.layers({ "OpenStreetMap": osmStandard, "Terrein / Bergen (Topo)": esriTopo, "Satelliet": esriSat }, null, { position: "topright" }).addTo(map);
-
-    const routeLayer = L.layerGroup().addTo(map);
-    const markerLayer = L.layerGroup().addTo(map);
-    const ideaLayer = L.layerGroup().addTo(map);
+    let map = null;
+    let routeLayer = null;
+    let markerLayer = null;
+    let ideaLayer = null;
     const markerMap = new Map();
+
+    function attachTileWatchers(layer) {
+      layer.on("tileload", () => {
+        tileLoadCount++;
+        if (tilesUnavailable && navigator.onLine !== false) {
+          tilesUnavailable = false;
+          syncOfflineMapState();
+        }
+      });
+      layer.on("tileerror", () => {
+        tileErrorCount++;
+        if (tileErrorCount >= 3 && tileLoadCount === 0) {
+          tilesUnavailable = true;
+          if (!gpsPanelOpen) setGpsPanelOpen(true);
+          syncOfflineMapState();
+        }
+      });
+    }
+
+    if (HAS_LEAFLET) {
+      map = L.map("map", { zoomControl: true }).setView([-14.2, -73.8], 6);
+      const osmStandard = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap contributors", maxZoom: 19 });
+      const esriTopo = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", { attribution: "Tiles &copy; Esri — World Topo Map", maxZoom: 18 });
+      const esriSat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { attribution: "Tiles &copy; Esri — World Imagery", maxZoom: 18 });
+      [osmStandard, esriTopo, esriSat].forEach(attachTileWatchers);
+      osmStandard.addTo(map);
+      L.control.layers({ "OpenStreetMap": osmStandard, "Terrein / Bergen (Topo)": esriTopo, "Satelliet": esriSat }, null, { position: "topright" }).addTo(map);
+
+      routeLayer = L.layerGroup().addTo(map);
+      markerLayer = L.layerGroup().addTo(map);
+      ideaLayer = L.layerGroup().addTo(map);
+
+      map.on("click", (e) => {
+        if (!pickingMapCoords) return;
+        document.getElementById("edLat").value = e.latlng.lat.toFixed(4);
+        document.getElementById("edLng").value = e.latlng.lng.toFixed(4);
+        setPickingMode(false);
+        showToast("Locatie overgenomen van kaart!");
+      });
+    }
+
+    function setGpsPanelOpen(open) {
+      gpsPanelOpen = Boolean(open);
+      const panel = document.getElementById("offlineGpsPanel");
+      const btn = document.getElementById("btnToggleGpsPanel");
+      if (panel) panel.hidden = !gpsPanelOpen;
+      if (btn) btn.classList.toggle("active", gpsPanelOpen);
+    }
+
+    function syncOfflineMapState() {
+      const mapEl = document.getElementById("map");
+      const svgWrap = document.getElementById("offlineSvgWrap");
+      const banner = document.getElementById("mapOfflineBanner");
+      const bannerText = document.getElementById("mapOfflineText");
+      const pickBtn = document.getElementById("btnPickOnMap");
+      const isOffline = navigator.onLine === false;
+
+      if (!HAS_LEAFLET) {
+        if (mapEl) mapEl.style.display = "none";
+        if (svgWrap) svgWrap.classList.add("visible");
+        if (pickBtn) pickBtn.style.display = "none";
+        if (banner && bannerText) {
+          banner.classList.add("visible");
+          bannerText.textContent =
+            "Offline modus zonder kaartbibliotheek — klik op een etappe in de route-schets of open de GPS-coördinaten hieronder in Organic Maps / Google Maps.";
+        }
+        if (!gpsPanelOpen) setGpsPanelOpen(true);
+        renderOfflineSvg();
+        return;
+      }
+
+      if (mapEl) mapEl.style.display = "block";
+      if (svgWrap) svgWrap.classList.remove("visible");
+
+      if (isOffline || tilesUnavailable) {
+        if (banner && bannerText) {
+          banner.classList.add("visible");
+          bannerText.textContent =
+            "Offline kaartmodus — routelijnen & etappe-pins werken gewoon; nog niet bekeken kaarttegels zijn offline niet beschikbaar. Gebruik de GPS-lijst hieronder voor Organic Maps, Apple Maps of Google Maps.";
+        }
+        if (!gpsPanelOpen) setGpsPanelOpen(true);
+      } else if (banner) {
+        banner.classList.remove("visible");
+      }
+    }
 
     function makeStopIcon(num, color, isActive, isWaypoint) {
       const size = isWaypoint ? 22 : 28;
@@ -514,7 +896,240 @@
       if (msg) setTimeout(() => { if (el.textContent === msg) el.textContent = ""; }, 3000);
     }
 
+    function renderOfflineSvg() {
+      const svg = document.getElementById("offlineRouteSvg");
+      if (!svg) return;
+      const allStops = state.stops || [];
+      const focusStops = salkantayFocusOnly
+        ? allStops.filter((s) => s.phase === "trek" || s.id === "cusco-prep")
+        : allStops;
+      const pts = (focusStops.length > 1 ? focusStops : allStops).slice();
+      const ideas = (!salkantayFocusOnly && showIdeas && Array.isArray(state.ideas)) ? state.ideas : [];
+      const combined = pts.concat(ideas);
+
+      if (!combined.length) {
+        svg.innerHTML = "";
+        return;
+      }
+
+      const lats = combined.map((p) => Number(p.lat));
+      const lngs = combined.map((p) => Number(p.lng));
+      const minLat = Math.min(...lats), maxLat = Math.max(...lats);
+      const minLng = Math.min(...lngs), maxLng = Math.max(...lngs);
+      const latSpan = Math.max(0.15, maxLat - minLat);
+      const lngSpan = Math.max(0.15, maxLng - minLng);
+
+      const padX = 56, padY = 42, w = 760, h = 340;
+      const xOf = (lng) => Math.round(padX + ((Number(lng) - minLng) / lngSpan) * (w - padX * 2));
+      const yOf = (lat) => Math.round(padY + ((maxLat - Number(lat)) / latSpan) * (h - padY * 2));
+
+      let out = "";
+      for (let g = 1; g <= 3; g++) {
+        const gy = Math.round((h / 4) * g);
+        out += `<line x1="24" y1="${gy}" x2="${w - 24}" y2="${gy}" stroke="#d6cebe" stroke-width="1" stroke-dasharray="3 5" />`;
+      }
+
+      for (let i = 1; i < pts.length; i++) {
+        const prev = pts[i - 1], curr = pts[i];
+        const mode = curr.transportFromPrev || "overland";
+        let stroke = "#2f9e79", width = "3", dash = "";
+        if (mode === "vlucht") { stroke = "#3b82f6"; width = "2.4"; dash = 'stroke-dasharray="6 6"'; }
+        else if (mode === "trek") { stroke = "#d96348"; width = "3.8"; }
+        out += `<line x1="${xOf(prev.lng)}" y1="${yOf(prev.lat)}" x2="${xOf(curr.lng)}" y2="${yOf(curr.lat)}" stroke="${stroke}" stroke-width="${width}" ${dash} stroke-linecap="round" />`;
+      }
+
+      const placedLabels = [];
+      function canPlaceLabel(lx, ly, textLen) {
+        const halfW = Math.max(24, textLen * 3.4);
+        const box = { x1: lx - halfW, x2: lx + halfW, y1: ly - 12, y2: ly + 4 };
+        if (box.x1 < 6 || box.x2 > w - 6 || box.y1 < 4 || box.y2 > h - 4) return false;
+        for (const b of placedLabels) {
+          if (box.x1 < b.x2 + 6 && box.x2 + 6 > b.x1 && box.y1 < b.y2 + 3 && box.y2 + 3 > b.y1) {
+            return false;
+          }
+        }
+        placedLabels.push(box);
+        return true;
+      }
+
+      // Reserve active stop label slot first so it is always crisp & visible
+      const activeStopObj = pts.find((s) => s.id === activeStopId);
+      let activeLabelPos = null;
+      if (activeStopObj) {
+        const ax = xOf(activeStopObj.lng), ay = yOf(activeStopObj.lat);
+        const ar = activeStopObj.isWaypoint ? 9 : 14;
+        const candY = ay - ar - 8 >= 18 ? ay - ar - 8 : ay + ar + 16;
+        canPlaceLabel(ax, candY, activeStopObj.name.length + 2);
+        activeLabelPos = { x: ax, y: candY };
+      }
+
+      let labelOut = "";
+
+      ideas.forEach((idea) => {
+        const ix = xOf(idea.lng), iy = yOf(idea.lat);
+        const shortName = idea.name.split("(")[0].trim();
+        out += `<g>
+          <circle cx="${ix}" cy="${iy}" r="10" fill="${PHASE_COLORS.idea}" stroke="#ffffff" stroke-width="2" stroke-dasharray="3 2" />
+          <text x="${ix}" y="${iy + 4}" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">?</text>
+        </g>`;
+        if (canPlaceLabel(ix, iy + 23, shortName.length)) {
+          labelOut += `<text x="${ix}" y="${iy + 23}" text-anchor="middle" fill="#5c574d" stroke="#f4efe3" stroke-width="3" paint-order="stroke" font-size="10.5" font-weight="600" style="pointer-events:none;">${escHtml(shortName)}</text>`;
+        }
+      });
+
+      pts.forEach((stop) => {
+        const globalIdx = allStops.findIndex((s) => s.id === stop.id);
+        const sx = xOf(stop.lng), sy = yOf(stop.lat);
+        const isAct = stop.id === activeStopId;
+        const col = PHASE_COLORS[stop.phase] || PHASE_COLORS.aankomst;
+        const r = stop.isWaypoint ? 9 : (isAct ? 14 : 11.5);
+        const lbl = stop.isWaypoint ? "•" : String(globalIdx + 1);
+        out += `<g data-svg-stop="${escHtml(stop.id)}" style="cursor:pointer;">`;
+        if (isAct) {
+          out += `<circle cx="${sx}" cy="${sy}" r="${r + 6}" fill="${col}" fill-opacity="0.22" />`;
+        }
+        out += `<circle cx="${sx}" cy="${sy}" r="${r}" fill="${col}" stroke="#ffffff" stroke-width="2.2" />`;
+        out += `<text x="${sx}" y="${sy + 4}" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">${lbl}</text>`;
+        out += `</g>`;
+        if (isAct && activeLabelPos) {
+          labelOut += `<text x="${activeLabelPos.x}" y="${activeLabelPos.y}" text-anchor="middle" fill="#1b1a17" stroke="#f4efe3" stroke-width="3.5" paint-order="stroke" font-size="12" font-weight="800" style="pointer-events:none;">${escHtml(stop.name)}</text>`;
+        } else if (!stop.isWaypoint) {
+          const topY = sy - r - 6;
+          const botY = sy + r + 14;
+          const chosenY = canPlaceLabel(sx, topY, stop.name.length)
+            ? topY
+            : (canPlaceLabel(sx, botY, stop.name.length) ? botY : null);
+          if (chosenY !== null) {
+            labelOut += `<text x="${sx}" y="${chosenY}" text-anchor="middle" fill="#2c2a25" stroke="#f4efe3" stroke-width="3" paint-order="stroke" font-size="10.8" font-weight="600" style="pointer-events:none;">${escHtml(stop.name)}</text>`;
+          }
+        }
+      });
+
+      svg.innerHTML = out + labelOut;
+      svg.querySelectorAll("[data-svg-stop]").forEach((el) => {
+        el.addEventListener("click", () => selectStop(el.getAttribute("data-svg-stop"), false));
+      });
+    }
+
+    function renderActiveGpsBar(stop) {
+      const bar = document.getElementById("activeGpsBar");
+      if (!bar) return;
+      if (!stop) {
+        bar.hidden = true;
+        bar.innerHTML = "";
+        return;
+      }
+      const links = buildMapLinks(stop.lat, stop.lng, stop.name);
+      bar.hidden = false;
+      bar.innerHTML = `
+        <div>
+          <strong>GPS:</strong> <code class="gps-coord-code">${escHtml(links.pair)}</code>
+          <span style="color:var(--muted-fg);margin-left:6px;">(${escHtml(stop.altitude)} m)</span>
+        </div>
+        <div class="gps-actions">
+          <button type="button" class="gps-btn primary" data-copy-gps="${escHtml(links.pair)}">📋 Kopieer GPS</button>
+          <a class="gps-btn" href="${escHtml(links.geo)}">🧭 Organic / Geo</a>
+          <a class="gps-btn" href="${escHtml(links.apple)}" target="_blank" rel="noopener">Apple Maps</a>
+          <a class="gps-btn" href="${escHtml(links.google)}" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      `;
+      const copyBtn = bar.querySelector("[data-copy-gps]");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", () => copyCoordsText(copyBtn.getAttribute("data-copy-gps")));
+      }
+    }
+
+    function renderOfflineGpsTable() {
+      const tbody = document.getElementById("offlineGpsTbody");
+      if (!tbody) return;
+
+      const stopRows = (state.stops || []).map((stop, idx) => {
+        const links = buildMapLinks(stop.lat, stop.lng, stop.name);
+        const color = PHASE_COLORS[stop.phase] || PHASE_COLORS.aankomst;
+        const isHigh = Number(stop.altitude) >= 3400;
+        const isAct = stop.id === activeStopId;
+        return `
+          <tr class="${isAct ? "is-active-row" : ""}" data-row-stop="${escHtml(stop.id)}" style="cursor:pointer;">
+            <td>
+              <span class="stop-badge">
+                <span class="stop-num" style="background:${color};">${stop.isWaypoint ? "•" : idx + 1}</span>
+                ${escHtml(formatRange(stop.dateStart, stop.dateEnd))}
+              </span>
+            </td>
+            <td>
+              <strong>${escHtml(stop.name)}</strong>
+              ${stop.subtitle ? `<div class="stop-sub">${escHtml(stop.subtitle)}</div>` : ""}
+            </td>
+            <td style="font-family:ui-monospace,monospace;white-space:nowrap;" class="${isHigh ? "alt-high" : ""}">${escHtml(stop.altitude)} m</td>
+            <td><code class="gps-coord-code">${escHtml(links.pair)}</code></td>
+            <td>
+              <div class="gps-actions">
+                <button type="button" class="gps-btn primary" data-copy-gps="${escHtml(links.pair)}">📋 Kopieer</button>
+                <a class="gps-btn" href="${escHtml(links.geo)}">🧭 Geo</a>
+                <a class="gps-btn" href="${escHtml(links.apple)}" target="_blank" rel="noopener">Apple</a>
+                <a class="gps-btn" href="${escHtml(links.google)}" target="_blank" rel="noopener">Google</a>
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+
+      const ideaRows = (showIdeas && Array.isArray(state.ideas))
+        ? state.ideas.map((idea) => {
+            const links = buildMapLinks(idea.lat, idea.lng, idea.name);
+            const isHigh = Number(idea.altitude) >= 3400;
+            return `
+              <tr>
+                <td>
+                  <span class="stop-badge">
+                    <span class="stop-num" style="background:${PHASE_COLORS.idea};">?</span>
+                    11–23 jan
+                  </span>
+                </td>
+                <td>
+                  <strong>💡 ${escHtml(idea.name)}</strong>
+                  <div class="stop-sub">Optie Deel 2</div>
+                </td>
+                <td style="font-family:ui-monospace,monospace;white-space:nowrap;" class="${isHigh ? "alt-high" : ""}">${escHtml(idea.altitude)} m</td>
+                <td><code class="gps-coord-code">${escHtml(links.pair)}</code></td>
+                <td>
+                  <div class="gps-actions">
+                    <button type="button" class="gps-btn primary" data-copy-gps="${escHtml(links.pair)}">📋 Kopieer</button>
+                    <a class="gps-btn" href="${escHtml(links.geo)}">🧭 Geo</a>
+                    <a class="gps-btn" href="${escHtml(links.apple)}" target="_blank" rel="noopener">Apple</a>
+                    <a class="gps-btn" href="${escHtml(links.google)}" target="_blank" rel="noopener">Google</a>
+                  </div>
+                </td>
+              </tr>
+            `;
+          })
+        : [];
+
+      tbody.innerHTML = stopRows.concat(ideaRows).join("");
+
+      tbody.querySelectorAll("[data-copy-gps]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          copyCoordsText(btn.getAttribute("data-copy-gps"));
+        });
+      });
+
+      tbody.querySelectorAll("a.gps-btn").forEach((a) => {
+        a.addEventListener("click", (e) => e.stopPropagation());
+      });
+
+      tbody.querySelectorAll("[data-row-stop]").forEach((row) => {
+        row.addEventListener("click", () => selectStop(row.getAttribute("data-row-stop"), true));
+      });
+    }
+
     function renderMap(shouldFit = false) {
+      renderOfflineGpsTable();
+      if (!HAS_LEAFLET || !map) {
+        renderOfflineSvg();
+        return;
+      }
+
       routeLayer.clearLayers();
       markerLayer.clearLayers();
       ideaLayer.clearLayers();
@@ -534,11 +1149,17 @@
         const color = PHASE_COLORS[stop.phase] || PHASE_COLORS.aankomst;
         const labelNum = stop.isWaypoint ? "•" : String(idx + 1);
         const isActive = stop.id === activeStopId;
+        const links = buildMapLinks(stop.lat, stop.lng, stop.name);
         const marker = L.marker([stop.lat, stop.lng], {
           icon: makeStopIcon(labelNum, color, isActive, stop.isWaypoint),
           zIndexOffset: isActive ? 500 : (stop.phase === "trek" ? 200 : 100)
         });
-        marker.bindPopup(`<div class="popup-title">${stop.name}</div><div class="popup-meta"><strong>${formatRange(stop.dateStart, stop.dateEnd)}</strong> • ${stop.altitude} m • ${stop.subtitle || stop.phase}</div><div class="popup-notes">${stop.notes || ""}</div>`);
+        marker.bindPopup(
+          `<div class="popup-title">${escHtml(stop.name)}</div>` +
+          `<div class="popup-meta"><strong>${escHtml(formatRange(stop.dateStart, stop.dateEnd))}</strong> • ${escHtml(stop.altitude)} m • ${escHtml(stop.subtitle || stop.phase)}</div>` +
+          `<div class="popup-meta" style="font-family:ui-monospace,monospace;">GPS: ${escHtml(links.pair)} • <a href="${escHtml(links.geo)}">Open in kaart-app</a></div>` +
+          `<div class="popup-notes">${escHtml(stop.notes || "")}</div>`
+        );
         marker.on("click", () => selectStop(stop.id, false));
         marker.addTo(markerLayer);
         markerMap.set(stop.id, marker);
@@ -546,8 +1167,13 @@
 
       if (showIdeas && Array.isArray(state.ideas)) {
         state.ideas.forEach((idea) => {
+          const links = buildMapLinks(idea.lat, idea.lng, idea.name);
           const m = L.marker([idea.lat, idea.lng], { icon: makeIdeaIcon(), zIndexOffset: 50 });
-          m.bindPopup(`<div class="popup-title">💡 ${idea.name}</div><div class="popup-meta">Optie voor 11–23 jan • ${idea.altitude} m</div><div class="popup-notes">${idea.notes}</div>`);
+          m.bindPopup(
+            `<div class="popup-title">💡 ${escHtml(idea.name)}</div>` +
+            `<div class="popup-meta">Optie voor 11–23 jan • ${escHtml(idea.altitude)} m • GPS: ${escHtml(links.pair)}</div>` +
+            `<div class="popup-notes">${escHtml(idea.notes)}</div>`
+          );
           m.addTo(ideaLayer);
         });
       }
@@ -562,23 +1188,31 @@
       list.innerHTML = "";
       state.stops.forEach((stop, idx) => {
         const color = PHASE_COLORS[stop.phase] || PHASE_COLORS.aankomst;
+        const links = buildMapLinks(stop.lat, stop.lng, stop.name);
         const card = document.createElement("div");
         card.className = "stop-card" + (stop.id === activeStopId ? " active" : "");
         card.innerHTML = `
           <div class="stop-card-top">
-            <span class="stop-badge"><span class="stop-num" style="background:${color};">${stop.isWaypoint ? "•" : idx + 1}</span>${formatRange(stop.dateStart, stop.dateEnd)}</span>
-            <span class="stop-alt">${stop.altitude} m</span>
+            <span class="stop-badge"><span class="stop-num" style="background:${color};">${stop.isWaypoint ? "•" : idx + 1}</span>${escHtml(formatRange(stop.dateStart, stop.dateEnd))}</span>
+            <span class="stop-alt">${escHtml(stop.altitude)} m</span>
           </div>
-          <div class="stop-name">${stop.name}</div>
-          <div class="stop-sub">${stop.subtitle || ""}</div>
+          <div class="stop-name">${escHtml(stop.name)}</div>
+          <div class="stop-sub">${escHtml(stop.subtitle || "")}</div>
+          <div class="stop-coords">📍 ${escHtml(links.pair)}</div>
           <div class="stop-actions">
-            <button type="button" data-edit="${stop.id}">Bewerken</button>
-            <button type="button" data-zoom="${stop.id}">Zoom</button>
+            <button type="button" data-copy="${escHtml(links.pair)}">📋 GPS</button>
+            <a href="${escHtml(links.geo)}">🧭 Geo</a>
+            <button type="button" data-edit="${escHtml(stop.id)}">Bewerken</button>
+            ${HAS_LEAFLET ? `<button type="button" data-zoom="${escHtml(stop.id)}">Zoom</button>` : ""}
           </div>
         `;
-        card.addEventListener("click", (e) => { if (!e.target.closest("button")) selectStop(stop.id, true); });
+        card.addEventListener("click", (e) => { if (!e.target.closest("button, a")) selectStop(stop.id, true); });
+        card.querySelector("[data-copy]").addEventListener("click", () => copyCoordsText(links.pair));
         card.querySelector("[data-edit]").addEventListener("click", () => openEditor(stop.id));
-        card.querySelector("[data-zoom]").addEventListener("click", () => selectStop(stop.id, true, 12));
+        const zoomBtn = card.querySelector("[data-zoom]");
+        if (zoomBtn) {
+          zoomBtn.addEventListener("click", () => selectStop(stop.id, true, 12));
+        }
         list.appendChild(card);
       });
     }
@@ -592,15 +1226,17 @@
         document.getElementById("activeWhere").textContent = `${main.name}${main.subtitle ? " — " + main.subtitle : ""}`;
         document.getElementById("activeMeta").textContent = `${main.altitude} m • ${main.phase}`;
         document.getElementById("activeNotes").textContent = main.notes || "";
+        renderActiveGpsBar(main);
       } else {
         activeStopId = null;
         document.getElementById("activeWhere").textContent = "Deel 2 — nog vrij in te vullen!";
         document.getElementById("activeMeta").textContent = "12 dagen tussen Cusco (11 jan) en terugvlucht Lima (23 jan)";
         document.getElementById("activeNotes").textContent = "Klik op de gele ?-pins op de kaart (Heilige Vallei, Amazone, Titicacameer, Paracas, La Paz, Uyuni) of '+ Punt toevoegen'.";
+        renderActiveGpsBar(null);
       }
       renderMap(false);
       renderStopsList();
-      if (main && markerMap.has(main.id)) {
+      if (HAS_LEAFLET && map && main && markerMap.has(main.id)) {
         map.panTo([main.lat, main.lng], { animate: true });
         markerMap.get(main.id).openPopup();
       }
@@ -617,14 +1253,17 @@
       document.getElementById("activeWhere").textContent = `${stop.name}${stop.subtitle ? " — " + stop.subtitle : ""}`;
       document.getElementById("activeMeta").textContent = `${stop.altitude} m • ${stop.phase}`;
       document.getElementById("activeNotes").textContent = stop.notes || "";
+      renderActiveGpsBar(stop);
       renderMap(false);
       renderStopsList();
-      if (shouldPan) {
+      if (HAS_LEAFLET && map && shouldPan) {
         if (zoomLevel) map.setView([stop.lat, stop.lng], zoomLevel, { animate: true });
         else map.panTo([stop.lat, stop.lng], { animate: true });
       }
-      const m = markerMap.get(stop.id);
-      if (m) m.openPopup();
+      if (HAS_LEAFLET) {
+        const m = markerMap.get(stop.id);
+        if (m) m.openPopup();
+      }
     }
 
     function openEditor(stopId) {
@@ -652,27 +1291,39 @@
     }
 
     function setPickingMode(enabled) {
+      if (!HAS_LEAFLET || !map) {
+        showToast("Vul latitude & longitude handmatig in (kaart offline).");
+        return;
+      }
       pickingMapCoords = enabled;
       document.getElementById("pickBanner").classList.toggle("visible", enabled);
       document.getElementById("map").style.cursor = enabled ? "crosshair" : "";
     }
 
-    map.on("click", (e) => {
-      if (!pickingMapCoords) return;
-      document.getElementById("edLat").value = e.latlng.lat.toFixed(4);
-      document.getElementById("edLng").value = e.latlng.lng.toFixed(4);
-      setPickingMode(false);
-      showToast("Locatie overgenomen van kaart!");
-    });
-
     document.getElementById("daySlider").addEventListener("input", (e) => updateHeaderForDate(addDays(state.trip.startDate, Number(e.target.value))));
-    document.getElementById("btnFitAll").addEventListener("click", () => { document.getElementById("btnFitAll").classList.add("active"); renderMap(true); });
+    document.getElementById("btnFitAll").addEventListener("click", () => {
+      salkantayFocusOnly = false;
+      document.getElementById("btnFitAll").classList.add("active");
+      renderMap(true);
+    });
     document.getElementById("btnZoomSalkantay").addEventListener("click", () => {
+      salkantayFocusOnly = true;
       document.getElementById("btnFitAll").classList.remove("active");
       const trekStops = state.stops.filter((s) => s.phase === "trek" || s.id === "cusco-prep");
-      if (trekStops.length > 0) map.fitBounds(L.latLngBounds(trekStops.map((s) => [s.lat, s.lng])), { padding: [38, 38] });
+      if (HAS_LEAFLET && map && trekStops.length > 0) {
+        map.fitBounds(L.latLngBounds(trekStops.map((s) => [s.lat, s.lng])), { padding: [38, 38] });
+      } else {
+        renderOfflineSvg();
+      }
     });
-    document.getElementById("btnToggleIdeas").addEventListener("click", (e) => { showIdeas = !showIdeas; e.target.classList.toggle("active", showIdeas); renderMap(false); });
+    document.getElementById("btnToggleIdeas").addEventListener("click", (e) => {
+      showIdeas = !showIdeas;
+      e.target.classList.toggle("active", showIdeas);
+      renderMap(false);
+    });
+    document.getElementById("btnToggleGpsPanel").addEventListener("click", () => {
+      setGpsPanelOpen(!gpsPanelOpen);
+    });
     document.getElementById("btnAddStop").addEventListener("click", () => openEditor(null));
     document.getElementById("btnPickOnMap").addEventListener("click", () => setPickingMode(!pickingMapCoords));
     document.getElementById("btnCancelEdit").addEventListener("click", closeEditor);
@@ -718,21 +1369,32 @@
       state = JSON.parse(JSON.stringify(baseData));
       try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
       closeEditor();
-      selectStop(state.stops[0].id, false);
+      if (state.stops[0]) selectStop(state.stops[0].id, false);
       renderMap(true);
       showToast("Route hersteld.", true);
     });
 
+    window.addEventListener("offline", syncOfflineMapState);
+    window.addEventListener("online", syncOfflineMapState);
+
     async function init() {
+      let remote = null;
       try {
         const res = await fetch("../data/trip.json", { cache: "no-cache" });
         if (res.ok) {
-          const remote = await res.json();
-          if (remote.map && Array.isArray(remote.map.stops) && remote.map.stops.length > 0) {
-            baseData = { trip: remote.trip, stops: remote.map.stops, ideas: remote.map.ideas || [] };
-          }
+          remote = await res.json();
+          try { localStorage.setItem("peru-trip-data-v1", JSON.stringify(remote)); } catch (_) {}
         }
-      } catch (_) {}
+      } catch (_) {
+        try {
+          const cached = localStorage.getItem("peru-trip-data-v1");
+          if (cached) remote = JSON.parse(cached);
+        } catch (_) {}
+      }
+
+      if (remote && remote.map && Array.isArray(remote.map.stops) && remote.map.stops.length > 0) {
+        baseData = { trip: remote.trip, stops: remote.map.stops, ideas: remote.map.ideas || [] };
+      }
 
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
@@ -748,6 +1410,8 @@
       }
 
       activeStopId = state.stops[0]?.id || null;
+      setGpsPanelOpen(gpsPanelOpen);
+      syncOfflineMapState();
       renderMap(true);
       renderStopsList();
       if (state.stops[0]) {
@@ -756,10 +1420,12 @@
         document.getElementById("activeWhere").textContent = `${s.name} — ${s.subtitle}`;
         document.getElementById("activeMeta").textContent = `${s.altitude} m • ${s.phase}`;
         document.getElementById("activeNotes").textContent = s.notes;
+        renderActiveGpsBar(s);
       }
     }
 
     init();
   </script>
+  <script src="../assets/offline-pwa.js" data-sw="../sw.js" defer></script>
 </body>
 </html>
