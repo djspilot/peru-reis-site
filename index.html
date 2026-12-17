@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#faf8f4" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Peru Reis" />
   <title>Peru Reisgids (27 dec – 23 jan)</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
   <style>
     :root {
       color-scheme: light;
@@ -459,10 +467,18 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="./">
-        <span>🇵🇪 Peru Reisgids</span>
-        <span class="brand-sub">27 dec 2026 – 23 jan 2027</span>
-      </a>
+      <div class="brand-group">
+        <a class="brand" href="./">
+          <span>🇵🇪 Peru Reisgids</span>
+        </a>
+        <div class="brand-meta">
+          <span class="brand-sub">27 dec 2026 – 23 jan 2027</span>
+          <button type="button" class="pwa-pill" id="pwaStatusBtn" aria-live="polite" aria-expanded="false" hidden>
+            <span class="pwa-dot" aria-hidden="true"></span>
+            <span id="pwaStatusLabel">Offline opslaan…</span>
+          </button>
+        </div>
+      </div>
       <nav class="nav">
         <a href="./" class="active">✨ Reisgids &amp; Tijdlijn</a>
         <a href="./hotels/">🏨 Hotels Deel 1</a>
@@ -662,7 +678,7 @@
     </section>
 
     <div class="footer">
-      Publieke reisgids zonder persoonlijke boekingsgegevens • Gevoed uit <code>data/trip.json</code> • <a href="./voorbereiding/" style="color: var(--primary);">12 kg Paklijst &amp; Vluchten →</a>
+      Publieke reisgids zonder persoonlijke boekingsgegevens • Gevoed uit <code>data/trip.json</code> • <span id="pwaFooterNote">Offline gereed</span> • <a href="./voorbereiding/" style="color: var(--primary);">12 kg Paklijst &amp; Vluchten →</a>
     </div>
   </main>
 
@@ -867,22 +883,32 @@
     selectDeel2("1");
 
     async function init() {
+      let data = null;
       try {
         const res = await fetch("./data/trip.json", { cache: "no-cache" });
         if (!res.ok) throw new Error("HTTP " + res.status);
-        const data = await res.json();
-        PLACES = data.places || [];
-        ALT_POINTS = data.altitudePoints || [];
-        renderKpis(data.kpis?.home);
-        renderAltitudeChart();
-        renderTimeline();
-        renderDetail();
+        data = await res.json();
+        try { localStorage.setItem("peru-trip-data-v1", JSON.stringify(data)); } catch (_) {}
       } catch (err) {
-        document.getElementById("placeDetail").innerHTML = `<div class="callout">Kon <code>data/trip.json</code> niet laden (${err.message}).</div>`;
+        try {
+          const cached = localStorage.getItem("peru-trip-data-v1");
+          if (cached) data = JSON.parse(cached);
+        } catch (_) {}
+        if (!data) {
+          document.getElementById("placeDetail").innerHTML = `<div class="callout">Kon <code>data/trip.json</code> niet laden (${err.message}).</div>`;
+          return;
+        }
       }
+      PLACES = data.places || [];
+      ALT_POINTS = data.altitudePoints || [];
+      renderKpis(data.kpis?.home);
+      renderAltitudeChart();
+      renderTimeline();
+      renderDetail();
     }
 
     init();
   </script>
+  <script src="./assets/offline-pwa.js" data-sw="./sw.js" defer></script>
 </body>
 </html>

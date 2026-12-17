@@ -10,5 +10,6 @@ Publieke website voor onze reis naar Peru (**27 dec 2026 – 23 jan 2027**). All
 
 ## Architectuur & Privacy
 - **Single Source of Truth:** pas [`data/trip.json`](data/trip.json) aan en alle 4 pagina's tonen automatisch dezelfde up-to-date gegevens.
-- **Automatische privacy- & validatiecheck:** [`scripts/check_site.py`](scripts/check_site.py) controleert (lokaal én via GitHub Actions bij elke push) dat `data/trip.json` geldig is én dat er nooit boekingscodes, e-tickets, polisnummers, achternamen of e-mailadressen in deze publieke repo terechtkomen.
+- **Offline-First PWA voor in de Andes:** [`sw.js`](sw.js) en [`manifest.webmanifest`](manifest.webmanifest) bewaren alle 4 pagina's, hotelfoto's en `data/trip.json` automatisch offline (zowel op `/peru-reis-site/` als lokaal op `/`), inclusief iOS Home Screen-icoon, behoud van `localStorage` afvinklijstjes en een offline GPS-etappeoverzicht (`geo:`, Organic Maps, Apple Maps & Google Maps) op `/kaart/`.
+- **Automatische privacy- & validatiecheck:** [`scripts/check_site.py`](scripts/check_site.py) en [`scripts/test_offline_pwa.py`](scripts/test_offline_pwa.py) controleren (lokaal én via GitHub Actions bij elke push) dat `data/trip.json`, `sw.js` en `manifest.webmanifest` geldig zijn én dat er nooit boekingscodes, e-tickets, polisnummers, achternamen of e-mailadressen in deze publieke repo terechtkomen.
 - Persoonlijke boekingsdetails, paspoort-todo's en budget staan veilig in de private repo `djspilot/peru-reis`.

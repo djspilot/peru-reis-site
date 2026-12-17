@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Peru Reisgids icoon">
+  <defs>
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#faf8f4" />
+      <stop offset="100%" stop-color="#efe8da" />
+    </linearGradient>
+    <linearGradient id="badgeSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#efe6d5" />
+      <stop offset="65%" stop-color="#f5efe2" />
+      <stop offset="100%" stop-color="#ebe1cd" />
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e59a38" />
+      <stop offset="100%" stop-color="#c2412c" />
+    </linearGradient>
+    <linearGradient id="mtnMain" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#238866" />
+      <stop offset="100%" stop-color="#155540" />
+    </linearGradient>
+    <clipPath id="badgeClip">
+      <circle cx="256" cy="256" r="196" />
+    </clipPath>
+  </defs>
+
+  <!-- Full-bleed warm ivory canvas (safe for iOS squircle & Android maskable) -->
+  <rect width="512" height="512" fill="url(#canvasBg)" />
+
+  <!-- Warm Andean sky disc -->
+  <circle cx="256" cy="256" r="196" fill="url(#badgeSky)" />
+
+  <g clip-path="url(#badgeClip)">
+    <!-- Andean Inti sun -->
+    <circle cx="336" cy="166" r="68" fill="#e59a38" opacity="0.18" />
+    <circle cx="336" cy="166" r="52" fill="url(#sun)" opacity="0.94" />
+
+    <!-- Distant Colca ridges -->
+    <path d="M44 396 L156 234 L250 324 L358 206 L476 396 Z" fill="#6b9f8a" opacity="0.58" />
+
+    <!-- Main Salkantay peak (4.630 m) -->
+    <path d="M52 436 L228 144 L412 436 Z" fill="url(#mtnMain)" />
+    <!-- Shaded east face -->
+    <path d="M228 144 L266 278 L234 334 L274 436 L412 436 Z" fill="#104231" opacity="0.36" />
+
+    <!-- Crisp snowcap with sunlit west & shaded east facet -->
+    <path d="M228 144 L180 222 L206 236 L228 213 L250 238 L276 223 Z" fill="#ffffff" stroke="#238866" stroke-width="2" stroke-linejoin="round" />
+    <path d="M228 144 L228 213 L250 238 L276 223 Z" fill="#dfeae4" />
+
+    <!-- Andean valley foothills -->
+    <path d="M44 456 Q178 368 296 410 T476 382 L476 468 L44 468 Z" fill="#1f7a5c" />
+    <path d="M44 468 Q196 396 336 426 T476 414 L476 472 L44 472 Z" fill="#154f3c" />
+
+    <!-- Winding Salkantay trekking trail -->
+    <path d="M188 456 C172 414 274 392 252 352 C234 320 202 308 226 274" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round" />
+
+    <!-- High pass waypoint marker -->
+    <circle cx="228" cy="268" r="11.5" fill="#c2412c" stroke="#ffffff" stroke-width="4.5" />
+  </g>
+
+  <!-- Crisp outer border -->
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#d5cbb6" stroke-width="6" />
+</svg>
