@@ -968,7 +968,7 @@
       { "id": "rent-cusco", "group": "Huren in Cusco (5 jan briefing)", "name": "Slaapzak ($10) + Wandelstokken ($10) — NIET in handbagage!", "g": 0, "mode": "local", "tags": ["duffel"], "badge": "Huren $20" },
       { "id": "powerbank", "group": "Elektronica (altijd in handbagage!)", "name": "Powerbank 10.000–20.000 mAh", "g": 320, "mode": "bag", "tags": ["bag", "duffel", "shop"], "badge": "Coolblue" },
       { "id": "charger", "group": "Elektronica (altijd in handbagage!)", "name": "Compacte multi-USB GaN-lader + kabels", "g": 200, "mode": "bag", "tags": ["bag", "shop"], "badge": "Coolblue" },
-      { "id": "adapter", "group": "Elektronica (altijd in handbagage!)", "name": "VS-reisadapter (type A, voor geaarde NL-stekkers)", "g": 80, "mode": "bag", "tags": ["bag", "shop"], "badge": "ANWB/Coolblue" },
+      { "id": "adapter", "group": "Elektronica (altijd in handbagage!)", "name": "VS-verloopstekker / reisadapter (type A, ~€3–5)", "g": 40, "mode": "bag", "tags": ["bag", "shop"], "badge": "Action/HEMA/ANWB" },
       { "id": "earbuds", "group": "Elektronica (altijd in handbagage!)", "name": "Oortjes + paspoort/passen + geprint mapje (redBus-voucher & nood-A4)", "g": 120, "mode": "bag", "tags": ["bag"], "badge": "Printen!" },
       { "id": "solid-soap", "group": "Toilet (<100 ml) & Reisapotheek", "name": "Shampoo bar + zeepbar + tandenborstel + mini-tandpasta", "g": 260, "mode": "bag", "tags": ["bag", "duffel", "shop"], "badge": "Geen vloeistof!" },
       { "id": "liquids-1l", "group": "Toilet (<100 ml) & Reisapotheek", "name": "1L ziplock: mini-deo, lippenbalsem SPF, mini-SPF, desinfectie", "g": 220, "mode": "bag", "tags": ["bag", "shop"], "badge": "Kruidvat ≤100ml" },
