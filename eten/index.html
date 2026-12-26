@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eten &amp; Proberen — Peru Reisgids</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #faf8f4;
+      --fg: #1b1a17;
+      --card: #ffffff;
+      --sec: #f4f1ea;
+      --muted-fg: #4e4c45;
+      --border: #e5e0d5;
+      --radius: 14px;
+      --primary: #1f7a5c;
+      --primary-fg: #ffffff;
+      --c-amber: #a16207;
+      --c-pro: #1f7a5c;
+      --c-con: #c2412c;
+      --c-purple: #6d4ec4;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 16px;
+      text-decoration: none;
+      color: var(--fg);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted-fg);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav a, .nav button {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .nav a.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .nav a:hover:not(.active), .nav button:hover {
+      border-color: var(--primary);
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 18px 18px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .hero-title {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted-fg);
+      line-height: 1.5;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: var(--muted-fg);
+      margin-bottom: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+    }
+
+    .kpi-val {
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted-fg);
+      margin-top: 3px;
+    }
+
+    /* Main tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .tab-btn:hover:not(.active) {
+      border-color: var(--primary);
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    h2.sec-title {
+      margin: 0 0 10px;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    h3.sub-title {
+      margin: 14px 0 8px;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    p.lead {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      color: var(--muted-fg);
+      line-height: 1.5;
+    }
+
+    /* Weight meter */
+    .meter-card {
+      background: var(--sec);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .meter-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .meter-big {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .meter-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--muted-fg);
+    }
+
+    .meter-bar-wrap {
+      width: 100%;
+      height: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .meter-bar {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .meter-bar.warn { background: var(--c-amber); }
+    .meter-bar.over { background: var(--c-con); }
+
+    /* Filters */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--sec);
+      color: var(--fg);
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .btn-ghost {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted-fg);
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--c-con);
+      color: var(--fg);
+    }
+
+    /* Checklist grid */
+    .pack-groups {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .pack-group {
+      background: var(--sec);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .pack-group-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pack-group-title {
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .pack-group-wt {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .pack-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 6px 0;
+      border-bottom: 1px dashed color-mix(in srgb, var(--border) 70%, transparent);
+      font-size: 13px;
+      line-height: 1.4;
+      cursor: pointer;
+    }
+
+    .pack-item:last-child { border-bottom: none; }
+
+    .pack-item input[type="checkbox"] {
+      margin-top: 2px;
+      accent-color: var(--primary);
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .pack-item.checked .pack-name {
+      text-decoration: line-through;
+      color: var(--muted-fg);
+    }
+
+    .pack-meta {
+      margin-left: auto;
+      text-align: right;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+    }
+
+    .wt-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted-fg);
+      white-space: nowrap;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted-fg);
+      white-space: nowrap;
+    }
+
+    .badge.green {
+      background: color-mix(in srgb, var(--primary) 16%, transparent);
+      border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+      color: var(--primary);
+    }
+
+    .badge.amber {
+      background: color-mix(in srgb, var(--c-amber) 16%, transparent);
+      border-color: color-mix(in srgb, var(--c-amber) 45%, transparent);
+      color: var(--c-amber);
+    }
+
+    .badge.red {
+      background: color-mix(in srgb, var(--c-con) 16%, transparent);
+      border-color: color-mix(in srgb, var(--c-con) 45%, transparent);
+      color: var(--c-con);
+    }
+
+    .badge.purple {
+      background: color-mix(in srgb, var(--c-purple) 16%, transparent);
+      border-color: color-mix(in srgb, var(--c-purple) 45%, transparent);
+      color: var(--c-purple);
+    }
+
+    /* Info cards & grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .subcard {
+      background: var(--sec);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .subcard h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .subcard p, .subcard li {
+      font-size: 13px;
+      color: var(--muted-fg);
+      line-height: 1.5;
+    }
+
+    .subcard strong { color: var(--fg); }
+
+    .subcard ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--sec);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted-fg);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    tr.highlight-row {
+      background: color-mix(in srgb, var(--primary) 10%, transparent);
+    }
+
+    .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 9px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--sec);
+      color: var(--fg);
+    }
+
+    .btn-link.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .btn-link:hover { opacity: 0.92; border-color: var(--primary); }
+
+    .callout {
+      background: color-mix(in srgb, var(--c-amber) 11%, var(--card));
+      border: 1px solid color-mix(in srgb, var(--c-amber) 38%, var(--border));
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .callout.green {
+      background: color-mix(in srgb, var(--primary) 11%, var(--card));
+      border-color: color-mix(in srgb, var(--primary) 38%, var(--border));
+    }
+
+    .timeline-block {
+      background: var(--sec);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .timeline-block.urgent { border-left-color: var(--c-con); }
+    .timeline-block.amber { border-left-color: var(--c-amber); }
+
+    .timeline-block h3 {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
+    .timeline-block ul {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted-fg);
+    }
+
+    .timeline-block strong { color: var(--fg); }
+
+    @media (max-width: 820px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pack-groups, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .food-where { font-size: 12px; color: var(--muted-fg); margin-top: 2px; }
+    .food-note { display: block; font-size: 12.5px; color: var(--muted-fg); margin-top: 2px; }
+    .pack-name strong { font-weight: 700; }
+    .pack-item.checked .pack-name strong { color: var(--muted-fg); }
+  </style>
+  <link rel="stylesheet" href="../assets/readable.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../">
+        <span>🇵🇪 Peru Reisgids</span>
+        <span class="brand-sub">27 dec 2026 – 23 jan 2027</span>
+      </a>
+      <nav class="nav">
+        <a href="../">✨ Reisgids &amp; Tijdlijn</a>
+        <a href="../hotels/">🏨 Hotels Deel 1</a>
+        <a href="../voorbereiding/">🎒 Inpakken &amp; Regelen</a>
+        <a href="./" class="active">🍽️ Eten &amp; Proberen</a>
+        <a href="../kaart/">🗺️ Interactieve Kaart</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="box">
+      <h1 class="hero-title">🍽️ Bucketlist: eten, drinken &amp; proberen</h1>
+      <p class="hero-sub">
+        Alles wat we onderweg willen eten, drinken en meemaken, per stuk van de reis. Vink af wat je gehad hebt; vinkjes worden bewaard op dit apparaat. 🌱 = vegetarisch (of vegetarisch te bestellen) · 📍 = waar het het best is.
+      </p>
+    </section>
+
+    <div class="callout green" id="vegTip">🌱 <strong>Tip voor vegetarisch bestellen:</strong> <span></span></div>
+
+    <section class="box">
+      <div class="meter-card">
+        <div class="meter-top">
+          <div class="meter-big" id="foodCountText">0 / 0 afgevinkt</div>
+          <div class="meter-stats"><span id="foodVegText"></span></div>
+        </div>
+        <div class="meter-bar-wrap"><div class="meter-bar" id="foodBar" style="width: 0%;"></div></div>
+      </div>
+
+      <div class="filter-row">
+        <div class="filter-pills">
+          <button class="pill active" data-filter="all" type="button">Alles</button>
+          <button class="pill" data-filter="veg" type="button">🌱 Vegetarisch</button>
+          <button class="pill" data-filter="todo" type="button">Nog te doen</button>
+          <button class="pill" data-filter="done" type="button">✓ Gedaan</button>
+        </div>
+        <button class="btn-ghost" id="resetFoodBtn" type="button">↺ Reset vinkjes</button>
+      </div>
+
+      <div class="pack-groups" id="foodGroups"></div>
+    </section>
+  </main>
+
+  <script>
+    let GROUPS = [];
+    let filter = "all";
+    let done = {};
+    try { done = JSON.parse(localStorage.getItem("peru-food-v1") || "{}"); } catch (_) { done = {}; }
+    function save() { try { localStorage.setItem("peru-food-v1", JSON.stringify(done)); } catch (_) {} }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+    function fmt(s) { return esc(s).replace(/\*(.+?)\*/g, "<em>$1</em>"); }
+
+    function keep(it) {
+      if (filter === "veg") return it.veg;
+      if (filter === "todo") return !done[it.id];
+      if (filter === "done") return !!done[it.id];
+      return true;
+    }
+
+    function render() {
+      const box = document.getElementById("foodGroups");
+      const html = GROUPS.map((g) => {
+        const items = g.items.filter(keep);
+        if (!items.length) return "";
+        const gDone = g.items.filter((x) => done[x.id]).length;
+        return `
+          <div class="pack-group">
+            <div class="pack-group-head">
+              <span class="pack-group-title">${esc(g.title)}</span>
+              <span class="pack-group-wt">${gDone} / ${g.items.length}</span>
+            </div>
+            ${items.map((it) => `
+              <label class="pack-item ${done[it.id] ? "checked" : ""}">
+                <input type="checkbox" data-id="${esc(it.id)}" ${done[it.id] ? "checked" : ""} />
+                <span class="pack-name">
+                  <strong>${fmt(it.name)}</strong>
+                  ${it.note ? `<span class="food-note">${fmt(it.note)}</span>` : ""}
+                  ${it.where ? `<span class="food-note">📍 ${fmt(it.where)}</span>` : ""}
+                </span>
+                <span class="pack-meta">${it.veg ? `<span class="badge green">🌱</span>` : ""}</span>
+              </label>`).join("")}
+          </div>`;
+      }).join("");
+      box.innerHTML = html || `<div class="callout">Niets te tonen met dit filter.</div>`;
+
+      box.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+        cb.addEventListener("change", () => {
+          if (cb.checked) done[cb.dataset.id] = true; else delete done[cb.dataset.id];
+          save();
+          render();
+        });
+      });
+
+      const all = GROUPS.flatMap((g) => g.items);
+      const n = all.filter((x) => done[x.id]).length;
+      const veg = all.filter((x) => x.veg);
+      document.getElementById("foodCountText").textContent = `${n} / ${all.length} afgevinkt`;
+      document.getElementById("foodVegText").textContent = `🌱 ${veg.filter((x) => done[x.id]).length} / ${veg.length} vegetarisch`;
+      document.getElementById("foodBar").style.width = (all.length ? (n / all.length) * 100 : 0).toFixed(1) + "%";
+    }
+
+    document.querySelectorAll(".pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filter = btn.dataset.filter;
+        document.querySelectorAll(".pill").forEach((b) => b.classList.toggle("active", b === btn));
+        render();
+      });
+    });
+
+    document.getElementById("resetFoodBtn").addEventListener("click", () => {
+      if (!confirm("Alle vinkjes op dit apparaat wissen?")) return;
+      done = {};
+      save();
+      render();
+    });
+
+    async function init() {
+      try {
+        const res = await fetch("../data/trip.json", { cache: "no-cache" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        GROUPS = data.bucketlist?.groups || [];
+        const tip = data.bucketlist?.vegTip;
+        if (tip) document.querySelector("#vegTip span").textContent = tip;
+        else document.getElementById("vegTip").remove();
+        render();
+      } catch (err) {
+        document.getElementById("foodGroups").innerHTML = `<div class="callout">Kon <code>../data/trip.json</code> niet laden (${esc(err.message)}).</div>`;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

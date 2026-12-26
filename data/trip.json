@@ -975,5 +975,81 @@
       { "id": "meds", "group": "Toilet (<100 ml) & Reisapotheek", "name": "Compeed, sporttape, ORS, loperamide, paracetamol/ibuprofen, vochtige doekjes", "g": 340, "mode": "bag", "tags": ["bag", "duffel", "shop"], "badge": "Kruidvat" },
       { "id": "lima-buy", "group": "Kopen in Lima (ma 28 dec — Inkafarma)", "name": "Acetazolamida 250 mg + grote SPF 50 + DEET muggenspray", "g": 0, "mode": "local", "tags": ["lima"], "badge": "Lima 28 dec" }
     ]
+  },
+  "bucketlist": {
+    "vegTip": "Vraag om \"sin carne, sin pollo, sin pescado\": \"vegetariano\" betekent soms alleen zonder vlees, dus kip of vis kan er nog in zitten. Bouillon is vaak met kip of vlees gemaakt.",
+    "groups": [
+      {"id": "klassiek", "title": "🇵🇪 Peruaanse klassiekers (overal)", "items": [
+        {"id": "klassiek-1", "name": "Ceviche", "note": "rauwe vis in limoen met *leche de tigre*, rode ui, mais en zoete aardappel. Eet het als lunch, nooit 's avonds", "veg": false, "where": "Lima (La Mar / Punto Azul)"},
+        {"id": "klassiek-2", "name": "Ceviche de champiñones / de mango", "note": "vegetarische versie, vaak in moderne cevicherías", "veg": true},
+        {"id": "klassiek-3", "name": "Lomo saltado", "note": "geroerbakt rundvlees met ui, tomaat, friet en rijst. Variant: *saltado de champiñones* of *tallarín saltado de verduras*", "veg": true},
+        {"id": "klassiek-4", "name": "Causa limeña", "note": "koude laagjes aardappelpuree met ají amarillo (vegetarisch te bestellen met avocado en ei)", "veg": true},
+        {"id": "klassiek-5", "name": "Ají de gallina", "note": "romige kip in een saus van gele peper en brood", "veg": false},
+        {"id": "klassiek-6", "name": "Papa a la huancaína", "note": "aardappel met een romige kaas-pepersaus", "veg": true},
+        {"id": "klassiek-7", "name": "Ocopa", "note": "aardappel met een saus van huacatay (zwarte munt) en pinda", "veg": true, "where": "Arequipa"},
+        {"id": "klassiek-8", "name": "Anticuchos", "note": "gegrild runderhart aan een stokje, streetfood 's avonds", "veg": false, "where": "Lima (Panchita) / Cusco-straatjes"},
+        {"id": "klassiek-9", "name": "Chicharrón", "note": "krokant varkensvlees, klassiek als ontbijt-sandwich (*pan con chicharrón*)", "veg": false},
+        {"id": "klassiek-10", "name": "Arroz chaufa", "note": "Peruaans-Chinese gebakken rijst (*chifa*). *chaufa de verduras*", "veg": true},
+        {"id": "klassiek-11", "name": "Pollo a la brasa", "note": "Peru's favoriete geroosterde kip met friet en sauzen", "veg": false},
+        {"id": "klassiek-12", "name": "Nikkei", "note": "Peruaans-Japanse fusion (*tiradito*, maki met Peruaanse twist)", "veg": false, "where": "Lima (Osaka / Maido)"},
+        {"id": "klassiek-13", "name": "Tamales / humitas", "note": "maisdeeg gestoomd in bladeren (vraag naar de zoete of kaasversie)", "veg": true},
+        {"id": "klassiek-14", "name": "Choclo con queso", "note": "kolf reuzenmais met een plak verse kaas, streetfood in de Andes", "veg": true}
+      ]},
+      {"id": "arequipa", "title": "🌋 Arequipa-specialiteiten (28 dec – 1 jan)", "items": [
+        {"id": "arequipa-1", "name": "Rocoto relleno", "note": "gevulde pittige paprika met gesmolten kaas. Vraag naar een versie zonder gehakt", "veg": true},
+        {"id": "arequipa-2", "name": "Pastel de papa", "note": "aardappelgratin, het vaste bijgerecht bij rocoto relleno", "veg": true},
+        {"id": "arequipa-3", "name": "Chupe de camarones", "note": "rijke garnalensoep, dé Arequipa-klassieker", "veg": false},
+        {"id": "arequipa-4", "name": "Adobo arequipeño", "note": "varkensstoofpot met chicha, traditioneel op zondagochtend", "veg": false},
+        {"id": "arequipa-5", "name": "Queso helado", "note": "ijs met kaneel en kokos (er zit geen kaas in!)", "veg": true, "where": "Mirador de Yanahuara"},
+        {"id": "arequipa-6", "name": "Lunch in een echte picantería", "note": "", "veg": false, "where": "La Nueva Palomino / La Capitana"},
+        {"id": "arequipa-7", "name": "Chicha de guiñapo", "note": "gefermenteerde maisdrank van paarse mais, typisch voor de picanterías", "veg": true},
+        {"id": "arequipa-8", "name": "🥂 Oud & Nieuw-tradities (31 dec)", "note": "12 druiven om middernacht, gele onderbroek (geluk!) en een rondje met een lege koffer (reizen in het nieuwe jaar 😉)", "veg": false}
+      ]},
+      {"id": "cusco", "title": "🏔️ Colca & Cusco (2 – 11 jan)", "items": [
+        {"id": "cusco-1", "name": "Alpaca", "note": "mager, mals vlees, als steak of in een stoofpot", "veg": false, "where": "Colca / Cusco"},
+        {"id": "cusco-2", "name": "Cuy (cavia)", "note": "de Andes-delicatesse, voor wie durft", "veg": false, "where": "Cusco"},
+        {"id": "cusco-3", "name": "Quinoasoep (sopa de quinua)", "note": "hartverwarmend op hoogte (vraag of de bouillon groente is)", "veg": true},
+        {"id": "cusco-4", "name": "Lokale aardappelsoorten", "note": "Peru heeft er 3.000+. Probeer *papa nativa* en *chuño* (gevriesdroogde aardappel)", "veg": true},
+        {"id": "cusco-5", "name": "Choclo en kaas van de markt", "note": "", "veg": true, "where": "Mercado San Pedro"},
+        {"id": "cusco-6", "name": "Vers sapje op de markt", "note": "*jugo surtido* bij de sapkraampjes", "veg": true, "where": "Mercado San Pedro"},
+        {"id": "cusco-7", "name": "Pan chuta", "note": "groot rond feestbrood", "veg": true, "where": "Oropesa / Cusco-markten"},
+        {"id": "cusco-8", "name": "Chocolade-workshop", "note": "", "veg": true, "where": "ChocoMuseo Cusco"},
+        {"id": "cusco-9", "name": "☕ Koffie van de finca op de trek", "note": "Salkantay dag 3 (Lucmabamba): proeven en zelf branden", "veg": false}
+      ]},
+      {"id": "drinken", "title": "🍹 Drinken", "items": [
+        {"id": "drinken-1", "name": "Pisco sour", "note": "hét nationale cocktail (pisco, limoen, eiwit, bitters)", "veg": false},
+        {"id": "drinken-2", "name": "Chilcano", "note": "pisco met ginger ale en limoen, lichter alternatief", "veg": false},
+        {"id": "drinken-3", "name": "Pisco proeverij", "note": "verschillende druivensoorten (quebranta, italia, acholado)", "veg": false},
+        {"id": "drinken-4", "name": "Chicha morada", "note": "zoete drank van paarse mais met kaneel en kruidnagel (alcoholvrij)", "veg": false},
+        {"id": "drinken-5", "name": "Inca Kola", "note": "knalgele frisdrank die naar kauwgom smaakt", "veg": false},
+        {"id": "drinken-6", "name": "Mate de coca", "note": "cocathee tegen hoogteziekte, overal gratis in hotels in de Andes", "veg": false},
+        {"id": "drinken-7", "name": "Muña-thee", "note": "Andesmunt, goed voor de maag op hoogte", "veg": false},
+        {"id": "drinken-8", "name": "Cusqueña / Arequipeña", "note": "lokaal bier. ⚠️ Rustig aan op hoogte: alcohol werkt sterker", "veg": false},
+        {"id": "drinken-9", "name": "Chicha de jora", "note": "gefermenteerd maisbier in een *chichería* (te herkennen aan een rode vlag/bloem bij de deur)", "veg": false}
+      ]},
+      {"id": "zoet", "title": "🍬 Zoet & fruit", "items": [
+        {"id": "zoet-1", "name": "Lucuma-ijs", "note": "smaakt naar karamel en zoete aardappel, Peru's favoriete ijssmaak", "veg": true},
+        {"id": "zoet-2", "name": "Picarones", "note": "gefrituurde donuts van pompoen en zoete aardappel met chancaca-siroop", "veg": true},
+        {"id": "zoet-3", "name": "Alfajores", "note": "koekjes met manjar blanco (dulce de leche)", "veg": true},
+        {"id": "zoet-4", "name": "Suspiro a la limeña", "note": "supermierzoet dessert uit Lima", "veg": true},
+        {"id": "zoet-5", "name": "Exotisch fruit proeven", "note": "cherimoya, granadilla, pacay, aguaymanto (goudbes), tuna (cactusvijg), lucuma, maracuyá", "veg": true}
+      ]},
+      {"id": "doen", "title": "🎒 Dingen om te proberen (geen eten)", "items": [
+        {"id": "doen-1", "name": "Zonsondergang bij de kliffen van Miraflores", "note": "", "veg": false, "where": "Lima, 28 dec"},
+        {"id": "doen-2", "name": "Warmwaterbronnen in Colca", "note": "", "veg": false, "where": "Chacapi / La Calera"},
+        {"id": "doen-3", "name": "Condors spotten bij Cruz del Cóndor", "note": "", "veg": false, "where": "vroeg op 3 jan"},
+        {"id": "doen-4", "name": "Slapen in een glazen koepel onder de sterren", "note": "", "veg": false, "where": "Sky Star Domes, Salkantay"},
+        {"id": "doen-5", "name": "Hot springs Santa Teresa na de trek (~S/ 50)", "note": "", "veg": false},
+        {"id": "doen-6", "name": "Alpaca-trui of -sjaal kopen", "note": "⚠️ denk aan de 12 kg-limiet!", "veg": false, "where": "Arequipa (Mundo Alpaca)"},
+        {"id": "doen-7", "name": "Een paar woorden Quechua leren", "note": "*Allillanchu* (hallo, hoe gaat het?), *Sulpayki* (dank je)", "veg": false}
+      ]},
+      {"id": "bolivia", "title": "🇧🇴 Als we naar Bolivia gaan (deel 2, optie C)", "items": [
+        {"id": "bolivia-1", "name": "Salteña", "note": "sappige pasteitjes als ontbijt, eet ze vóór 12:00. Vraag naar de vegetarische variant", "veg": true},
+        {"id": "bolivia-2", "name": "Trucha (forel) uit het Titicacameer", "note": "", "veg": false, "where": "Copacabana"},
+        {"id": "bolivia-3", "name": "Api con pastel", "note": "warme paarse-maisdrank met een gefrituurd kaaspasteitje", "veg": true, "where": "La Paz-markt"},
+        {"id": "bolivia-4", "name": "Met de Mi Teleférico-kabelbaan over La Paz", "note": "", "veg": false},
+        {"id": "bolivia-5", "name": "Spiegeleffect-foto's op de Salar de Uyuni", "note": "", "veg": false}
+      ]}
+    ]
   }
 }
