@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Opties (hotels &amp; deel 2) — Peru Reisgids</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #faf8f4;
+      --fg: #1b1a17;
+      --card: #ffffff;
+      --sec: #f4f1ea;
+      --muted-fg: #4e4c45;
+      --border: #e5e0d5;
+      --radius: 14px;
+      --primary: #1f7a5c;
+      --primary-fg: #ffffff;
+      --c-amber: #a16207;
+      --c-pro: #1f7a5c;
+      --c-con: #c2412c;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 16px;
+      text-decoration: none;
+      color: var(--fg);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted-fg);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav a, .nav button {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .nav a.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .nav a:hover:not(.active), .nav button:hover {
+      border-color: var(--primary);
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 18px 18px 52px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .hero-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 0 6px;
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: var(--muted-fg);
+      margin: 0 0 14px;
+      line-height: 1.5;
+    }
+
+    .date-toggle-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .toggle-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .toggle-btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--sec);
+      color: var(--fg);
+      cursor: pointer;
+    }
+
+    .toggle-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .search-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ext-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--sec);
+      color: var(--fg);
+      text-decoration: none;
+    }
+
+    .ext-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .ext-btn:hover { opacity: 0.9; border-color: var(--primary); }
+
+    /* Visual Hotel Cards Grid */
+    .hotel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .hotel-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hotel-card.featured {
+      border-color: color-mix(in srgb, var(--primary) 70%, var(--border));
+    }
+
+    .photo-wrap {
+      position: relative;
+      width: 100%;
+      height: 205px;
+      overflow: hidden;
+      background: var(--sec);
+    }
+
+    .photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .hotel-card:hover .photo-wrap img {
+      transform: scale(1.03);
+    }
+
+    .photo-badge-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(19, 19, 18, 0.82);
+      color: #fff;
+      backdrop-filter: blur(6px);
+    }
+
+    .photo-badge-top.star {
+      background: rgba(47, 158, 121, 0.92);
+    }
+
+    .photo-price {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(19, 19, 18, 0.84);
+      color: #fff;
+      backdrop-filter: blur(6px);
+    }
+
+    .card-top-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px 0;
+    }
+
+    .strip-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--sec);
+      border: 1px solid var(--border);
+      color: var(--fg);
+    }
+
+    .strip-badge.star {
+      background: color-mix(in srgb, var(--primary) 18%, transparent);
+      border-color: color-mix(in srgb, var(--primary) 50%, transparent);
+      color: var(--primary);
+    }
+
+    .strip-price {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--fg);
+    }
+
+    .city-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .city-tab {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--sec);
+      color: var(--fg);
+      cursor: pointer;
+    }
+
+    .city-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .city-tab:hover:not(.active) {
+      border-color: var(--primary);
+    }
+
+    .hotel-body {
+      padding: 15px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .hotel-name {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .hotel-loc {
+      font-size: 12px;
+      color: var(--muted-fg);
+      margin-top: 2px;
+    }
+
+    .hotel-desc {
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--muted-fg);
+    }
+
+    /* Pros & Cons 2-column grid inside each card */
+    .pros-cons {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .pc-col {
+      background: var(--sec);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 10px;
+    }
+
+    .pc-col.pro {
+      border-top: 2.5px solid var(--c-pro);
+    }
+
+    .pc-col.con {
+      border-top: 2.5px solid var(--c-con);
+    }
+
+    .pc-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 5px;
+    }
+
+    .pc-col.pro .pc-title { color: var(--c-pro); }
+    .pc-col.con .pc-title { color: var(--c-con); }
+
+    .pc-list {
+      margin: 0;
+      padding-left: 14px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--fg);
+    }
+
+    .pc-list li {
+      margin-bottom: 3px;
+    }
+
+    .hotel-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    /* Summary Comparison Matrix */
+    .matrix-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 10px;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      min-width: 640px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.4;
+    }
+
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted-fg);
+      background: var(--sec);
+    }
+
+    td.mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .pro-dot { color: var(--c-pro); font-weight: 700; }
+    .con-dot { color: var(--c-con); font-weight: 700; }
+
+    .callout {
+      padding: 13px 15px;
+      border-radius: 10px;
+      background: var(--sec);
+      border-left: 3px solid var(--c-amber);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .callout ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .callout li { margin-bottom: 4px; }
+
+    @media (max-width: 760px) {
+      .hotel-grid { grid-template-columns: 1fr; }
+      .pros-cons { grid-template-columns: 1fr; }
+    }
+    .open-list { margin: 12px 0 0; padding-left: 20px; font-size: 14px; line-height: 1.55; }
+    .open-list li { margin-bottom: 6px; }
+  </style>
+  <link rel="stylesheet" href="../assets/readable.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../">
+        <span>🇵🇪 Peru Reisgids</span>
+        <span class="brand-sub">27 dec 2026 – 23 jan 2027</span>
+      </a>
+      <nav class="nav">
+        <a href="../">✨ Reisgids &amp; Tijdlijn</a>
+        <a href="../hotels/">🏨 Verblijf &amp; Dagplan</a>
+        <a href="./" class="active">🧭 Opties</a>
+        <a href="../voorbereiding/">🎒 Inpakken &amp; Regelen</a>
+        <a href="../eten/">🍽️ Eten &amp; Proberen</a>
+        <a href="../kaart/">🗺️ Interactieve Kaart</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="box">
+      <h1 class="hero-title">🧭 Opties: wat nog open staat</h1>
+      <p class="hero-sub">Alles wat nog niet vastligt: hotel-alternatieven, nachten die nog geboekt moeten worden en de keuze voor deel 2. Wat al geboekt is, staat op <a href="../hotels/">🏨 Verblijf &amp; Dagplan</a>.</p>
+      <ul class="open-list">
+        <li><strong>vr 1 – za 2 jan, Arequipa (1 nacht):</strong> nog boeken. Vraag eerst of Viajero of Las Torres de Ugarte een nacht kan verlengen, anders een hotel uit de Arequipa-tab hieronder.</li>
+        <li><strong>za 2 – zo 3 jan, Colca Canyon (1 nacht):</strong> nog boeken (Yanque/Coporaque). Zie de Colca-tab.</li>
+        <li><strong>ma 4 – wo 6 jan &amp; zo 10 – di 12 jan, Cusco:</strong> nog boeken, liefst twee keer hetzelfde hotel vanwege gratis bagage-opslag tijdens de trek. Zie de Cusco-tab.</li>
+        <li><strong>di 12 – za 23 jan, deel 2:</strong> nog kiezen. Zie de vergelijker onderaan deze pagina.</li>
+      </ul>
+    </section>
+
+    <section class="box">
+      <h2 class="sec-title">🏨 Hotel-alternatieven &amp; shortlists</h2>
+      <p class="hero-sub">Voor Lima en de eerste Arequipa-nachten zijn dit alternatieven (we hebben al geboekt). Voor Colca en Cusco zijn het de kandidaten.</p>
+    </section>
+
+    <section class="box">
+      <div class="city-tabs" id="cityTabs"></div>
+      <h1 class="hero-title" id="heroTitle">🧭 Opties</h1>
+      <p class="hero-sub" id="heroSub">Laden vanuit data/trip.json...</p>
+
+      <div class="date-toggle-bar">
+        <div class="toggle-group" id="dateToggleGroup"></div>
+        <div class="search-links">
+          <a id="allBooking" class="ext-btn primary" target="_blank" rel="noopener">🔍 Alle opties Booking.com ↗</a>
+          <a id="allGoogle" class="ext-btn" target="_blank" rel="noopener">Google Hotels ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="hotel-grid" id="hotelGrid"></section>
+
+    <section class="box">
+      <h2 class="matrix-title">📊 Snel vergelijken: voor- &amp; nadelen op een rij</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Hotel</th>
+              <th>Richtprijs</th>
+              <th>Beste voor</th>
+              <th>✅ Grootste voordeel</th>
+              <th>⚠️ Grootste nadeel</th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="box">
+      <div class="callout">
+        <strong id="tipsTitle">💡 Slimme boekingstips:</strong>
+        <ul id="tipsList"></ul>
+      </div>
+    </section>
+
+    <section class="box" id="deel2">
+      <div class="section-head">
+        <div>
+          <h2 class="sec-title" style="margin-bottom:4px !important;">🧭 Deel 2 Vergelijker — ma 11 t/m za 23 januari (12 open dagen)</h2>
+          <span class="section-hint">Na Machu Picchu kiezen jullie op gevoel. Klik op een route of tijdlijn voor timing &amp; voorbereiding.</span>
+        </div>
+      </div>
+
+      <div class="d2-cards">
+        <div class="d2-card active" data-d2="1" role="button" tabindex="0">
+          <div class="d2-card-top">
+            <span class="d2-name">1. Jungle + Zon</span>
+            <span class="d2-pill">Meeste contrast</span>
+          </div>
+          <div class="d2-route">Cusco → Amazone (Tambopata) → Paracas/Huacachina → Lima</div>
+          <div class="d2-metrics">
+            <div class="d2-m-row">
+              <div class="d2-m-top"><span class="d2-m-lbl">Budget (2p, 12d)</span><span class="d2-m-val">~€1.700–2.300</span></div>
+              <div class="d2-bar"><div class="d2-fill" style="width:68%;background:var(--c-blue);"></div></div>
+            </div>
+            <div class="d2-m-row">
+              <div class="d2-m-top"><span class="d2-m-lbl">Reisdruk</span><span class="d2-m-val">Gemiddeld</span></div>
+              <div class="d2-bar"><div class="d2-fill" style="width:55%;background:var(--primary);"></div></div>
+            </div>
+            <div class="d2-m-row">
+              <div class="d2-m-top"><span class="d2-m-lbl">Januari-weer</span><span class="d2-m-val">8 / 10</span></div>
+              <div class="d2-bar"><div class="d2-fill" style="width:80%;background:var(--c-amber);"></div></div>
+            </div>
+          </div>
+          <ul class="d2-pros">
+            <li><strong>Plus:</strong> 3 totaal verschillende werelden (Andes, regenwoud, zon 28 °C)</li>
+            <li><strong>Let op:</strong> Mooiste jungle-lodges best 1–2 wk vooraf boeken</li>
+          </ul>
+        </div>
+
+        <div class="d2-card" data-d2="2" role="button" tabindex="0">
+          <div class="d2-card-top">
+            <span class="d2-name">2. Bolivia &amp; Uyuni</span>
+            <span class="d2-pill">Meest episch</span>
+          </div>
+          <div class="d2-route">Cusco → Titicaca → La Paz → Salar de Uyuni → vlucht Lima</div>
+          <div class="d2-metrics">
+            <div class="d2-m-row">
+              <div class="d2-m-top"><span class="d2-m-lbl">Budget (2p, 12d)</span><span class="d2-m-val">~€1.900–2.600</span></div>
+              <div class="d2-bar"><div class="d2-fill" style="width:82%;background:var(--c-purple);"></div></div>
+            </div>
+            <div class="d2-m-row">
+              <div class="d2-m-top"><span class="d2-m-lbl">Reisdruk</span><span class="d2-m-val">Hoog</span></div>
+              <div class="d2-bar"><div class="d2-fill" style="width:88%;background:var(--c-con);"></div></div>
+            </div>
+            <div class="d2-m-row">
+              <div class="d2-m-top"><span class="d2-m-lbl">Januari-weer</span><span class="d2-m-val">7.5 / 10*</span></div>
+              <div class="d2-bar"><div class="d2-fill" style="width:75%;background:var(--c-amber);"></div></div>
+            </div>
+          </div>
+          <ul class="d2-pros">
+            <li><strong>Plus:</strong> Januari = hét <strong>spiegeleffect</strong> op Salar de Uyuni</li>
+            <li><strong>Let op:</strong> Extra vluchten/grens, 3.700 m kou, Gele Boekje + USD</li>
+          </ul>
+        </div>
+
+        <div class="d2-card" data-d2="3" role="button" tabindex="0">
+          <div class="d2-card-top">
+            <span class="d2-name">3. Vallei &amp; Kust</span>
+            <span class="d2-pill">Meest relaxt</span>
+          </div>
+          <div class="d2-route">Heilige Vallei (spa) → Paracas &amp; Huacachina → culinair Lima</div>
+          <div class="d2-metrics">
+            <div class="d2-m-row">
+              <div class="d2-m-top"><span class="d2-m-lbl">Budget (2p, 12d)</span><span class="d2-m-val">~€1.200–1.700</span></div>
+              <div class="d2-bar"><div class="d2-fill" style="width:45%;background:var(--c-amber);"></div></div>
+            </div>
+            <div class="d2-m-row">
+              <div class="d2-m-top"><span class="d2-m-lbl">Reisdruk</span><span class="d2-m-val">Laag (chill)</span></div>
+              <div class="d2-bar"><div class="d2-fill" style="width:28%;background:var(--primary);"></div></div>
+            </div>
+            <div class="d2-m-row">
+              <div class="d2-m-top"><span class="d2-m-lbl">Januari-weer</span><span class="d2-m-val">9 / 10</span></div>
+              <div class="d2-bar"><div class="d2-fill" style="width:90%;background:var(--primary);"></div></div>
+            </div>
+          </div>
+          <ul class="d2-pros">
+            <li><strong>Plus:</strong> Zonnig zomerweer (28 °C), weinig reizen, top eten &amp; bijkomen</li>
+            <li><strong>Let op:</strong> 100% last-minute te boeken, nul voorbereidingsdruk</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="d2-gantt">
+        <div class="d2-gantt-head">
+          <span class="d2-gantt-title">Dag-voor-dag indeling (ma 11 – vr 22 jan, za 23 = vlucht 20:10)</span>
+          <span class="d2-gantt-note">Altijd uiterlijk vr 22 jan in Lima!</span>
+        </div>
+        <div class="d2-days-axis">
+          <div></div>
+          <div class="d2-days-grid">
+            <span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span>
+          </div>
+        </div>
+        <div class="d2-tl-rows">
+          <div class="d2-tl-row active" data-d2="1" role="button" tabindex="0">
+            <span class="d2-tl-lbl">1. Jungle + Zon</span>
+            <div class="d2-tl-track">
+              <div class="d2-seg" style="grid-column:span 2;background:var(--primary);">Cusco/Vallei</div>
+              <div class="d2-seg" style="grid-column:span 4;background:var(--c-blue);">Amazone (Tambopata)</div>
+              <div class="d2-seg" style="grid-column:span 3;background:var(--c-amber);">Paracas/Ica</div>
+              <div class="d2-seg" style="grid-column:span 3;background:var(--c-rose);">Lima</div>
+            </div>
+          </div>
+          <div class="d2-tl-row" data-d2="2" role="button" tabindex="0">
+            <span class="d2-tl-lbl">2. Bolivia/Uyuni</span>
+            <div class="d2-tl-track">
+              <div class="d2-seg" style="grid-column:span 1;background:var(--primary);">CUZ</div>
+              <div class="d2-seg" style="grid-column:span 2;background:var(--c-purple);">Titicaca</div>
+              <div class="d2-seg" style="grid-column:span 2;background:#5b8c2a;">La Paz</div>
+              <div class="d2-seg" style="grid-column:span 4;background:var(--c-blue);">Salar de Uyuni</div>
+              <div class="d2-seg" style="grid-column:span 1;background:#5b8c2a;">LPB</div>
+              <div class="d2-seg" style="grid-column:span 2;background:var(--c-rose);">Lima</div>
+            </div>
+          </div>
+          <div class="d2-tl-row" data-d2="3" role="button" tabindex="0">
+            <span class="d2-tl-lbl">3. Vallei &amp; Kust</span>
+            <div class="d2-tl-track">
+              <div class="d2-seg" style="grid-column:span 3;background:var(--primary);">Heilige Vallei</div>
+              <div class="d2-seg" style="grid-column:span 5;background:var(--c-amber);">Paracas, Huacachina &amp; Ica</div>
+              <div class="d2-seg" style="grid-column:span 4;background:var(--c-rose);">Lima (culinair &amp; strand)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d2-tabs">
+        <button class="d2-tab active" data-d2="1" type="button">1. Jungle + Zon</button>
+        <button class="d2-tab" data-d2="2" type="button">2. Bolivia &amp; Uyuni</button>
+        <button class="d2-tab" data-d2="3" type="button">3. Vallei &amp; Kust</button>
+      </div>
+      <div class="d2-detail" id="d2Detail"></div>
+
+      <div class="d2-questions">
+        <h3 class="sub-title" style="margin-top:0 !important;">🤔 4 vragen om samen scherp te krijgen</h3>
+        <div class="d2-q-grid">
+          <div class="d2-q-card">
+            <div class="d2-q-title">1. Warmte of nog meer hoogte?</div>
+            <p class="d2-q-body">Na 5 dagen Salkantay-kou &amp; regen: snak je naar 28 °C zon aan de kust (of warm regenwoud), of heb je zin in nog een week 3.700 m kou in Bolivia?</p>
+          </div>
+          <div class="d2-q-card">
+            <div class="d2-q-title">2. Hoeveel reisdagen voelen nog leuk?</div>
+            <p class="d2-q-body">Deel 1 is al vol (Lima → Arequipa → Colca → nachtbus → Cusco → 5d trek). Wil je 2× extra vliegen + grens (Bolivia), of liever langer op één plek?</p>
+          </div>
+          <div class="d2-q-card">
+            <div class="d2-q-title">3. Welk budget voelt lekker voor 12 dagen?</div>
+            <p class="d2-q-body">Reken samen op ~€1.200–1.700 (Vallei &amp; Kust), ~€1.700–2.300 (Jungle + Zon all-in lodge) of ~€1.900–2.600 (Bolivia incl. extra vluchten).</p>
+          </div>
+          <div class="d2-q-card">
+            <div class="d2-q-title">4. Wat nu checken vs. in Cusco kiezen?</div>
+            <p class="d2-q-body">Alleen bij <strong>Bolivia</strong> (vluchten + Gele Boekje/USD), top-<strong>Tambopata lodge</strong> of <strong>Maido/Central</strong> in Lima is vooruit checken slim. De rest kan 10–11 jan in Cusco!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const CITY_ORDER = ["lima", "arequipa", "colca", "cusco"];
+    let ALL_HOTELS = {};
+    let activeCity = "arequipa";
+    let activeDateIdx = 0;
+
+    function currentCityObj() {
+      return ALL_HOTELS[activeCity] || ALL_HOTELS.arequipa || null;
+    }
+
+    function currentDateOpt(city) {
+      const opts = city.dateOptions || [];
+      return opts[activeDateIdx] || opts[0];
+    }
+
+    function bookingUrl(query, d) {
+      return `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(query)}&checkin=${d.checkin}&checkout=${d.checkout}&group_adults=2&no_rooms=1`;
+    }
+
+    function googleHotelsUrl(query, d) {
+      return `https://www.google.com/travel/hotels?q=${encodeURIComponent(query + " " + d.googleDates)}`;
+    }
+
+    function render() {
+      const city = currentCityObj();
+      if (!city) return;
+      const d = currentDateOpt(city);
+
+      document.getElementById("cityTabs").innerHTML = CITY_ORDER
+        .filter((k) => ALL_HOTELS[k])
+        .map((k) => `<button class="city-tab ${k === activeCity ? "active" : ""}" data-city="${k}" type="button">${ALL_HOTELS[k].tabLabel || k}</button>`)
+        .join("");
+
+      document.querySelectorAll(".city-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCity = btn.dataset.city;
+          activeDateIdx = 0;
+          try { history.replaceState(null, "", "#" + activeCity); } catch (_) {}
+          render();
+        });
+      });
+
+      document.getElementById("heroTitle").textContent = city.title;
+      document.getElementById("heroSub").textContent = city.subtitle;
+
+      document.getElementById("dateToggleGroup").innerHTML = (city.dateOptions || []).map((opt, idx) => `
+        <button class="toggle-btn ${idx === activeDateIdx ? "active" : ""}" data-didx="${idx}" type="button">${opt.label}</button>
+      `).join("");
+
+      document.querySelectorAll("[data-didx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeDateIdx = Number(btn.dataset.didx);
+          render();
+        });
+      });
+
+      document.getElementById("allBooking").href =
+        `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(city.bookingLocation)}&checkin=${d.checkin}&checkout=${d.checkout}&group_adults=2&no_rooms=1&nflt=review_score%3D80`;
+      document.getElementById("allGoogle").href = googleHotelsUrl(city.googleBase, d);
+
+      const items = city.items || [];
+      document.getElementById("hotelGrid").innerHTML = items.map((h) => `
+        <article class="hotel-card ${h.featured ? "featured" : ""}">
+          ${h.img ? `
+            <div class="photo-wrap">
+              <img src="${String(h.img).replace(/^\.\/img\//, "../hotels/img/")}" alt="${h.name}" loading="lazy" />
+              <span class="photo-badge-top ${h.featured ? "star" : ""}">${h.badge}</span>
+              <span class="photo-price">${h.price}</span>
+            </div>
+          ` : `
+            <div class="card-top-strip">
+              <span class="strip-badge ${h.featured ? "star" : ""}">${h.badge}</span>
+              <span class="strip-price">${h.price}</span>
+            </div>
+          `}
+          <div class="hotel-body">
+            <div>
+              <div class="hotel-name">${h.name}</div>
+              <div class="hotel-loc">📍 ${h.location}</div>
+            </div>
+            <div class="hotel-desc">${h.desc}</div>
+            <div class="pros-cons">
+              <div class="pc-col pro">
+                <div class="pc-title">✅ Voordelen</div>
+                <ul class="pc-list">${h.pros.map((p) => `<li>${p}</li>`).join("")}</ul>
+              </div>
+              <div class="pc-col con">
+                <div class="pc-title">⚠️ Nadelen</div>
+                <ul class="pc-list">${h.cons.map((c) => `<li>${c}</li>`).join("")}</ul>
+              </div>
+            </div>
+            <div class="hotel-actions">
+              <a class="ext-btn primary" href="${bookingUrl(h.query, d)}" target="_blank" rel="noopener">Check Booking (${d.short}) ↗</a>
+              <a class="ext-btn" href="${googleHotelsUrl(h.query, d)}" target="_blank" rel="noopener">Google Hotels ↗</a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      document.getElementById("matrixBody").innerHTML = items.map((h) => `
+        <tr>
+          <td><strong>${h.name}</strong></td>
+          <td class="mono">${h.price}</td>
+          <td>${h.bestFor}</td>
+          <td><span class="pro-dot">+</span> ${h.topPro}</td>
+          <td><span class="con-dot">−</span> ${h.topCon}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("tipsTitle").textContent = `💡 Slimme boekingstips voor ${city.tabLabel}:`;
+      document.getElementById("tipsList").innerHTML = (city.tips || []).map((t) => `<li>${t}</li>`).join("");
+    }
+
+    // Deel 2 interactive comparator
+    const D2_DETAILS = {
+      "1": {
+        main: "<strong>1. Jungle + Zon:</strong> Directe 1u-vlucht Cusco → Puerto Maldonado (Tambopata-lodge incl. maaltijden, boot &amp; gids), daarna doorvliegen naar Lima en 3–4 dagen zon pakken bij Paracas/Huacachina.",
+        sub: "Wanneer beslissen? Kan prima nog in Cusco (10–11 jan), al zijn de mooiste kleinschalige Tambopata-lodges (Refugio Amazonas / Posada Amazonas) fijner als je ~1–2 weken vooraf kijkt."
+      },
+      "2": {
+        main: "<strong>2. Bolivia &amp; Salar de Uyuni:</strong> Alleen kiezen als jullie na de Salkantay-trek nog barsten van de energie én nog een week op ~3.700 m hoogte willen blijven. Het spiegeleffect op de zoutvlakte in januari is uniek in de wereld!",
+        sub: "Let op: vlucht La Paz → Lima + BoA La Paz → Uyuni lopen snel op als je laat boekt — als Bolivia serieus kans maakt, nu vast vluchtprijzen checken en Gele Boekje + schone USD-briefjes meenemen."
+      },
+      "3": {
+        main: "<strong>3. Heilige Vallei &amp; Warme Kust:</strong> Geen stress, slechts 1 binnenlandse vlucht (Cusco → Lima), zonnig zomerweer van 28 °C en ruim de tijd voor toprestaurants in Lima (Maido, Mérito, Isolina, Rafael).",
+        sub: "Wanneer beslissen? 100% ter plekke in Cusco te regelen! Alleen als jullie bij Maido of Central willen eten op 21–22 jan, is nu vast een tafel checken slim."
+      }
+    };
+
+    function selectDeel2(k) {
+      document.querySelectorAll("[data-d2]").forEach((el) => {
+        el.classList.toggle("active", el.dataset.d2 === k);
+      });
+      const box = document.getElementById("d2Detail");
+      if (box && D2_DETAILS[k]) {
+        box.innerHTML = `<div>${D2_DETAILS[k].main}</div><div class="d2-detail-sub">${D2_DETAILS[k].sub}</div>`;
+      }
+    }
+
+    document.querySelectorAll("[data-d2]").forEach((el) => {
+      el.addEventListener("click", () => selectDeel2(el.dataset.d2));
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          selectDeel2(el.dataset.d2);
+        }
+      });
+    });
+    selectDeel2("1");
+
+    async function init() {
+      try {
+        const res = await fetch("../data/trip.json", { cache: "no-cache" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        ALL_HOTELS = data.hotels || {};
+        const h = location.hash.replace("#", "");
+        if (CITY_ORDER.includes(h) && ALL_HOTELS[h]) activeCity = h;
+        render();
+      } catch (err) {
+        document.getElementById("hotelGrid").innerHTML = `<div class="box">Kon <code>../data/trip.json</code> niet laden (${err.message}).</div>`;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

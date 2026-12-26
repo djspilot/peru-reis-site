@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hotels Deel 1 (Lima, Arequipa, Colca &amp; Cusco) — Peru Reisgids</title>
+  <title>Verblijf &amp; Dagplan — Peru Reisgids</title>
   <style>
     :root {
       color-scheme: light;
@@ -19,6 +19,7 @@
       --c-amber: #a16207;
       --c-pro: #1f7a5c;
       --c-con: #c2412c;
+      --c-purple: #6d4ec4;
     }
 
     * { box-sizing: border-box; }
@@ -101,7 +102,7 @@
     .container {
       max-width: 1020px;
       margin: 0 auto;
-      padding: 18px 18px 52px;
+      padding: 18px 18px 56px;
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -115,352 +116,518 @@
     }
 
     .hero-title {
+      margin: 0 0 6px;
       font-size: 22px;
       font-weight: 800;
-      margin: 0 0 6px;
+      letter-spacing: -0.02em;
     }
 
     .hero-sub {
+      margin: 0;
       font-size: 14px;
       color: var(--muted-fg);
-      margin: 0 0 14px;
       line-height: 1.5;
     }
 
-    .date-toggle-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-    }
-
-    .toggle-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .toggle-btn {
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 7px 13px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--sec);
-      color: var(--fg);
-      cursor: pointer;
-    }
-
-    .toggle-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    .search-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .ext-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--sec);
-      color: var(--fg);
-      text-decoration: none;
-    }
-
-    .ext-btn.primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    .ext-btn:hover { opacity: 0.9; border-color: var(--primary); }
-
-    /* Visual Hotel Cards Grid */
-    .hotel-grid {
+    .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
     }
 
-    .hotel-card {
+    .kpi {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      padding: 12px 14px;
     }
 
-    .hotel-card.featured {
-      border-color: color-mix(in srgb, var(--primary) 70%, var(--border));
-    }
-
-    .photo-wrap {
-      position: relative;
-      width: 100%;
-      height: 205px;
-      overflow: hidden;
-      background: var(--sec);
-    }
-
-    .photo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.35s ease;
-    }
-
-    .hotel-card:hover .photo-wrap img {
-      transform: scale(1.03);
-    }
-
-    .photo-badge-top {
-      position: absolute;
-      top: 10px;
-      left: 10px;
+    .kpi-label {
       font-size: 11px;
+      color: var(--muted-fg);
+      margin-bottom: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(19, 19, 18, 0.82);
-      color: #fff;
-      backdrop-filter: blur(6px);
     }
 
-    .photo-badge-top.star {
-      background: rgba(47, 158, 121, 0.92);
+    .kpi-val {
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.25;
     }
 
-    .photo-price {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    .kpi-sub {
       font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(19, 19, 18, 0.84);
-      color: #fff;
-      backdrop-filter: blur(6px);
+      color: var(--muted-fg);
+      margin-top: 3px;
     }
 
-    .card-top-strip {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 16px 0;
-    }
-
-    .strip-badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: var(--sec);
-      border: 1px solid var(--border);
-      color: var(--fg);
-    }
-
-    .strip-badge.star {
-      background: color-mix(in srgb, var(--primary) 18%, transparent);
-      border-color: color-mix(in srgb, var(--primary) 50%, transparent);
-      color: var(--primary);
-    }
-
-    .strip-price {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--fg);
-    }
-
-    .city-tabs {
+    /* Main tabs */
+    .tab-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 14px;
+      gap: 8px;
     }
 
-    .city-tab {
+    .tab-btn {
       font-family: inherit;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
-      padding: 8px 13px;
-      border-radius: 9px;
+      padding: 9px 15px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--sec);
+      background: var(--card);
       color: var(--fg);
       cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
     }
 
-    .city-tab.active {
+    .tab-btn.active {
       background: var(--primary);
       border-color: var(--primary);
       color: var(--primary-fg);
     }
 
-    .city-tab:hover:not(.active) {
+    .tab-btn:hover:not(.active) {
       border-color: var(--primary);
     }
 
-    .hotel-body {
-      padding: 15px 16px 16px;
-      display: flex;
+    .tab-panel {
+      display: none;
       flex-direction: column;
-      gap: 10px;
-      flex: 1;
+      gap: 16px;
     }
 
-    .hotel-name {
+    .tab-panel.active {
+      display: flex;
+    }
+
+    h2.sec-title {
+      margin: 0 0 10px;
       font-size: 17px;
       font-weight: 800;
-      line-height: 1.25;
+      letter-spacing: -0.01em;
     }
 
-    .hotel-loc {
-      font-size: 12px;
+    h3.sub-title {
+      margin: 14px 0 8px;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    p.lead {
+      margin: 0 0 12px;
+      font-size: 13.5px;
       color: var(--muted-fg);
-      margin-top: 2px;
+      line-height: 1.5;
     }
 
-    .hotel-desc {
-      font-size: 13px;
-      line-height: 1.48;
-      color: var(--muted-fg);
-    }
-
-    /* Pros & Cons 2-column grid inside each card */
-    .pros-cons {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .pc-col {
+    /* Weight meter */
+    .meter-card {
       background: var(--sec);
       border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 9px 10px;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
     }
 
-    .pc-col.pro {
-      border-top: 2.5px solid var(--c-pro);
+    .meter-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
     }
 
-    .pc-col.con {
-      border-top: 2.5px solid var(--c-con);
-    }
-
-    .pc-title {
-      font-size: 11px;
+    .meter-big {
+      font-size: 20px;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      margin-bottom: 5px;
     }
 
-    .pc-col.pro .pc-title { color: var(--c-pro); }
-    .pc-col.con .pc-title { color: var(--c-con); }
+    .meter-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--muted-fg);
+    }
 
-    .pc-list {
-      margin: 0;
-      padding-left: 14px;
+    .meter-bar-wrap {
+      width: 100%;
+      height: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .meter-bar {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .meter-bar.warn { background: var(--c-amber); }
+    .meter-bar.over { background: var(--c-con); }
+
+    /* Filters */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      font-family: inherit;
       font-size: 12px;
-      line-height: 1.45;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--sec);
+      color: var(--fg);
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .btn-ghost {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted-fg);
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--c-con);
       color: var(--fg);
     }
 
-    .pc-list li {
-      margin-bottom: 3px;
+    /* Checklist grid */
+    .pack-groups {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
     }
 
-    .hotel-actions {
+    .pack-group {
+      background: var(--sec);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .pack-group-head {
       display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: auto;
-      padding-top: 4px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
     }
 
-    /* Summary Comparison Matrix */
-    .matrix-title {
-      font-size: 16px;
+    .pack-group-title {
+      font-size: 13.5px;
       font-weight: 800;
-      margin: 0 0 10px;
     }
 
-    .table-scroll {
+    .pack-group-wt {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .pack-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 6px 0;
+      border-bottom: 1px dashed color-mix(in srgb, var(--border) 70%, transparent);
+      font-size: 13px;
+      line-height: 1.4;
+      cursor: pointer;
+    }
+
+    .pack-item:last-child { border-bottom: none; }
+
+    .pack-item input[type="checkbox"] {
+      margin-top: 2px;
+      accent-color: var(--primary);
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .pack-item.checked .pack-name {
+      text-decoration: line-through;
+      color: var(--muted-fg);
+    }
+
+    .pack-meta {
+      margin-left: auto;
+      text-align: right;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+    }
+
+    .wt-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted-fg);
+      white-space: nowrap;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted-fg);
+      white-space: nowrap;
+    }
+
+    .badge.green {
+      background: color-mix(in srgb, var(--primary) 16%, transparent);
+      border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+      color: var(--primary);
+    }
+
+    .badge.amber {
+      background: color-mix(in srgb, var(--c-amber) 16%, transparent);
+      border-color: color-mix(in srgb, var(--c-amber) 45%, transparent);
+      color: var(--c-amber);
+    }
+
+    .badge.red {
+      background: color-mix(in srgb, var(--c-con) 16%, transparent);
+      border-color: color-mix(in srgb, var(--c-con) 45%, transparent);
+      color: var(--c-con);
+    }
+
+    .badge.purple {
+      background: color-mix(in srgb, var(--c-purple) 16%, transparent);
+      border-color: color-mix(in srgb, var(--c-purple) 45%, transparent);
+      color: var(--c-purple);
+    }
+
+    /* Info cards & grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .subcard {
+      background: var(--sec);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .subcard h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .subcard p, .subcard li {
+      font-size: 13px;
+      color: var(--muted-fg);
+      line-height: 1.5;
+    }
+
+    .subcard strong { color: var(--fg); }
+
+    .subcard ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    /* Tables */
+    .table-wrap {
       overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12.5px;
-      min-width: 640px;
+      font-size: 13px;
     }
 
     th, td {
+      padding: 10px 12px;
       text-align: left;
-      padding: 9px 10px;
       border-bottom: 1px solid var(--border);
       vertical-align: top;
-      line-height: 1.4;
     }
 
     th {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: var(--muted-fg);
       background: var(--sec);
-    }
-
-    td.mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted-fg);
+      font-weight: 700;
       white-space: nowrap;
-      font-weight: 600;
     }
 
-    .pro-dot { color: var(--c-pro); font-weight: 700; }
-    .con-dot { color: var(--c-con); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+
+    tr.highlight-row {
+      background: color-mix(in srgb, var(--primary) 10%, transparent);
+    }
+
+    .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 9px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--sec);
+      color: var(--fg);
+    }
+
+    .btn-link.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .btn-link:hover { opacity: 0.92; border-color: var(--primary); }
 
     .callout {
-      padding: 13px 15px;
+      background: color-mix(in srgb, var(--c-amber) 11%, var(--card));
+      border: 1px solid color-mix(in srgb, var(--c-amber) 38%, var(--border));
       border-radius: 10px;
-      background: var(--sec);
-      border-left: 3px solid var(--c-amber);
+      padding: 13px 15px;
       font-size: 13px;
       line-height: 1.5;
     }
 
-    .callout ul {
-      margin: 6px 0 0;
-      padding-left: 18px;
+    .callout.green {
+      background: color-mix(in srgb, var(--primary) 11%, var(--card));
+      border-color: color-mix(in srgb, var(--primary) 38%, var(--border));
     }
 
-    .callout li { margin-bottom: 4px; }
+    .timeline-block {
+      background: var(--sec);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
 
-    @media (max-width: 760px) {
-      .hotel-grid { grid-template-columns: 1fr; }
-      .pros-cons { grid-template-columns: 1fr; }
+    .timeline-block.urgent { border-left-color: var(--c-con); }
+    .timeline-block.amber { border-left-color: var(--c-amber); }
+
+    .timeline-block h3 {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
+    .timeline-block ul {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted-fg);
+    }
+
+    .timeline-block strong { color: var(--fg); }
+
+    @media (max-width: 820px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pack-groups, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .stay-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .stay-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .stay-city { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary); }
+    .stay-name { font-size: 17px; font-weight: 800; margin: 0; }
+    .stay-dates { font-size: 13.5px; font-weight: 700; }
+    .stay-row { font-size: 13px; color: var(--muted-fg); line-height: 1.45; }
+    .stay-row strong { color: var(--fg); }
+    .stay-notes { margin: 4px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.5; }
+    .stay-actions { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-link { font-size: 12.5px; font-weight: 700; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--sec); color: var(--fg); text-decoration: none; }
+    .btn-link:hover { border-color: var(--primary); }
+    .tr-card { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; background: var(--sec); margin-bottom: 12px; }
+    .tr-title { font-size: 15px; font-weight: 800; margin: 0 0 2px; }
+    .tr-when { font-size: 12.5px; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+    .tr-sum { font-size: 13.5px; line-height: 1.5; margin: 0 0 10px; }
+    .tr-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .tr-opt { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 13px; line-height: 1.45; }
+    .tr-opt-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin-bottom: 3px; }
+    .tr-cost { font-weight: 700; color: var(--fg); white-space: nowrap; font-size: 12.5px; }
+    .tr-warn { margin-top: 10px; font-size: 13px; color: var(--c-con); font-weight: 600; }
+    .day-plan { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; background: var(--card); }
+    .day-plan h3 { margin: 0 0 3px; font-size: 15.5px; font-weight: 800; }
+    .day-plan .dp-sub { font-size: 13px; color: var(--muted-fg); margin: 0 0 10px; line-height: 1.45; }
+    .slot { display: grid; grid-template-columns: 78px 1fr; gap: 10px; padding: 8px 0; border-top: 1px dashed var(--border); font-size: 13.5px; line-height: 1.45; }
+    .slot-time { font-weight: 800; color: var(--primary); font-size: 12.5px; padding-top: 1px; }
+    .slot-title { font-weight: 700; }
+    .slot-desc { color: var(--muted-fg); }
+    .dp-alt { margin-top: 8px; font-size: 13px; background: var(--sec); border-radius: 8px; padding: 9px 11px; line-height: 1.45; }
+    .jump { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .jump a { text-decoration: none; }
+    @media (max-width: 820px) {
+      .stay-grid, .tr-opts { grid-template-columns: 1fr; }
+      .slot { grid-template-columns: 64px 1fr; }
     }
   </style>
   <link rel="stylesheet" href="../assets/readable.css" />
@@ -474,7 +641,8 @@
       </a>
       <nav class="nav">
         <a href="../">✨ Reisgids &amp; Tijdlijn</a>
-        <a href="./" class="active">🏨 Hotels Deel 1</a>
+        <a href="./" class="active">🏨 Verblijf &amp; Dagplan</a>
+        <a href="../opties/">🧭 Opties</a>
         <a href="../voorbereiding/">🎒 Inpakken &amp; Regelen</a>
         <a href="../eten/">🍽️ Eten &amp; Proberen</a>
         <a href="../kaart/">🗺️ Interactieve Kaart</a>
@@ -484,158 +652,93 @@
 
   <main class="container">
     <section class="box">
-      <div class="city-tabs" id="cityTabs"></div>
-      <h1 class="hero-title" id="heroTitle">🏨 Hotels Deel 1</h1>
-      <p class="hero-sub" id="heroSub">Laden vanuit data/trip.json...</p>
-
-      <div class="date-toggle-bar">
-        <div class="toggle-group" id="dateToggleGroup"></div>
-        <div class="search-links">
-          <a id="allBooking" class="ext-btn primary" target="_blank" rel="noopener">🔍 Alle opties Booking.com ↗</a>
-          <a id="allGoogle" class="ext-btn" target="_blank" rel="noopener">Google Hotels ↗</a>
-        </div>
+      <h1 class="hero-title">🏨 Verblijf &amp; Dagplan: Lima en Arequipa</h1>
+      <p class="hero-sub" id="introText">Laden vanuit data/trip.json...</p>
+      <div class="jump">
+        <a class="pill" href="#geboekt">✅ Geboekt</a>
+        <a class="pill" href="#vervoer">🚕 Van het vliegveld</a>
+        <a class="pill" href="#lima">☀️ Ochtend Lima</a>
+        <a class="pill" href="#arequipa">🌋 4 dagen Arequipa</a>
       </div>
     </section>
 
-    <section class="hotel-grid" id="hotelGrid"></section>
-
-    <section class="box">
-      <h2 class="matrix-title">📊 Snel vergelijken: voor- &amp; nadelen op een rij</h2>
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Hotel</th>
-              <th>Richtprijs</th>
-              <th>Beste voor</th>
-              <th>✅ Grootste voordeel</th>
-              <th>⚠️ Grootste nadeel</th>
-            </tr>
-          </thead>
-          <tbody id="matrixBody"></tbody>
-        </table>
-      </div>
+    <section id="geboekt">
+      <div class="stay-grid" id="stayGrid"></div>
     </section>
 
-    <section class="box">
-      <div class="callout">
-        <strong id="tipsTitle">💡 Slimme boekingstips:</strong>
-        <ul id="tipsList"></ul>
-      </div>
+    <section class="box" id="vervoer">
+      <h2 class="sec-title">🚕 Van het vliegveld naar het hotel (en verder)</h2>
+      <p class="lead">Prijzen zijn schattingen per taxi/rit (tenzij p.p.) en kunnen afwijken. Officiële balies en apps zijn het veiligst.</p>
+      <div id="transferList"></div>
     </section>
+
+    <section class="box" id="lima">
+      <h2 class="sec-title">☀️ Wat we in Lima doen op de ochtend van ma 28 dec</h2>
+      <div id="limaPlan"></div>
+    </section>
+
+    <section class="box" id="arequipa">
+      <h2 class="sec-title">🌋 4 dagen Arequipa (29 dec – 1 jan)</h2>
+      <p class="lead">Een voorstel per dag, rustig opgebouwd voor de hoogte (2.300 m). Alles in het centrum ligt op loopafstand van onze hotels.</p>
+      <div id="aqpPlan"></div>
+    </section>
+
+    <div style="text-align:center;font-size:12.5px;color:var(--muted-fg);">
+      Publieke reisgids zonder boekingscodes • Gevoed uit <code>data/trip.json</code> • <a href="../opties/" style="color: var(--primary);">Nog open: hotels &amp; deel 2 →</a>
+    </div>
   </main>
 
   <script>
-    const CITY_ORDER = ["lima", "arequipa", "colca", "cusco"];
-    let ALL_HOTELS = {};
-    let activeCity = "arequipa";
-    let activeDateIdx = 0;
-
-    function currentCityObj() {
-      return ALL_HOTELS[activeCity] || ALL_HOTELS.arequipa || null;
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
+    function mapsUrl(q) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); }
 
-    function currentDateOpt(city) {
-      const opts = city.dateOptions || [];
-      return opts[activeDateIdx] || opts[0];
-    }
-
-    function bookingUrl(query, d) {
-      return `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(query)}&checkin=${d.checkin}&checkout=${d.checkout}&group_adults=2&no_rooms=1`;
-    }
-
-    function googleHotelsUrl(query, d) {
-      return `https://www.google.com/travel/hotels?q=${encodeURIComponent(query + " " + d.googleDates)}`;
-    }
-
-    function render() {
-      const city = currentCityObj();
-      if (!city) return;
-      const d = currentDateOpt(city);
-
-      document.getElementById("cityTabs").innerHTML = CITY_ORDER
-        .filter((k) => ALL_HOTELS[k])
-        .map((k) => `<button class="city-tab ${k === activeCity ? "active" : ""}" data-city="${k}" type="button">${ALL_HOTELS[k].tabLabel || k}</button>`)
-        .join("");
-
-      document.querySelectorAll(".city-tab").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeCity = btn.dataset.city;
-          activeDateIdx = 0;
-          try { history.replaceState(null, "", "#" + activeCity); } catch (_) {}
-          render();
-        });
-      });
-
-      document.getElementById("heroTitle").textContent = city.title;
-      document.getElementById("heroSub").textContent = city.subtitle;
-
-      document.getElementById("dateToggleGroup").innerHTML = (city.dateOptions || []).map((opt, idx) => `
-        <button class="toggle-btn ${idx === activeDateIdx ? "active" : ""}" data-didx="${idx}" type="button">${opt.label}</button>
-      `).join("");
-
-      document.querySelectorAll("[data-didx]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeDateIdx = Number(btn.dataset.didx);
-          render();
-        });
-      });
-
-      document.getElementById("allBooking").href =
-        `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(city.bookingLocation)}&checkin=${d.checkin}&checkout=${d.checkout}&group_adults=2&no_rooms=1&nflt=review_score%3D80`;
-      document.getElementById("allGoogle").href = googleHotelsUrl(city.googleBase, d);
-
-      const items = city.items || [];
-      document.getElementById("hotelGrid").innerHTML = items.map((h) => `
-        <article class="hotel-card ${h.featured ? "featured" : ""}">
-          ${h.img ? `
-            <div class="photo-wrap">
-              <img src="${h.img}" alt="${h.name}" loading="lazy" />
-              <span class="photo-badge-top ${h.featured ? "star" : ""}">${h.badge}</span>
-              <span class="photo-price">${h.price}</span>
-            </div>
-          ` : `
-            <div class="card-top-strip">
-              <span class="strip-badge ${h.featured ? "star" : ""}">${h.badge}</span>
-              <span class="strip-price">${h.price}</span>
-            </div>
-          `}
-          <div class="hotel-body">
-            <div>
-              <div class="hotel-name">${h.name}</div>
-              <div class="hotel-loc">📍 ${h.location}</div>
-            </div>
-            <div class="hotel-desc">${h.desc}</div>
-            <div class="pros-cons">
-              <div class="pc-col pro">
-                <div class="pc-title">✅ Voordelen</div>
-                <ul class="pc-list">${h.pros.map((p) => `<li>${p}</li>`).join("")}</ul>
-              </div>
-              <div class="pc-col con">
-                <div class="pc-title">⚠️ Nadelen</div>
-                <ul class="pc-list">${h.cons.map((c) => `<li>${c}</li>`).join("")}</ul>
-              </div>
-            </div>
-            <div class="hotel-actions">
-              <a class="ext-btn primary" href="${bookingUrl(h.query, d)}" target="_blank" rel="noopener">Check Booking (${d.short}) ↗</a>
-              <a class="ext-btn" href="${googleHotelsUrl(h.query, d)}" target="_blank" rel="noopener">Google Hotels ↗</a>
-            </div>
+    function renderStays(list) {
+      document.getElementById("stayGrid").innerHTML = list.map((s) => `
+        <article class="stay-card">
+          <span class="stay-city">${esc(s.city)} · ${s.nights} ${s.nights === 1 ? "nacht" : "nachten"}</span>
+          <h2 class="stay-name">✅ ${esc(s.name)}</h2>
+          <div class="stay-dates">${esc(s.dates)}</div>
+          <div class="stay-row">📍 ${esc(s.address)}<br>${esc(s.area)}</div>
+          <div class="stay-row"><strong>Check-in:</strong> ${esc(s.checkin)}<br><strong>Check-out:</strong> ${esc(s.checkout)}</div>
+          <div><span class="badge ${String(s.policy).startsWith("Gratis") ? "green" : "amber"}">${esc(s.policy)}</span></div>
+          <ul class="stay-notes">${(s.notes || []).map((n) => `<li>${esc(n)}</li>`).join("")}</ul>
+          <div class="stay-actions">
+            <a class="btn-link" href="${mapsUrl(s.maps)}" target="_blank" rel="noopener">🗺️ Google Maps ↗</a>
           </div>
-        </article>
-      `).join("");
+        </article>`).join("");
+    }
 
-      document.getElementById("matrixBody").innerHTML = items.map((h) => `
-        <tr>
-          <td><strong>${h.name}</strong></td>
-          <td class="mono">${h.price}</td>
-          <td>${h.bestFor}</td>
-          <td><span class="pro-dot">+</span> ${h.topPro}</td>
-          <td><span class="con-dot">−</span> ${h.topCon}</td>
-        </tr>
-      `).join("");
+    function renderTransfers(list) {
+      document.getElementById("transferList").innerHTML = list.map((t) => `
+        <div class="tr-card">
+          <h3 class="tr-title">${esc(t.title)}</h3>
+          <div class="tr-when">${esc(t.when)}</div>
+          <p class="tr-sum">${esc(t.summary)}</p>
+          ${(t.options || []).length ? `<div class="tr-opts">${t.options.map((o) => `
+            <div class="tr-opt">
+              <div class="tr-opt-top"><strong>${esc(o.name)}</strong><span class="tr-cost">${esc(o.cost)}</span></div>
+              <span class="badge">${esc(o.tag)}</span>
+              <div style="margin-top:4px;">${esc(o.desc)}</div>
+            </div>`).join("")}</div>` : ""}
+          ${t.warning ? `<div class="tr-warn">⚠️ ${esc(t.warning)}</div>` : ""}
+        </div>`).join("");
+    }
 
-      document.getElementById("tipsTitle").textContent = `💡 Slimme boekingstips voor ${city.tabLabel}:`;
-      document.getElementById("tipsList").innerHTML = (city.tips || []).map((t) => `<li>${t}</li>`).join("");
+    // slot descriptions and alt text may contain trusted <strong> markup from our own trip.json
+    function dayPlanHtml(p) {
+      return `
+        <div class="day-plan">
+          <h3>${esc(p.title)}</h3>
+          <p class="dp-sub">${esc(p.sub)}</p>
+          ${p.slots.map((s) => `
+            <div class="slot">
+              <span class="slot-time">${esc(s.time)}</span>
+              <span><span class="slot-title">${esc(s.title)}</span><br><span class="slot-desc">${s.desc}</span></span>
+            </div>`).join("")}
+          ${p.alt ? `<div class="dp-alt">💡 ${p.alt}</div>` : ""}
+        </div>`;
     }
 
     async function init() {
@@ -643,12 +746,15 @@
         const res = await fetch("../data/trip.json", { cache: "no-cache" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
-        ALL_HOTELS = data.hotels || {};
-        const h = location.hash.replace("#", "");
-        if (CITY_ORDER.includes(h) && ALL_HOTELS[h]) activeCity = h;
-        render();
+        const st = data.stays || {};
+        document.getElementById("introText").innerHTML = st.intro || "";
+        renderStays(st.booked || []);
+        renderTransfers(st.transfers || []);
+        const plans = st.dayPlans || [];
+        document.getElementById("limaPlan").innerHTML = plans.filter((p) => p.id.startsWith("lima")).map(dayPlanHtml).join("");
+        document.getElementById("aqpPlan").innerHTML = plans.filter((p) => p.id.startsWith("aqp")).map(dayPlanHtml).join("");
       } catch (err) {
-        document.getElementById("hotelGrid").innerHTML = `<div class="box">Kon <code>../data/trip.json</code> niet laden (${err.message}).</div>`;
+        document.getElementById("introText").textContent = "Kon ../data/trip.json niet laden (" + err.message + ").";
       }
     }
 

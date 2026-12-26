@@ -58,11 +58,7 @@
         { "name": "Tanta (Miraflores / Larcomar)", "tag": "Zo avond • Chill", "desc": "Relaxt, betaalbaar en altijd goed voor de eerste avond na de landing (open tot 22:00–23:00).", "tip": "Fijn zonder reserveringsstress op zo 27 dec." },
         { "name": "Osaka (San Isidro)", "tag": "Zo avond • Uitpakken", "desc": "Top Nikkei (Peruaans-Japans) dat ook op zondagavond open is.", "tip": "Mérito &amp; Siete zijn op maandag dicht — bewaar die voor 21–23 jan!" }
       ],
-      "hotels": [
-        { "name": "Casa Republica Barranco", "tag": "Barranco • Boutique", "desc": "Prachtig gerestaureerd 20e-eeuws herenhuis met knusse binnentuin, op loopafstand van de leukste barretjes en Isolina.", "tip": "Ideaal als je een creatieve, sfeervolle wijk zoekt." },
-        { "name": "Hotel Souma (Miraflores)", "tag": "Miraflores • Modern", "desc": "Strak, modern boutiquehotel vlak bij de Malecón-kliffen met stille kamers (fijn na een lange vlucht).", "tip": "Top locatie om lopend naar La Mar en Punto Azul te gaan." },
-        { "name": "Villa Barranco", "tag": "Barranco • Intiem", "desc": "Kleinschalige 1920s villa met heerlijk dakterras en heel persoonlijke sfeer.", "tip": "Iets duurder segment, maar super om de reis relaxed te starten." }
-      ]
+      "hotels": [{"name": "Casa Porta ✅", "tag": "Geboekt • Miraflores", "desc": "Calle Porta 686, Miraflores. Check-in zo 27 dec vanaf 15:00, check-out ma 28 dec tot 11:00. Lopend naar Parque Kennedy, Larcomar en de Malecón.", "tip": "Hoe je er komt vanaf het vliegveld staat op de pagina Verblijf &amp; Dagplan. Alternatieven staan onder Opties."}]
     },
     {
       "id": "arequipa",
@@ -93,11 +89,7 @@
         { "name": "Chicha by Gastón Acurio", "tag": "Topkeuze diner", "desc": "Verfijnde Arequipa-keuken met lokale ingrediënten op een steenworp van Santa Catalina.", "tip": "Heel goed alternatief voor 30 of 31 december." },
         { "name": "Mercado San Camilo &amp; Queso Helado", "tag": "Lokaal &amp; tussendoor", "desc": "Overdekte markt vol exotisch fruit, verse sapjes (lucuma, chirimoya) en lokaal leven.", "tip": "Goede plek om gedroogd fruit/noten te halen voor Colca." }
       ],
-      "hotels": [
-        { "name": "Katari Hotel at Plaza de Armas", "tag": "NYE-topper • Rooftop", "desc": "Direct aan het centrale plein met een fenomenaal dakterras met front-row uitzicht op de kathedraal, El Misti én het nieuwjaarsvuurwerk.", "tip": "Bekijk alle 6 opties met foto's op de pagina Hotels Arequipa!" },
-        { "name": "La Hostería Boutique Hotel", "tag": "Sfeervol • Spa", "desc": "Knus, warm sillar-pand tegenover Santa Catalina met groene binnentuin en eigen warme Romeinse baden.", "tip": "Heerlijk rustig slapen op 1 januari." },
-        { "name": "Palla Boutique Hotel", "tag": "4★ • Rooftop pool", "desc": "Stijlvol boutiquehotel met ruime kamers en zonnedek op 2 min lopen van het plein.", "tip": "Check alle 6 hotels + live prijzen op de Hotels-tab!" }
-      ]
+      "hotels": [{"name": "Las Torres de Ugarte ✅", "tag": "Geboekt • 28–31 dec", "desc": "Calle Ugarte 401-A, achter het Santa Catalina-klooster, ~300 m van de Plaza de Armas. Check-in vanaf 13:00, check-out do 31 dec tot 11:00.", "tip": "Op do 31 dec 5–10 min lopen naar Viajero."}, {"name": "Viajero Arequipa Hostel ✅", "tag": "Geboekt • Oud &amp; Nieuw", "desc": "Calle Jerusalén 317. Check-in do 31 dec 15:00–23:00, check-out vr 1 jan vóór 11:00.", "tip": "De nacht vr 1 – za 2 jan is nog open: zie Opties."}]
     },
     {
       "id": "colca",
@@ -1050,6 +1042,310 @@
         {"id": "bolivia-4", "name": "Met de Mi Teleférico-kabelbaan over La Paz", "note": "", "veg": false},
         {"id": "bolivia-5", "name": "Spiegeleffect-foto's op de Salar de Uyuni", "note": "", "veg": false}
       ]}
+    ]
+  },
+  "stays": {
+    "intro": "Alles wat al vastligt voor Lima en Arequipa: waar we slapen, hoe we er vanaf het vliegveld komen en wat we de dagen ertussen kunnen doen. Alternatieven en nog open nachten staan onder <a href=\"../opties/\">🧭 Opties</a>.",
+    "booked": [
+      {
+        "id": "casa-porta",
+        "city": "Lima",
+        "name": "Casa Porta",
+        "dates": "zo 27 – ma 28 dec",
+        "nights": 1,
+        "area": "Miraflores",
+        "address": "Calle Porta 686, Miraflores",
+        "checkin": "zo 27 dec vanaf 15:00",
+        "checkout": "ma 28 dec tot 11:00",
+        "policy": "Gratis annuleren",
+        "notes": [
+          "Een paar blokken van Parque Kennedy, Larcomar en de kliffen (Malecón): alles op loopafstand.",
+          "Na het uitchecken op ma 28 dec de backpacks bij de receptie laten staan tot we rond 13:30 naar het vliegveld gaan.",
+          "Paspoort laten zien bij check-in, dan vervalt de 18% btw (IGV)."
+        ],
+        "maps": "Casa Porta, Calle Porta 686, Miraflores, Lima"
+      },
+      {
+        "id": "torres-ugarte",
+        "city": "Arequipa",
+        "name": "Las Torres de Ugarte",
+        "dates": "ma 28 – do 31 dec",
+        "nights": 3,
+        "area": "Historisch centrum, achter het Santa Catalina-klooster",
+        "address": "Calle Ugarte 401-A, Arequipa",
+        "checkin": "ma 28 dec vanaf 13:00",
+        "checkout": "do 31 dec tot 11:00",
+        "policy": "Gratis annuleren",
+        "notes": [
+          "Ongeveer 300 m van de Plaza de Armas; Santa Catalina ligt om de hoek.",
+          "Op do 31 dec na het uitchecken lopen we met de tassen naar Viajero (5–10 min)."
+        ],
+        "maps": "Las Torres de Ugarte, Calle Ugarte 401-A, Arequipa"
+      },
+      {
+        "id": "viajero",
+        "city": "Arequipa",
+        "name": "Viajero Arequipa Hostel",
+        "dates": "do 31 dec – vr 1 jan (Oud & Nieuw!)",
+        "nights": 1,
+        "area": "Historisch centrum",
+        "address": "Calle Jerusalén 317, Arequipa",
+        "checkin": "do 31 dec, 15:00–23:00",
+        "checkout": "vr 1 jan, 06:00–11:00",
+        "policy": "Niet-restitueerbaar",
+        "notes": [
+          "Dakterras en loopafstand naar de Plaza de Armas voor het vuurwerk om middernacht.",
+          "Tassen eerder brengen kan meestal: vraag of ze vóór 15:00 achter de receptie mogen.",
+          "Let op: de nacht vr 1 – za 2 jan is nog niet geboekt (zie Opties)."
+        ],
+        "maps": "Viajero Arequipa Hostel, Calle Jerusalén 317, Arequipa"
+      }
+    ],
+    "transfers": [
+      {
+        "id": "lim-in",
+        "title": "✈️ Lima-vliegveld → Casa Porta",
+        "when": "zo 27 dec, landing 18:10 (KL0743)",
+        "summary": "Reken op paspoortcontrole + bagage tot ~19:00 en dan 45–75 min rijden (zondagavond is meestal rustig). Rond 20:00–20:30 bij het hotel.",
+        "options": [
+          {
+            "name": "Officiële taxi (aanrader)",
+            "tag": "Makkelijkst in het donker",
+            "desc": "Bij de balies in de aankomsthal van de nieuwe terminal (bijv. Taxi Green / Taxi Directo). Vaste prijs vooraf, betalen aan de balie, rechtstreeks tot de deur.",
+            "cost": "~S/ 70–100 per taxi"
+          },
+          {
+            "name": "Hotel-pickup",
+            "tag": "Zorgeloos",
+            "desc": "Vraag Casa Porta via Booking.com of ze een chauffeur met naambordje kunnen regelen. Vaak iets duurder, maar je wordt opgewacht.",
+            "cost": "~US$ 25–35"
+          },
+          {
+            "name": "Uber / Cabify",
+            "tag": "Goedkoper",
+            "desc": "Werkt vanaf de aangewezen ophaalzone van het vliegveld. Check het kenteken voordat je instapt. Je hebt wel internet nodig (Airalo eSIM al aan zetten in het vliegtuig).",
+            "cost": "~S/ 50–80"
+          },
+          {
+            "name": "Airport Express Lima (bus)",
+            "tag": "Budget",
+            "desc": "Officiële shuttlebus naar Miraflores met een halte bij het toeristeninformatiecentrum op Av. Larco (~10 min lopen naar Casa Porta). Check vooraf de laatste vertrektijd en prijs op lima-airport.com.",
+            "cost": "~S/ 15–40 p.p."
+          }
+        ],
+        "warning": "Ga nooit mee met mensen die in de aankomsthal taxi aanbieden. Kies alleen de officiële balies of de app."
+      },
+      {
+        "id": "lim-out",
+        "title": "🚕 Casa Porta → Lima-vliegveld",
+        "when": "ma 28 dec, vertrek ~13:30 (LA2115 om 16:55)",
+        "summary": "Uber/Cabify of een taxi via het hotel. Reken op 60–90 min door het verkeer op een maandagmiddag. Binnenlands is ~2 uur van tevoren op het vliegveld zijn genoeg, maar ga niet later dan 14:00 weg.",
+        "options": [
+          {
+            "name": "Uber / Cabify",
+            "tag": "Makkelijkst",
+            "desc": "Bestel vanaf het hotel; de bestemming is Aeropuerto Internacional Jorge Chávez, nieuwe terminal.",
+            "cost": "~S/ 50–80"
+          },
+          {
+            "name": "Taxi via de receptie",
+            "tag": "Zonder app",
+            "desc": "Laat de receptie een vertrouwde taxi bellen en spreek de prijs vooraf af.",
+            "cost": "~S/ 60–90"
+          }
+        ]
+      },
+      {
+        "id": "aqp-in",
+        "title": "✈️ Arequipa-vliegveld → Las Torres de Ugarte",
+        "when": "ma 28 dec, landing 18:25 (LA2115)",
+        "summary": "Klein vliegveld, ~8 km van het centrum: 20–30 min rijden. Rond 19:15 bij het hotel.",
+        "options": [
+          {
+            "name": "Officiële taxi",
+            "tag": "Aanrader",
+            "desc": "Taxibalie direct bij de uitgang van de aankomsthal. Vaste prijs, rijdt tot de deur in Calle Ugarte.",
+            "cost": "~S/ 25–40"
+          },
+          {
+            "name": "Hotel-pickup",
+            "tag": "Zorgeloos",
+            "desc": "Vraag Las Torres de Ugarte of ze een pickup kunnen regelen (veel hotels in Arequipa doen dit voor een vast bedrag).",
+            "cost": "~S/ 30–45"
+          },
+          {
+            "name": "Uber",
+            "tag": "Goedkoopst",
+            "desc": "Werkt in Arequipa; ophalen net buiten de terminal.",
+            "cost": "~S/ 15–25"
+          }
+        ]
+      },
+      {
+        "id": "aqp-move",
+        "title": "🚶 Las Torres de Ugarte → Viajero",
+        "when": "do 31 dec, uitchecken vóór 11:00",
+        "summary": "Calle Ugarte en Calle Jerusalén lopen parallel: 5–10 min lopen met de backpacks. Tassen bij Viajero droppen en pas om 15:00 inchecken.",
+        "options": []
+      }
+    ],
+    "dayPlans": [
+      {
+        "id": "lima-ochtend",
+        "title": "☀️ Ochtend in Lima — ma 28 dec",
+        "sub": "Vanaf Casa Porta alles te voet, behalve de lunch bij La Mar (10 min met Uber). Uitchecken om 11:00, om ~13:30 naar het vliegveld.",
+        "slots": [
+          {
+            "time": "08:00",
+            "title": "Ontbijt & koffie in de buurt",
+            "desc": "Rustig wakker worden na de lange vlucht. Koffie bij een café rond Parque Kennedy (en zoek de katten in het park 🐈)."
+          },
+          {
+            "time": "09:00",
+            "title": "Malecón de Miraflores & Parque del Amor",
+            "desc": "Klifwandeling boven de Stille Oceaan, paragliders en uitzicht op zee. Van Casa Porta 5–10 min lopen naar de kliffen; loop door tot Parque del Amor (~30 min heen)."
+          },
+          {
+            "time": "10:15",
+            "title": "Apotheek + pinnen",
+            "desc": "Bij Inkafarma of Mifarma: <strong>Acetazolamida 250 mg (genérico)</strong>, SPF 50 en DEET. Pin S/ 400 (BCP/Interbank/BBVA). Allebei rond Av. Larco / Parque Kennedy."
+          },
+          {
+            "time": "11:00",
+            "title": "Uitchecken, tassen bij de receptie",
+            "desc": "Backpacks achterlaten bij Casa Porta."
+          },
+          {
+            "time": "12:00",
+            "title": "Ceviche-lunch 🐟",
+            "desc": "<strong>La Mar</strong> (Uber ~10 min, alleen lunch, geen reserveringen: ga om 12:00) of dichterbij <strong>Punto Azul</strong>. Mila: vraag naar een ceviche de champiñones of causa."
+          },
+          {
+            "time": "13:30",
+            "title": "Tassen ophalen → vliegveld",
+            "desc": "Uber/Cabify naar de nieuwe terminal (60–90 min). LATAM LA2115 vertrekt om 16:55."
+          }
+        ],
+        "alt": "Liever iets anders? Wandel in plaats van de Malecón door <strong>Barranco</strong> (15 min met Uber): Puente de los Suspiros, muurschilderingen en lunch bij Isolina."
+      },
+      {
+        "id": "aqp-29",
+        "title": "di 29 dec — Rustig wennen aan 2.300 m",
+        "sub": "Eerste dag op hoogte: niets plannen, veel water drinken en geen alcohol.",
+        "slots": [
+          {
+            "time": "Ochtend",
+            "title": "Uitslapen & ontbijt",
+            "desc": "Mate de coca proberen bij het ontbijt."
+          },
+          {
+            "time": "10:30",
+            "title": "Plaza de Armas & kathedraal",
+            "desc": "5 min lopen van het hotel. Wit vulkaansteen (sillar) met El Misti erachter. Koffie op een balkon aan het plein."
+          },
+          {
+            "time": "13:00",
+            "title": "Lunch: eerste rocoto relleno",
+            "desc": "Rustig lunchen in het centrum (bijv. op Calle San Francisco)."
+          },
+          {
+            "time": "15:30",
+            "title": "Monasterio de Santa Catalina",
+            "desc": "Om de hoek van Las Torres de Ugarte. Kleurrijke kloosterstad, trek er 2–3 uur voor uit. Laat in de middag is het licht het mooist."
+          },
+          {
+            "time": "Avond",
+            "title": "Vroeg eten & slapen",
+            "desc": "Bijv. Chicha by Gastón Acurio (vlak bij Santa Catalina) of iets simpels."
+          }
+        ]
+      },
+      {
+        "id": "aqp-30",
+        "title": "wo 30 dec — Cultuur & picantería",
+        "sub": "Halve actieve dag. Wasgoed wegbrengen voor onze 12 kg-strategie.",
+        "slots": [
+          {
+            "time": "09:00",
+            "title": "Was naar de lavandería",
+            "desc": "~S/ 5–8 per kilo, morgen terug."
+          },
+          {
+            "time": "10:00",
+            "title": "Museo Santuarios Andinos (ijsmummie Juanita)",
+            "desc": "Rondleiding van ~1 uur, 3 min lopen van de Plaza de Armas."
+          },
+          {
+            "time": "12:30",
+            "title": "Lange lunch in een picantería",
+            "desc": "Taxi naar <strong>La Nueva Palomino</strong> (Yanahuara, ~10 min): rocoto relleno, pastel de papa, chupe de camarones, chicha de guiñapo."
+          },
+          {
+            "time": "15:00",
+            "title": "Mirador de Yanahuara + queso helado",
+            "desc": "Lopend vanaf de picantería: witte bogen met uitzicht op de vulkanen. Daarna rustig terug lopen over de brug (~20 min)."
+          },
+          {
+            "time": "Avond",
+            "title": "Reserveren voor Oud & Nieuw",
+            "desc": "Nog geen diner voor 31 dec? Vandaag regelen (Zig Zag of Chicha)."
+          }
+        ]
+      },
+      {
+        "id": "aqp-31",
+        "title": "do 31 dec — Oud & Nieuw 🎆",
+        "sub": "Verhuizen naar Viajero en 's avonds feesten.",
+        "slots": [
+          {
+            "time": "Ochtend",
+            "title": "Optioneel: Ruta del Sillar (halve dag)",
+            "desc": "Witte vulkaansteen-groeves net buiten de stad, bijna geen extra hoogte. Of rustig San Lázaro (oudste wijk) en Mercado San Camilo (sapjes!)."
+          },
+          {
+            "time": "≤ 11:00",
+            "title": "Uitchecken Las Torres → Viajero",
+            "desc": "5–10 min lopen, tassen droppen. Inchecken vanaf 15:00."
+          },
+          {
+            "time": "Middag",
+            "title": "Siësta & gele onderbroek kopen 😉",
+            "desc": "Op de markt verkopen ze overal gele accessoires voor geluk in het nieuwe jaar. Even rusten voor een lange avond."
+          },
+          {
+            "time": "20:30",
+            "title": "Oud & Nieuw-diner",
+            "desc": "Gereserveerd diner (Zig Zag / Chicha / dakterras)."
+          },
+          {
+            "time": "23:30",
+            "title": "Plaza de Armas",
+            "desc": "Vuurwerk om middernacht, 12 druiven eten, rondje met een lege koffer. Alcohol werkt sterker op 2.300 m: rustig aan!"
+          }
+        ]
+      },
+      {
+        "id": "aqp-1",
+        "title": "vr 1 jan — Bijkomen",
+        "sub": "Veel winkels en restaurants zijn dicht of gaan later open. Uitchecken bij Viajero vóór 11:00.",
+        "slots": [
+          {
+            "time": "≤ 11:00",
+            "title": "Uitslapen & uitchecken",
+            "desc": "De nacht vr 1 – za 2 jan is nog niet geboekt: kijk onder Opties of verleng bij Viajero/Las Torres."
+          },
+          {
+            "time": "Middag",
+            "title": "Brunch & wandelen",
+            "desc": "Rustige brunch, wandeling door de Chilina-vallei of Carmen Alto als je nog energie hebt."
+          },
+          {
+            "time": "Avond",
+            "title": "Klaarzetten voor Colca",
+            "desc": "Tassen inpakken voor de rit van za 2 jan, warme laagjes klaarleggen (Patapampa-pas 4.910 m). Evt. halve tablet Acetazolamida volgens advies."
+          }
+        ]
+      }
     ]
   }
 }
